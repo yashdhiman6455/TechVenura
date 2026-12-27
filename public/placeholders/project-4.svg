@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#092E4A"/><stop offset="65%" stop-color="#1363DF"/><stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke="#F4FAFF" stroke-opacity="0.18" stroke-width="2">
+    <circle cx="400" cy="250" r="180"/><circle cx="400" cy="250" r="130"/><circle cx="400" cy="250" r="80"/>
+  </g>
+  <path d="M0 340C160 280 260 400 420 340C580 280 680 390 800 330V500H0Z" fill="#F4FAFF" fill-opacity="0.10"/>
+  <text x="48" y="86" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#F4FAFF" fill-opacity="0.8" letter-spacing="2">[PLACEHOLDER IMAGE]</text>
+</svg>

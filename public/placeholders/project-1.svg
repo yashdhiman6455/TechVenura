@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06283D"/><stop offset="60%" stop-color="#1363DF"/><stop offset="100%" stop-color="#47B5FF"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="200" x2="800" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.65"/><stop offset="100%" stop-color="#F4FAFF" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <path d="M0 320C120 250 220 390 360 320C500 250 620 380 800 290V500H0Z" fill="url(#wave)"/>
+  <path d="M0 380C140 320 260 430 400 370C540 310 660 420 800 350V500H0Z" fill="#F4FAFF" fill-opacity="0.08"/>
+  <circle cx="610" cy="140" r="90" fill="#F4FAFF" fill-opacity="0.08"/>
+  <circle cx="610" cy="140" r="56" fill="none" stroke="#F4FAFF" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="48" y="86" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#F4FAFF" fill-opacity="0.8" letter-spacing="2">[PLACEHOLDER IMAGE]</text>
+</svg>
