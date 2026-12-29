@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 95],
   },
   cacheComponents: true,
   partialPrefetching: true,

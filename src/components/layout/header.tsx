@@ -3,66 +3,46 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useMotionValue } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Magnetic } from "@/components/shared/magnetic";
+import {
+  AnimatedArrow,
+  EASE_FLUID,
+  SPRING_SNAPPY,
+} from "@/components/shared/motion-primitives";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = siteConfig.nav;
 
-function subscribeScroll(callback: () => void) {
-  window.addEventListener("scroll", callback, { passive: true });
-  return () => window.removeEventListener("scroll", callback);
-}
-
-function getScrolled() {
-  return window.scrollY > 16;
-}
-
 export function Header() {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const scrolled = React.useSyncExternalStore(subscribeScroll, getScrolled, () => false);
+  const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const [hovered, setHovered] = React.useState<number | null>(null);
-
-  const navRef = React.useRef<HTMLElement>(null);
-  const linkRefs = React.useRef<(HTMLAnchorElement | null)[]>([]);
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
 
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
-  const pillX = useSpring(0, { stiffness: 320, damping: 32 });
-  const pillWidth = useSpring(0, { stiffness: 320, damping: 32 });
-  const pillOpacity = useMotionValue(0);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 24);
+  });
 
   const activeIndex = NAV_ITEMS.findIndex((item) =>
     item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`),
   );
-  const targetIndex = hovered ?? activeIndex;
-
-  React.useEffect(() => {
-    const measure = () => {
-      const nav = navRef.current;
-      const link = targetIndex >= 0 ? linkRefs.current[targetIndex] : null;
-      if (!nav || !link) {
-        pillOpacity.set(0);
-        return;
-      }
-      const navRect = nav.getBoundingClientRect();
-      const linkRect = link.getBoundingClientRect();
-      pillX.set(linkRect.left - navRect.left);
-      pillWidth.set(linkRect.width);
-      pillOpacity.set(1);
-    };
-    measure();
-    document.fonts?.ready.then(measure);
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [targetIndex, pillX, pillWidth, pillOpacity]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -77,127 +57,195 @@ export function Header() {
   }, [open]);
 
   return (
-    <div className="sticky top-0 z-50 h-[76px] px-3 pt-3 sm:h-[84px] sm:px-5 sm:pt-4">
-      <header
+    <div
+      style={{ viewTransitionName: "site-header" }}
+      className="pointer-events-none sticky top-0 z-50"
+    >
+      <div
         className={cn(
-          "relative mx-auto flex h-15 max-w-7xl items-center justify-between gap-3 overflow-hidden rounded-full border px-3 transition-[height,box-shadow,background-color,border-color] duration-300 sm:px-5",
-          scrolled
-            ? "h-12 border-aqua/35 bg-card/85 shadow-[0_16px_40px_-18px_rgba(6,40,61,0.45)] backdrop-blur-xl dark:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.75)]"
-            : "h-15 border-white/30 bg-card/65 shadow-[0_10px_30px_-22px_rgba(6,40,61,0.4)] backdrop-blur-md dark:border-white/10"
+          "transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled ? "px-4 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0",
         )}
       >
-        <Link href="/" aria-label="TechVenura home" className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua">
-          <Logo dropRipple />
-        </Link>
-
-        <nav
-          ref={navRef}
-          aria-label="Main navigation"
-          onMouseLeave={() => setHovered(null)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setHovered(null);
-          }}
-          className="relative hidden items-center gap-1 rounded-full border border-border/60 bg-background/40 p-1 backdrop-blur-md lg:flex"
+        <motion.header
+          layout={!reduceMotion}
+          transition={{ duration: 0.45, ease: EASE_FLUID }}
+          className={cn(
+            "pointer-events-auto relative mx-auto overflow-hidden bg-[#060A14] transition-[max-width,border-radius,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled
+              ? "max-w-5xl rounded-full border border-white/15 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.92)]"
+              : "max-w-full rounded-none border-b border-white/10",
+          )}
         >
-          <motion.span
-            aria-hidden="true"
-            style={{ x: pillX, width: pillWidth, opacity: pillOpacity }}
-            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 32 }}
-            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full border border-aqua/45 bg-aqua/20 shadow-[0_0_22px_-8px_rgba(71,181,255,0.85)] dark:bg-aqua/15"
-          />
-          {NAV_ITEMS.map((item, index) => {
-            const active = index === activeIndex;
-            return (
-              <Link
-                key={item.href}
-                ref={(element) => {
-                  linkRefs.current[index] = element;
-                }}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onMouseEnter={() => setHovered(index)}
-                onFocus={() => setHovered(index)}
-                className={cn(
-                  "relative z-10 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua",
-                  active ? "text-ocean dark:text-foam" : "text-foreground/80 hover:text-foreground"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-
-          <Button asChild className="tv-shimmer hidden sm:inline-flex">
-            <Link href="/contact">
-              Start a Project <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Button>
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-nav-panel"
-            onClick={() => setOpen((value) => !value)}
-            className="flex size-10 items-center justify-center rounded-full border border-border/80 bg-card/70 text-foreground backdrop-blur-md transition-colors hover:border-aqua/50 hover:bg-aqua/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:hidden"
+          <div
+            className={cn(
+              "flex h-16 items-center justify-between gap-4 transition-[padding] duration-200 lg:grid lg:grid-cols-[1fr_auto_1fr]",
+              scrolled ? "px-4 sm:px-6" : "container-page",
+            )}
           >
-            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
-          </button>
-        </div>
+            <div className="flex items-center justify-start">
+              <Link
+                href="/"
+                aria-label="TechVenura home"
+                className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none"
+              >
+                <Logo variant="white" />
+              </Link>
+            </div>
 
-        <motion.span
-          aria-hidden="true"
-          style={{ scaleX: progress }}
-          className="pointer-events-none absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-gradient-to-r from-aqua via-cyan to-blue"
-        />
-      </header>
+            <LayoutGroup id="main-nav">
+              <nav
+                aria-label="Main navigation"
+                onMouseLeave={() => setHovered(null)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setHovered(null);
+                }}
+                className="hidden items-center gap-1 rounded-full border border-white/12 bg-[#0B1222] p-1 lg:flex"
+              >
+                {NAV_ITEMS.map((item, index) => {
+                  const active = index === activeIndex;
+                  const isHovered = index === hovered;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onMouseEnter={() => setHovered(index)}
+                      onFocus={() => setHovered(index)}
+                      className={cn(
+                        "relative z-10 inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold leading-none transition-colors duration-200 focus-visible:outline-none",
+                        active ? "text-white" : "text-[#94A3B8] hover:text-white",
+                      )}
+                    >
+                      {isHovered && !active && (
+                        <motion.span
+                          layoutId="nav-hover-pill"
+                          transition={SPRING_SNAPPY}
+                          aria-hidden="true"
+                          className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                        />
+                      )}
+                      {active && (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          transition={SPRING_SNAPPY}
+                          aria-hidden="true"
+                          className="absolute inset-0 -z-10 rounded-full bg-[#1D4ED8]"
+                        />
+                      )}
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </LayoutGroup>
+
+            <div className="flex items-center justify-end gap-3">
+              <ThemeToggle className="size-11 border-white/15 bg-[#0C1322] text-[#E2E8F0] hover:border-white/35 hover:text-white" />
+
+              <Magnetic strength={0.12} className="hidden sm:inline-flex">
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-[#F8FAFC] text-[#060A14] hover:bg-[#E2E8F0]"
+                >
+                  <Link href="/contact" transitionTypes={["nav-forward"]}>
+                    <span>Start a Project</span>
+                    <AnimatedArrow className="size-3.5" />
+                  </Link>
+                </Button>
+              </Magnetic>
+
+              <button
+                ref={menuButtonRef}
+                type="button"
+                aria-label={open ? "Close menu" : "Open menu"}
+                aria-expanded={open}
+                aria-controls="mobile-nav-panel"
+                onClick={() => setOpen((value) => !value)}
+                className="flex size-11 items-center justify-center rounded-full border border-white/15 bg-[#0C1322] text-[#F8FAFC] transition-colors duration-200 hover:border-white/35 focus-visible:outline-none lg:hidden"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={open ? "close" : "menu"}
+                    initial={reduceMotion ? false : { rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={reduceMotion ? undefined : { rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.16, ease: EASE_FLUID }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    {open ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
+                  </motion.span>
+                </AnimatePresence>
+              </button>
+            </div>
+          </div>
+        </motion.header>
+      </div>
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="mobile-nav-panel"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
-            className="fixed inset-x-3 top-[76px] z-50 overflow-hidden rounded-3xl border border-aqua/30 bg-card/95 p-3 shadow-[0_24px_60px_-20px_rgba(6,40,61,0.55)] backdrop-blur-xl sm:inset-x-5 sm:top-[84px] lg:hidden"
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item, index) => {
-                const active = index === activeIndex;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "rounded-2xl px-4 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua",
-                      active
-                        ? "border border-aqua/40 bg-aqua/20 text-ocean dark:text-foam"
-                        : "text-foreground/85 hover:bg-secondary"
-                    )}
-                  >
-                    {item.label}
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setOpen(false)}
+              className="pointer-events-auto fixed inset-0 top-20 z-40 bg-black/60 lg:hidden"
+            />
+            <motion.div
+              id="mobile-nav-panel"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+              transition={{ duration: 0.24, ease: EASE_FLUID }}
+              className="pointer-events-auto fixed inset-x-4 top-20 z-50 rounded-2xl border border-white/15 bg-[#060A14] p-6 text-[#F8FAFC] shadow-2xl sm:inset-x-6 lg:hidden"
+            >
+              <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/10">
+                {NAV_ITEMS.map((item, index) => {
+                  const active = index === activeIndex;
+                  return (
+                    <motion.div
+                      key={item.href}
+                      initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.03, duration: 0.2, ease: EASE_FLUID }}
+                    >
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                          "flex min-h-11 items-center justify-between py-3 text-base font-semibold transition-colors duration-200",
+                          active ? "text-[#60A5FA]" : "text-[#E2E8F0] hover:text-white",
+                        )}
+                      >
+                        <span>{item.label}</span>
+                        <span className="text-xs font-medium tracking-widest text-[#94A3B8]">
+                          0{index + 1}
+                        </span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </nav>
+              <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+                <span className="text-xs font-medium text-[#94A3B8]">Have an idea?</span>
+                <Button
+                  asChild
+                  size="default"
+                  className="flex-1 bg-[#F8FAFC] text-[#060A14] hover:bg-[#E2E8F0] sm:flex-initial"
+                >
+                  <Link href="/contact" onClick={() => setOpen(false)}>
+                    <span>Start a Project</span>
+                    <AnimatedArrow />
                   </Link>
-                );
-              })}
-            </nav>
-            <div className="mt-3 flex items-center gap-2 border-t border-border/70 pt-3">
-              <span className="text-xs font-semibold text-muted-foreground">Theme</span>
-              <ThemeToggle />
-              <Button asChild className="tv-shimmer ml-auto flex-1">
-                <Link href="/contact" onClick={() => setOpen(false)}>
-                  Start a Project <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-          </motion.div>
+                </Button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>

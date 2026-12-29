@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
+import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { PageHeader } from "@/components/shared/page-header";
 import { WorkGrid } from "@/components/sections/work-grid";
 import { CtaSection } from "@/components/sections/cta-section";
 
+const workTitle = "Web, Mobile, AI & Cloud Concept Projects | TechVenura";
+const workDescription =
+  "Explore concept projects across websites, mobile apps, AI workflows and cloud hosting showing how TechVenura plans and builds software.";
+
 export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Browse TechVenura case studies across web, mobile, design, AI, and cloud projects.",
+  title: { absolute: workTitle },
+  description: workDescription,
   alternates: { canonical: "/work" },
+  openGraph: {
+    title: workTitle,
+    description: workDescription,
+    url: "/work",
+  },
 };
 
 export default function WorkPage() {
   return (
-    <>
+    <RouteViewTransition>
       <PageHeader
-        eyebrow="Our work"
-        title="Ideas turned into working products."
-        description="A curated set of placeholder case studies. Replace them with your real projects in src/data/projects.ts."
+        eyebrow="Selected Work"
+        title="Concept projects in web, mobile, AI and cloud"
+        description="Explore how we plan, design and build software for web, mobile, AI and cloud."
       />
-      <section className="container-page py-16 sm:py-20">
-        <WorkGrid />
+      <section className="overflow-x-clip py-12 sm:py-16">
+        <div className="container-page">
+          <WorkGrid />
+        </div>
       </section>
       <CtaSection />
-    </>
+    </RouteViewTransition>
   );
 }

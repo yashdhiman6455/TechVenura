@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="60%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="470" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1C2E"/>
+      <stop offset="100%" stop-color="#060D17"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="360" y1="120" x2="840" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1829"/>
+      <stop offset="100%" stop-color="#050B14"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="870" y1="260" x2="1030" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1A5FD1" stop-opacity="0.7"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#wall)"/>
+  <polygon points="0,0 560,0 240,750 0,750" fill="#F8FAFC" opacity="0.42"/>
+  <rect x="0" y="490" width="1200" height="260" fill="url(#desk)"/>
+  <line x1="0" y1="490" x2="1200" y2="490" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="330" y="135" width="520" height="335" rx="14" fill="#060E1A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="348" y="153" width="484" height="299" rx="6" fill="url(#screen)"/>
+  <rect x="550" y="470" width="80" height="24" fill="#0B1526"/>
+  <rect x="490" y="492" width="200" height="6" rx="3" fill="#38BDF8" opacity="0.45"/>
+  <rect x="380" y="190" width="180" height="220" fill="#F8FAFC" opacity="0.07"/>
+  <circle cx="680" cy="300" r="82" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <line x1="380" y1="226" x2="520" y2="226" stroke="#F8FAFC" stroke-opacity="0.55" stroke-width="2"/>
+  <line x1="380" y1="246" x2="480" y2="246" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <polygon points="945,305 1030,492 865,492" fill="url(#prism)" stroke="#F8FAFC" stroke-opacity="0.7" stroke-width="1"/>
+  <polygon points="945,305 975,492 865,492" fill="#F8FAFC" opacity="0.2"/>
+  <rect width="1200" height="750" filter="url(#grain)"/>
+</svg>

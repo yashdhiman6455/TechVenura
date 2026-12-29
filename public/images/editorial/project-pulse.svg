@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="stonebg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCE4EE"/>
+      <stop offset="100%" stop-color="#B0C0D4"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="280" y1="180" x2="960" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1F36"/>
+      <stop offset="100%" stop-color="#060E1A"/>
+    </linearGradient>
+    <linearGradient id="slab" x1="180" y1="360" x2="720" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#stonebg)"/>
+  <ellipse cx="700" cy="445" rx="340" ry="155" fill="url(#tray)"/>
+  <ellipse cx="700" cy="435" rx="260" ry="110" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <ellipse cx="700" cy="435" rx="170" ry="68" fill="none" stroke="#F8FAFC" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="210" y="340" width="430" height="250" rx="16" fill="url(#slab)"/>
+  <rect x="210" y="560" width="430" height="44" rx="8" fill="#94A3B8" opacity="0.5"/>
+  <rect x="335" y="135" width="185" height="365" rx="28" fill="#071222" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="348" y="150" width="159" height="335" rx="20" fill="#0E1D34"/>
+  <circle cx="427" cy="295" r="46" fill="none" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <path d="M427 258C427 258 400 290 400 310A27 27 0 0 0 454 310C454 290 427 258 427 258Z" fill="#38BDF8" opacity="0.5"/>
+  <rect width="1200" height="750" filter="url(#grain)"/>
+</svg>

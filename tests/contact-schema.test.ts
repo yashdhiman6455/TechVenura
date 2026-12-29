@@ -76,9 +76,14 @@ describe("contactSchema", () => {
 
 describe("contact details", () => {
   it("uses the current phone, WhatsApp number and link everywhere", () => {
+    const whatsappUrl = new URL(siteConfig.whatsappHref);
+
     expect(siteConfig.phone).toBe("+91 8569885563");
     expect(siteConfig.whatsapp).toBe("+91 8569885563");
-    expect(siteConfig.whatsappHref).toBe("https://wa.me/918569885563");
+    expect(whatsappUrl.origin).toBe("https://wa.me");
+    expect(whatsappUrl.pathname).toBe("/918569885563");
+    expect(whatsappUrl.searchParams.get("text")).toBe(siteConfig.whatsappMessage);
+    expect(siteConfig.whatsappMessage.length).toBeGreaterThan(0);
     expect(footerData.whatsapp).toBe(siteConfig.whatsapp);
     expect(footerData.whatsappHref).toBe(siteConfig.whatsappHref);
     expect(footerData.socials.find((item) => item.label === "WhatsApp")?.href).toBe(

@@ -7,7 +7,7 @@ export type FooterSocial = {
 };
 
 export const footerData = {
-  description: "Fast, calm software for growing businesses.",
+  description: "Websites, apps, AI automation and cloud systems for growing businesses.",
   whatsapp: siteConfig.whatsapp,
   whatsappHref: siteConfig.whatsappHref,
   email: siteConfig.email,
@@ -21,14 +21,14 @@ export const footerData = {
     { label: "Web Development", href: "/services/web-development" },
     { label: "Mobile Apps", href: "/services/mobile-apps" },
     { label: "UI/UX Design", href: "/services/ui-ux-design" },
-    { label: "AI and Automation", href: "/services/ai-and-automation" },
-    { label: "Cloud and DevOps", href: "/services/cloud-and-devops" },
+    { label: "AI & Automation", href: "/services/ai-and-automation" },
+    { label: "Cloud & DevOps", href: "/services/cloud-and-devops" },
   ] satisfies FooterLink[],
   solutions: [
     { label: "Business Websites", href: "/services/web-development" },
-    { label: "E-commerce", href: "/services/web-development" },
-    { label: "Dashboards", href: "/services/ui-ux-design" },
-    { label: "Custom Software", href: "/contact?type=website" },
+    { label: "Online Stores", href: "/services/web-development" },
+    { label: "Custom Portals", href: "/services/ui-ux-design" },
+    { label: "Internal Tools", href: "/contact?type=website" },
   ] satisfies FooterLink[],
   company: [
     { label: "About", href: "/about" },

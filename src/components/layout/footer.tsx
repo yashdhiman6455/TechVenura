@@ -4,14 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import {
   motion,
+  useMotionTemplate,
   useMotionValue,
-  useScroll,
+  useReducedMotion,
   useSpring,
-  useTransform,
 } from "motion/react";
 import { ArrowUp } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { socialIcons } from "@/components/brand/social-icons";
+import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/shared/magnetic";
+import { AnimatedArrow, Reveal, ScrollGlowBackdrop } from "@/components/shared/motion-primitives";
+import { gsap, ensureGsapRegistered, useGSAP } from "@/lib/motion";
 import { footerData, type FooterLink, type FooterSocial } from "@/data/footer";
 import { siteConfig } from "@/data/site";
 
@@ -24,11 +28,13 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="font-heading text-sm font-bold tracking-wider text-aqua uppercase">{title}</h2>
-      <ul className="mt-5 space-y-3 text-sm text-foam/80">
+      <p className="text-xs font-bold tracking-[0.16em] text-[#38BDF8] uppercase">
+        {title}
+      </p>
+      <ul className="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
         {links.map((link) => (
           <li key={link.label}>
-            <Link href={link.href} className="footer-link rounded-sm hover:text-white">
+            <Link href={link.href} className="footer-link font-medium hover:text-white">
               {link.label}
             </Link>
           </li>
@@ -43,15 +49,16 @@ function SocialButton({ social }: { social: FooterSocial }) {
   const isLink = social.href.startsWith("http") || social.href.startsWith("/");
   const external = social.href.startsWith("http");
   const classes =
-    "footer-social flex size-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-foam/85 hover:border-aqua/60 hover:bg-aqua/15 hover:text-white";
+    "footer-social flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#CBD5E1] hover:border-[#38BDF8]/65 hover:text-white";
 
   if (!isLink) {
     return (
       <span
         role="img"
-        aria-label={`${social.label} link placeholder`}
-        title={`Add ${social.label} link in src/data/footer.ts`}
-        className={classes}
+        aria-label={`${social.label} profile coming soon`}
+        data-cursor-state="not-allowed"
+        title={`${social.label} profile coming soon`}
+        className="footer-social flex size-10 cursor-not-allowed items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[#64748B] opacity-70"
       >
         <Icon className="size-4" aria-hidden="true" />
       </span>
@@ -83,206 +90,169 @@ function SocialButton({ social }: { social: FooterSocial }) {
 
 const noopSubscribe = () => () => {};
 
-function subscribeReducedMotion(callback: () => void) {
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
-function getReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-const wavePath =
-  "M-120 44Q-60 24 0 44T120 44T240 44T360 44T480 44T600 44T720 44T840 44T960 44T1080 44T1200 44T1320 44V240H-120Z";
-const brandTextProps = {
-  x: 600,
-  y: 148,
-  textAnchor: "middle" as const,
-  textLength: 1170,
-  lengthAdjust: "spacingAndGlyphs" as const,
-  fontSize: 170,
-  fontWeight: 800,
-  fontFamily: "var(--font-heading), sans-serif",
-  letterSpacing: -4,
-  children: "TECHVENURA",
-};
-
 export function Footer() {
   const footerRef = React.useRef<HTMLElement>(null);
-  const brandRef = React.useRef<HTMLDivElement>(null);
-  const reduced = React.useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
+  const wordmarkRef = React.useRef<HTMLParagraphElement>(null);
+  const reduceMotion = useReducedMotion();
+
   const year = React.useSyncExternalStore(
     noopSubscribe,
     () => new Date().getFullYear(),
     () => siteConfig.copyrightYear,
   );
 
-  const { scrollYProgress } = useScroll({
-    target: footerRef,
-    offset: ["start end", "start 45%"],
-  });
-  const waveFill = useTransform(scrollYProgress, [0, 1], [180, 0]);
+  useGSAP(
+    () => {
+      ensureGsapRegistered();
+      const footer = footerRef.current;
+      const wordmark = wordmarkRef.current;
+      if (!footer || !wordmark) return;
 
-  const cursorX = useSpring(useMotionValue(600), { stiffness: 140, damping: 22 });
-  const cursorY = useSpring(useMotionValue(90), { stiffness: 140, damping: 22 });
-  const cursorOpacity = useMotionValue(0);
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          wordmark,
+          { y: 96, scale: 0.88, opacity: 0.2 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: footer,
+              start: "top 96%",
+              end: "top 40%",
+              scrub: 0.7,
+            },
+          },
+        );
+      });
+    },
+    { scope: footerRef },
+  );
 
-  React.useEffect(() => {
-    if (reduced) {
-      cursorOpacity.set(0);
-      return;
-    }
-    const el = brandRef.current;
-    if (!el || window.matchMedia("(pointer: coarse)").matches) return;
+  const mouseX = useMotionValue(600);
+  const mouseY = useMotionValue(180);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+  const spotBg = useMotionTemplate`radial-gradient(500px circle at ${smoothX}px ${smoothY}px, rgba(56, 189, 248, 0.14), transparent 70%)`;
 
-    const onMove = (event: PointerEvent) => {
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      cursorX.set(((event.clientX - rect.left) / rect.width) * 1200);
-      cursorY.set(((event.clientY - rect.top) / rect.height) * 180);
-      cursorOpacity.set(0.85);
-    };
-    const onLeave = () => cursorOpacity.set(0);
-
-    el.addEventListener("pointermove", onMove, { passive: true });
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-    };
-  }, [reduced, cursorX, cursorY, cursorOpacity]);
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduceMotion || e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
 
   const backToTop = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
     <footer
       ref={footerRef}
-      className="site-footer relative mt-24 overflow-hidden bg-[var(--footer-bg)] pb-24 text-foam sm:pb-20"
+      onPointerMove={onPointerMove}
+      className="site-footer relative overflow-hidden border-t border-white/10 bg-[var(--footer-bg)] text-[#F8FAFC]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-aqua/10 to-transparent"
-      />
+      <div aria-hidden="true" className="bg-noise-overlay pointer-events-none absolute inset-0" />
+      <ScrollGlowBackdrop variant="cobalt" />
+      {!reduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: spotBg }}
+          className="pointer-events-none absolute inset-0"
+        />
+      )}
 
-      <div className="container-page relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
-        <div className="space-y-5">
-          <Link href="/" aria-label="TechVenura home" className="inline-block rounded-xl">
-            <Logo variant="white" ripple />
-          </Link>
-          <p className="text-sm leading-relaxed text-foam/75">{footerData.description}</p>
-          <div className="space-y-1.5 text-sm text-foam/85">
-            <a
-              href={footerData.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link rounded-sm hover:text-white"
-            >
-              WhatsApp: {footerData.whatsapp}
-            </a>
-            <a
-              href={`mailto:${footerData.email}`}
-              className="footer-link block rounded-sm hover:text-white"
-            >
-              {footerData.email}
-            </a>
+      <div className="container-page relative pt-10 pb-5 sm:pt-12">
+        <Reveal y={22}>
+          <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.16em] text-[#2DD4BF] uppercase">
+                Work With Us
+              </p>
+              <p className="mt-1.5 font-heading text-xl font-bold tracking-tight text-[#F8FAFC] sm:text-2xl">
+                Ready to turn your idea into software?
+              </p>
+            </div>
+            <Magnetic strength={0.14} className="w-fit shrink-0">
+              <Button
+                asChild
+                size="default"
+                className="bg-[#F8FAFC] text-[#06101E] hover:bg-[#E2E8F0]"
+              >
+                <Link href="/contact" transitionTypes={["nav-forward"]}>
+                  <span>Start a Project</span>
+                  <AnimatedArrow />
+                </Link>
+              </Button>
+            </Magnetic>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {footerData.socials.map((social) => (
-              <SocialButton key={social.label} social={social} />
-            ))}
-          </div>
+        </Reveal>
+
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
+          <Reveal delay={0.04} y={24}>
+            <div className="space-y-4">
+              <Link href="/" aria-label="TechVenura home" className="inline-flex items-center">
+                <Logo variant="white" />
+              </Link>
+              <p className="max-w-xs text-sm leading-relaxed text-[#CBD5E1]">
+                {footerData.description}
+              </p>
+              <div className="space-y-1.5 text-sm text-[#E2E8F0]">
+                <a
+                  href={footerData.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link font-medium hover:text-white"
+                >
+                  WhatsApp: {footerData.whatsapp}
+                </a>
+                <a
+                  href={`mailto:${footerData.email}`}
+                  className="footer-link block font-medium hover:text-white"
+                >
+                  {footerData.email}
+                </a>
+              </div>
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                {footerData.socials.map((social) => (
+                  <SocialButton key={social.label} social={social} />
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.09} y={24}>
+            <FooterColumn title="Services" links={footerData.services} />
+          </Reveal>
+          <Reveal delay={0.14} y={24}>
+            <FooterColumn title="Solutions" links={footerData.solutions} />
+          </Reveal>
+          <Reveal delay={0.19} y={24}>
+            <FooterColumn title="Company" links={footerData.company} />
+          </Reveal>
         </div>
 
-        <FooterColumn title="Services" links={footerData.services} />
-        <FooterColumn title="Solutions" links={footerData.solutions} />
-        <FooterColumn title="Company" links={footerData.company} />
-      </div>
+        <div className="mt-8 border-t border-white/10 pt-6 pb-3 sm:mt-10 sm:pt-8 sm:pb-4">
+          <p
+            ref={wordmarkRef}
+            className="text-center font-heading text-[clamp(2.5rem,10vw,7.75rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-[#F8FAFC]/90 select-none will-change-transform"
+          >
+            Tech<span className="bg-gradient-to-r from-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">Venura</span>
+          </p>
+        </div>
 
-      <svg
-        viewBox="0 0 1440 80"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="relative block h-12 w-full sm:h-20"
-      >
-        <defs>
-          <linearGradient id="footer-divider-stroke" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.2" />
-            <stop offset="50%" stopColor="#47B5FF" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#1363DF" stopOpacity="0.2" />
-          </linearGradient>
-          <linearGradient id="footer-divider-fill" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#47B5FF" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#47B5FF" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 40C240 78 480 2 720 40S1200 78 1440 40"
-          fill="none"
-          stroke="url(#footer-divider-stroke)"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M0 40C240 78 480 2 720 40S1200 78 1440 40V80H0Z"
-          fill="url(#footer-divider-fill)"
-        />
-      </svg>
-
-      <div ref={brandRef} className="container-page relative pt-2 pb-10 sm:pb-14">
-        <svg viewBox="0 0 1200 180" className="block w-full" role="img" aria-label="TechVenura">
-          <defs>
-            <linearGradient id="brand-gradient" x1="0" y1="180" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#22D3EE" />
-              <stop offset="45%" stopColor="#47B5FF" />
-              <stop offset="100%" stopColor="#1363DF" />
-            </linearGradient>
-            <linearGradient id="brand-base-gradient" x1="0" y1="180" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.24" />
-              <stop offset="100%" stopColor="#1363DF" stopOpacity="0.12" />
-            </linearGradient>
-            <radialGradient id="brand-cursor-light" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#F4FAFF" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#F4FAFF" stopOpacity="0" />
-            </radialGradient>
-            <clipPath id="brand-text-clip">
-              <text {...brandTextProps} />
-            </clipPath>
-          </defs>
-
-          <text {...brandTextProps} fill="url(#brand-base-gradient)" />
-
-          <g clipPath="url(#brand-text-clip)">
-            <motion.g style={{ y: reduced ? 0 : waveFill }}>
-              <g className="tv-footer-wave">
-                <path d={wavePath} fill="url(#brand-gradient)" />
-              </g>
-              <rect x="-120" y="60" width="1440" height="180" fill="url(#brand-gradient)" />
-            </motion.g>
-            {!reduced && (
-              <motion.ellipse
-                cx={cursorX}
-                cy={cursorY}
-                rx="190"
-                ry="115"
-                fill="url(#brand-cursor-light)"
-                style={{ opacity: cursorOpacity }}
-              />
-            )}
-          </g>
-        </svg>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-6 pb-24 text-xs text-foam/60 sm:flex-row sm:items-center sm:justify-between sm:pb-20">
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 pb-20 text-xs font-medium tracking-[0.12em] text-[#CBD5E1] uppercase sm:flex-row sm:items-center sm:justify-between sm:pb-4">
           <p>© {year} {siteConfig.name}. All rights reserved.</p>
           <button
             type="button"
             onClick={backToTop}
-            className="footer-link inline-flex items-center gap-1.5 self-start rounded-sm font-semibold text-foam/85 hover:text-white sm:self-auto"
+            className="footer-link inline-flex items-center gap-2 self-start font-semibold text-[#F8FAFC] hover:text-[#38BDF8] sm:self-auto"
           >
-            Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
+            <span>Back to top</span>
+            <ArrowUp className="size-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>

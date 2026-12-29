@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
+import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { BlogList } from "@/components/sections/blog-list";
 import { CtaSection } from "@/components/sections/cta-section";
 import { getBlogCategories, getBlogPosts } from "@/lib/blog";
 
+const blogTitle = "Practical Software, Design & AI Guides | TechVenura";
+const blogDescription =
+  "Straightforward articles from TechVenura on website speed, clear product design and practical AI automation for growing businesses.";
+
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Notes on product design, engineering performance, and practical AI from TechVenura.",
+  title: { absolute: blogTitle },
+  description: blogDescription,
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: blogTitle,
+    description: blogDescription,
+    url: "/blog",
+  },
 };
 
 export default function BlogPage() {
@@ -15,16 +25,16 @@ export default function BlogPage() {
   const categories = getBlogCategories();
 
   return (
-    <>
+    <RouteViewTransition>
       <PageHeader
-        eyebrow="Journal"
-        title="Notes on clarity, craft, and flow."
-        description="Practical writing about building software that stays fast, understandable, and useful."
+        eyebrow="Insights"
+        title="Practical guides for growing teams."
+        description="Straightforward articles on software speed, usability and practical AI for business leaders."
       />
-      <section className="container-page py-16 sm:py-20">
+      <section className="container-page py-12 sm:py-16">
         <BlogList posts={posts} categories={categories} />
       </section>
       <CtaSection />
-    </>
+    </RouteViewTransition>
   );
 }

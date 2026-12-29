@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" width="900" height="1120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1D33"/>
+      <stop offset="100%" stop-color="#050C17"/>
+    </linearGradient>
+    <linearGradient id="sapphire" x1="200" y1="150" x2="700" y2="950" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="48%" stop-color="#1A5FD1"/>
+      <stop offset="100%" stop-color="#0A192F"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="38%" cy="35%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="900" height="1120" fill="url(#bg)"/>
+  <rect width="900" height="1120" fill="url(#halo)"/>
+  <rect x="130" y="140" width="290" height="840" rx="145" fill="#F1F5F9" opacity="0.06"/>
+  <circle cx="460" cy="520" r="245" fill="none" stroke="url(#sapphire)" stroke-width="2" opacity="0.85"/>
+  <circle cx="460" cy="520" r="185" fill="url(#sapphire)" opacity="0.16"/>
+  <path d="M460 220C460 220 315 390 315 520A145 145 0 0 0 605 520C605 390 460 220 460 220Z" fill="url(#sapphire)" opacity="0.86"/>
+  <path d="M240 760C350 710 470 790 660 735" fill="none" stroke="#BAE6FD" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect width="900" height="1120" filter="url(#grain)"/>
+</svg>

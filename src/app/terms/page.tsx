@@ -2,10 +2,18 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
 import { siteConfig } from "@/data/site";
 
+const termsDescription =
+  "Read the TechVenura terms of use template covering informational website browsing, intellectual property and project agreements.";
+
 export const metadata: Metadata = {
-  title: "Terms",
-  description: "Terms of use for the TechVenura website.",
+  title: "Terms of Use",
+  description: termsDescription,
   alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "Terms of Use | TechVenura",
+    description: termsDescription,
+    url: "/terms",
+  },
 };
 
 export default function TermsPage() {

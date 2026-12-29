@@ -1,6 +1,9 @@
 export type Service = {
   slug: string;
   title: string;
+  pageHeadline: string;
+  seoTitle: string;
+  seoDescription: string;
   short: string;
   description: string;
   outcomes: string[];
@@ -11,47 +14,112 @@ export const services: Service[] = [
   {
     slug: "web-development",
     title: "Web Development",
-    short: "High-performance websites and web apps built to scale with your business.",
+    pageHeadline: "Web development services",
+    seoTitle: "Web Development Services | TechVenura",
+    seoDescription:
+      "Custom web development services for fast, search-friendly websites and web apps built to convert visitors into customer enquiries.",
+    short: "Fast, SEO-friendly websites and web apps that help you win customers and grow.",
     description:
-      "We engineer fast, secure, and maintainable web products—from marketing sites to complex platforms—using modern architectures that grow with you.",
-    outcomes: ["Faster load times and higher conversion", "Clean, scalable codebase", "Reliable releases and measurable quality"],
-    deliverables: ["Next.js web applications", "Headless CMS & integrations", "Performance & SEO optimization", "QA and launch support"],
+      "We build fast, easy-to-manage websites and web apps that help turn visitors into customers.",
+    outcomes: [
+      "Higher conversions from clearer user journeys",
+      "A clean codebase your team can grow with ease",
+      "Reliable launches backed by real speed checks",
+    ],
+    deliverables: [
+      "Custom websites and web apps",
+      "Easy CMS and tool integrations",
+      "Speed and SEO optimisation",
+      "Testing and launch support",
+    ],
   },
   {
     slug: "mobile-apps",
     title: "Mobile Apps",
-    short: "Polished iOS and Android experiences that feel native and dependable.",
+    pageHeadline: "Mobile app development for iOS and Android",
+    seoTitle: "iOS & Android App Development | TechVenura",
+    seoDescription:
+      "Custom iOS and Android mobile app development with smooth performance, offline support, regular updates and store submission guidance.",
+    short: "Reliable iOS and Android apps that your customers will enjoy using every day.",
     description:
-      "We design and build mobile products that users trust—focused on smooth interactions, offline resilience, and a solid foundation for iteration.",
-    outcomes: ["Engaging mobile experiences", "Stable, maintainable apps", "Faster path to store launch"],
-    deliverables: ["Cross-platform app development", "App Store / Play release support", "Analytics & crash monitoring", "Ongoing iteration"],
+      "Launch a dependable app with smooth performance, offline support and regular updates.",
+    outcomes: [
+      "Stronger engagement through responsive everyday use",
+      "Shared iOS and Android codebase to reduce duplicate work",
+      "Guided submission to the App Store and Google Play",
+    ],
+    deliverables: [
+      "iOS and Android app build",
+      "Store submission guidance",
+      "Offline sync and push alerts",
+      "Crash monitoring and updates",
+    ],
   },
   {
     slug: "ui-ux-design",
     title: "UI/UX Design",
-    short: "Clear, human-centered interfaces that turn complexity into confidence.",
+    pageHeadline: "UI/UX design services",
+    seoTitle: "UI/UX Design Services | TechVenura",
+    seoDescription:
+      "Practical UI/UX design services that simplify complex software through user journeys, clickable prototypes and accessible screens.",
+    short: "Clear, simple interfaces that show your users exactly what to do next.",
     description:
-      "We shape products around real user needs—combining research, structure, and refined visuals to create experiences that feel effortless.",
-    outcomes: ["Clearer user journeys", "Consistent design language", "Higher engagement and trust"],
-    deliverables: ["Product discovery & UX flows", "Wireframes and prototypes", "Design systems", "Accessibility-minded UI"],
+      "Turn complex products into intuitive screens with clear user flows, clickable prototypes and consistent visual systems.",
+    outcomes: [
+      "Faster onboarding with fewer customer support requests",
+      "Consistent visual structure across every screen",
+      "Higher user trust through accessible contrast and states",
+    ],
+    deliverables: [
+      "User journeys and wireframes",
+      "Clickable product prototypes",
+      "Reusable UI component library",
+      "Accessibility and state checks",
+    ],
   },
   {
     slug: "ai-and-automation",
     title: "AI & Automation",
-    short: "Practical AI that streamlines work and unlocks smarter decisions.",
+    pageHeadline: "AI and workflow automation services",
+    seoTitle: "AI & Workflow Automation Services | TechVenura",
+    seoDescription:
+      "Custom AI and workflow automation services that cut repetitive manual tasks, connect tools and keep people in control of output.",
+    short: "Practical AI workflows that save your team hours of manual work each week.",
     description:
-      "We integrate AI where it delivers real value—automating repetitive workflows, surfacing insights, and building safe, controllable AI features.",
-    outcomes: ["Reduced manual effort", "Smarter operations", "Responsible, measurable AI use"],
-    deliverables: ["AI feature integration", "Workflow automation", "Custom copilots & assistants", "Evaluation and monitoring"],
+      "Save team hours with targeted AI tools and workflow automation built with human review and clear quality checks.",
+    outcomes: [
+      "Less repetitive data entry across daily operations",
+      "Faster answers pulled from your existing company knowledge",
+      "Safe AI features where your team keeps final review",
+    ],
+    deliverables: [
+      "Workflow and bottleneck review",
+      "Custom AI assistants and routing",
+      "Tool and API automation",
+      "Quality checks and monitoring",
+    ],
   },
   {
     slug: "cloud-and-devops",
     title: "Cloud & DevOps",
-    short: "Secure, observable infrastructure that keeps your product flowing.",
+    pageHeadline: "Cloud and DevOps services",
+    seoTitle: "Cloud & DevOps Services | TechVenura",
+    seoDescription:
+      "Dependable cloud and DevOps services with automated releases, live uptime monitoring, cost optimisation and strong security checks.",
+    short: "Dependable cloud hosting and automated releases that your team can trust.",
     description:
-      "We build cloud foundations that are reliable and cost-aware—so your team can ship confidently with strong observability and security baked in.",
-    outcomes: ["Improved reliability & uptime", "Faster, safer deployments", "Better visibility into systems"],
-    deliverables: ["Cloud architecture", "CI/CD pipelines", "Monitoring & alerting", "Security hardening"],
+      "Keep your product fast and secure with right-sized cloud hosting, automated deployments and live uptime monitoring.",
+    outcomes: [
+      "Consistent uptime during busy traffic periods",
+      "Safer releases without manual server changes",
+      "Early alerts before issues affect customers",
+    ],
+    deliverables: [
+      "Cloud setup and cost optimisation",
+      "Automated build and release pipelines",
+      "Live uptime monitoring and alerts",
+      "Security checks and backups",
+    ],
   },
 ];
 

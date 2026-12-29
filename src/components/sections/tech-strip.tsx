@@ -1,36 +1,69 @@
-import { Badge } from "@/components/ui/badge";
+"use client";
 
-const stack = [
-  "Next.js",
-  "React",
+import {
+  Reveal,
+  ScrollParallax,
+  ScrollVelocityMarquee,
+  type MarqueeItem,
+} from "@/components/shared/motion-primitives";
+import { techIcons } from "@/components/sections/tech-icons";
+
+const stackLabels = [
+  "PHP",
+  "Laravel",
+  "Livewire",
+  "MySQL",
+  "JavaScript",
   "TypeScript",
-  "Tailwind CSS",
-  "GSAP",
+  "React",
+  "Next.js",
+  "Vue.js",
   "Node.js",
+  "Express.js",
+  "MongoDB",
   "PostgreSQL",
   "Python",
   "Docker",
-  "AWS",
+  "CI/CD Pipelines",
+  "AWS EC2",
+  "RESTful APIs",
+  "Webhooks",
+  "Stripe",
+  "MCP",
+  "Redux Toolkit",
+  "Tailwind CSS",
+  "Git",
+  "Motion",
+  "GSAP",
   "Vercel",
   "OpenAI",
-];
+] as const;
+
+const stack: MarqueeItem[] = stackLabels.map((label) => {
+  const Icon = techIcons[label];
+  return {
+    label,
+    icon: Icon ? <Icon className="size-4" /> : undefined,
+  };
+});
 
 export function TechStrip() {
   return (
-    <section aria-label="Technology stack" className="border-y border-border/70 bg-card/50 py-8">
-      <div className="container-page flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
-        <p className="shrink-0 text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">
-          Built with modern tools
-        </p>
-        <ul className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          {stack.map((item) => (
-            <li key={item}>
-              <Badge variant="outline" className="bg-background/60 px-3.5 py-1.5 text-xs font-semibold">
-                {item}
-              </Badge>
-            </li>
-          ))}
-        </ul>
+    <section
+      aria-label="Technology stack"
+      className="bg-dot-matrix relative overflow-hidden border-b border-border bg-[#EDF2F7]/75 py-4 dark:bg-[#09111F]"
+    >
+      <div className="container-page relative flex flex-col items-center grid-gap lg:flex-row">
+        <ScrollParallax offset={0} xOffset={-18} className="shrink-0">
+          <Reveal y={14}>
+            <p className="editorial-kicker">
+              Built on proven technology
+            </p>
+          </Reveal>
+        </ScrollParallax>
+        <div className="min-w-0 w-full flex-1">
+          <ScrollVelocityMarquee items={stack} baseVelocity={-32} />
+        </div>
       </div>
     </section>
   );

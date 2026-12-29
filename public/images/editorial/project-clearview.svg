@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="basalt" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B182B"/>
+      <stop offset="100%" stop-color="#050B14"/>
+    </linearGradient>
+    <radialGradient id="shaft" cx="65%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.3"/>
+      <stop offset="55%" stop-color="#1A5FD1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#basalt)"/>
+  <rect width="1200" height="750" fill="url(#shaft)"/>
+  <rect x="160" y="90" width="120" height="570" fill="url(#fin)" stroke="#F8FAFC" stroke-opacity="0.16"/>
+  <rect x="310" y="90" width="120" height="570" fill="url(#fin)" stroke="#F8FAFC" stroke-opacity="0.22"/>
+  <rect x="460" y="90" width="120" height="570" fill="url(#fin)" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <rect x="610" y="90" width="120" height="570" fill="url(#fin)" stroke="#F8FAFC" stroke-opacity="0.24"/>
+  <rect x="760" y="90" width="120" height="570" fill="url(#fin)" stroke="#38BDF8" stroke-opacity="0.32"/>
+  <rect x="910" y="90" width="120" height="570" fill="url(#fin)" stroke="#F8FAFC" stroke-opacity="0.14"/>
+  <line x1="90" y1="660" x2="1110" y2="660" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect width="1200" height="750" filter="url(#grain)"/>
+</svg>

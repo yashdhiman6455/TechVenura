@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import {
   contactSchema,
@@ -28,16 +29,32 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Magnetic } from "@/components/shared/magnetic";
+import { EASE_FLUID, SPRING_SNAPPY } from "@/components/shared/motion-primitives";
 
 function FieldError({ message }: { message?: string }) {
-  if (!message) return null;
-  return <p className="text-xs font-medium text-red-600 dark:text-red-400">{message}</p>;
+  const reduceMotion = useReducedMotion();
+  return (
+    <AnimatePresence initial={false}>
+      {message && (
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+          transition={{ duration: 0.18 }}
+          className="text-xs font-medium text-red-600 dark:text-red-400"
+        >
+          {message}
+        </motion.p>
+      )}
+    </AnimatePresence>
+  );
 }
 
 export function ContactForm() {
   const [result, setResult] = React.useState<ContactResult | null>(null);
   const [pending, setPending] = React.useState(false);
   const [currency, setCurrency] = React.useState<BudgetCurrency>("INR");
+  const reduceMotion = useReducedMotion();
 
   const {
     register,
@@ -89,7 +106,7 @@ export function ContactForm() {
         setCurrency("INR");
       }
     } catch {
-      setResult({ ok: false, message: "Something went wrong. Please try again." });
+      setResult({ ok: false, message: "We could not send your message. Please try again." });
     } finally {
       setPending(false);
     }
@@ -100,19 +117,19 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="contact-name">Name *</Label>
-          <Input id="contact-name" autoComplete="name" placeholder="Your name" {...register("name")} />
+          <Input id="contact-name" autoComplete="name" placeholder="Your full name" {...register("name")} />
           <FieldError message={errors.name?.message} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="contact-email">Email *</Label>
-          <Input id="contact-email" type="email" autoComplete="email" placeholder="you@company.com" {...register("email")} />
+          <Input id="contact-email" type="email" autoComplete="email" placeholder="name@company.com" {...register("email")} />
           <FieldError message={errors.email?.message} />
         </div>
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="contact-company">Company</Label>
-        <Input id="contact-company" autoComplete="organization" placeholder="Company name (optional)" {...register("company")} />
+        <Input id="contact-company" autoComplete="organization" placeholder="Your company name (optional)" {...register("company")} />
         <FieldError message={errors.company?.message} />
       </div>
 
@@ -125,7 +142,7 @@ export function ContactForm() {
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id="contact-project-type" aria-label="Project type">
-                  <SelectValue placeholder="Select type" />
+                  <SelectValue placeholder="Choose a service" />
                 </SelectTrigger>
                 <SelectContent>
                   {projectTypes.map((item) => (
@@ -141,28 +158,41 @@ export function ContactForm() {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="contact-budget">Budget range *</Label>
-            <div
-              role="group"
-              aria-label="Budget currency"
-              className="inline-flex rounded-full border border-border/80 bg-background/50 p-0.5"
-            >
-              {budgetCurrencies.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={currency === item}
-                  onClick={() => onCurrencyChange(item)}
-                  className={cn(
-                    "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua",
-                    currency === item
-                      ? "bg-aqua/20 text-ocean dark:text-foam"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {budgetCurrencyLabels[item]}
-                </button>
-              ))}
-            </div>
+            <LayoutGroup id="currency-switch">
+              <div
+                role="group"
+                aria-label="Budget currency"
+                className="relative inline-flex rounded-full border border-border/80 bg-background/50 p-0.5"
+              >
+                {budgetCurrencies.map((item) => {
+                  const active = currency === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onCurrencyChange(item)}
+                      className={cn(
+                        "relative z-10 rounded-full px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-none",
+                        active
+                          ? "text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="currency-pill"
+                          transition={SPRING_SNAPPY}
+                          aria-hidden="true"
+                          className="absolute inset-0 -z-10 rounded-full bg-primary"
+                        />
+                      )}
+                      {budgetCurrencyLabels[item]}
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
           </div>
           <Controller
             control={control}
@@ -170,7 +200,7 @@ export function ContactForm() {
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id="contact-budget" aria-label="Budget range">
-                  <SelectValue placeholder="Select budget" />
+                  <SelectValue placeholder="Choose a budget" />
                 </SelectTrigger>
                 <SelectContent>
                   {budgetRangesByCurrency[currency].map((item) => (
@@ -191,7 +221,7 @@ export function ContactForm() {
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id="contact-timeline" aria-label="Timeline">
-                  <SelectValue placeholder="Select timeline" />
+                  <SelectValue placeholder="Choose a timeline" />
                 </SelectTrigger>
                 <SelectContent>
                   {timelines.map((item) => (
@@ -207,7 +237,7 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="contact-subject">Subject *</Label>
-        <Input id="contact-subject" placeholder="What would you like to build?" {...register("subject")} />
+        <Input id="contact-subject" placeholder="Short summary of your project" {...register("subject")} />
         <FieldError message={errors.subject?.message} />
       </div>
 
@@ -216,7 +246,7 @@ export function ContactForm() {
         <Textarea
           id="contact-message"
           rows={6}
-          placeholder="Tell us about your goals, users, and any constraints..."
+          placeholder="Share your goals, key users and ideal launch window."
           {...register("message")}
         />
         <FieldError message={errors.message?.message} />
@@ -227,28 +257,40 @@ export function ContactForm() {
         <input id="contact-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      {result && (
-        <p
-          role={result.ok ? "status" : "alert"}
-          className={`flex items-start gap-2 rounded-2xl border p-4 text-sm ${
-            result.ok
-              ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-700 dark:text-emerald-300"
-              : "border-red-400/40 bg-red-400/10 text-red-700 dark:text-red-300"
-          }`}
-        >
-          {result.ok && <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
-          {result.message}
-        </p>
-      )}
+      <AnimatePresence mode="wait">
+        {result && (
+          <motion.p
+            key={result.message}
+            initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: EASE_FLUID }}
+            role={result.ok ? "status" : "alert"}
+            className={`flex items-start gap-2 rounded-2xl border p-4 text-sm ${
+              result.ok
+                ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-700 dark:text-emerald-300"
+                : "border-red-400/40 bg-red-400/10 text-red-700 dark:text-red-300"
+            }`}
+          >
+            {result.ok && <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
+            {result.message}
+          </motion.p>
+        )}
+      </AnimatePresence>
 
       <Magnetic>
-        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={pending}
+          className="w-full sm:w-auto"
+        >
           {pending ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           ) : (
             <Send className="size-4" aria-hidden="true" />
           )}
-          {pending ? "Sending..." : "Send message"}
+          <span>{pending ? "Sending..." : "Send Message"}</span>
         </Button>
       </Magnetic>
     </form>

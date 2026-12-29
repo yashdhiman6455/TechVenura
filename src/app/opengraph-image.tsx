@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "TechVenura — Flowing ideas into powerful software";
+export const alt = "TechVenura | Software your business can rely on";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,8 +49,8 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div style={{ display: "flex", flexDirection: "column", fontSize: "70px", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-2px" }}>
-            <span>Flowing ideas into</span>
-            <span>powerful software.</span>
+            <span>Software your business</span>
+            <span>can rely on.</span>
           </div>
           <div style={{ display: "flex", fontSize: "26px", color: "#CDE8FA" }}>
             Web · Mobile · UI/UX · AI · Cloud

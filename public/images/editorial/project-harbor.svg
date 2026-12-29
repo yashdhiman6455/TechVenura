@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1E36"/>
+      <stop offset="55%" stop-color="#1A5FD1"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="480" x2="0" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A182B"/>
+      <stop offset="100%" stop-color="#040912"/>
+    </linearGradient>
+    <linearGradient id="concrete" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E1C30"/>
+      <stop offset="100%" stop-color="#060E1A"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="480" fill="url(#dusk)"/>
+  <rect y="480" width="1200" height="270" fill="url(#sea)"/>
+  <ellipse cx="600" cy="480" rx="440" ry="38" fill="#E0F2FE" opacity="0.24"/>
+  <path d="M0 0H1200V750H1010V360A150 150 0 0 0 710 360V750H490V360A150 150 0 0 0 190 360V750H0Z" fill="url(#concrete)"/>
+  <line x1="190" y1="480" x2="490" y2="480" stroke="#BAE6FD" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="710" y1="480" x2="1010" y2="480" stroke="#BAE6FD" stroke-opacity="0.45" stroke-width="1"/>
+  <rect width="1200" height="750" filter="url(#grain)"/>
+</svg>

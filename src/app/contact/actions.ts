@@ -12,14 +12,14 @@ export type ContactResult = {
 };
 
 const FRIENDLY_FAILURE =
-  "We couldn't send your message right now. Please try again or reach us on WhatsApp.";
+  "We could not send your message right now. Please try again or reach us on WhatsApp.";
 
 export async function submitContactAction(input: ContactInput): Promise<ContactResult> {
   const parsed = contactSchema.safeParse(input);
   if (!parsed.success) {
     return {
       ok: false,
-      message: "Please check the highlighted fields.",
+      message: "Check the highlighted fields and try again.",
       fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
     };
   }
@@ -27,7 +27,7 @@ export async function submitContactAction(input: ContactInput): Promise<ContactR
   const data = parsed.data;
 
   if (data.website.trim().length > 0) {
-    return { ok: true, message: "Thank you — your message has been received." };
+    return { ok: true, message: "Message sent. We will reply within one business day." };
   }
 
   const headerList = await headers();
@@ -81,7 +81,7 @@ export async function submitContactAction(input: ContactInput): Promise<ContactR
       return { ok: false, message: FRIENDLY_FAILURE };
     }
 
-    return { ok: true, message: "Thank you — your message is on its way. We'll be in touch soon." };
+    return { ok: true, message: "Message sent. We will reply within one business day." };
   } catch (error) {
     console.error("[contact] Failed to send enquiry:", error);
     return { ok: false, message: FRIENDLY_FAILURE };

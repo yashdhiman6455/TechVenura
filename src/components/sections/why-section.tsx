@@ -1,73 +1,142 @@
+"use client";
+
 import { Check, Compass, Droplets, Layers, ShieldCheck } from "lucide-react";
+import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
+import {
+  ScrollCascadeDeck,
+  ScrollOrbitalRings,
+  ScrollParallax,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/shared/motion-primitives";
+import { cn } from "@/lib/utils";
 
 const principles = [
   {
+    number: "01",
     icon: Droplets,
-    title: "Flow over friction",
-    text: "Smooth experiences and streamlined processes, without unnecessary complexity.",
+    badgeClass: "bg-[#2563EB]/12 border-[#2563EB]/30 text-[#1D4ED8] dark:text-[#60A5FA]",
+    spotlight: "rgba(37, 99, 235, 0.11)",
+    title: "Keep it simple",
+    text: "We remove steps, screens and code that don't earn their place.",
   },
   {
+    number: "02",
     icon: Compass,
-    title: "Clarity first",
-    text: "Clear goals, transparent communication, and decisions you can understand.",
+    badgeClass: "bg-[#7C3AED]/12 border-[#7C3AED]/30 text-[#7C3AED] dark:text-[#A78BFA]",
+    spotlight: "rgba(124, 58, 237, 0.11)",
+    title: "No surprises",
+    text: "You see scope, progress and trade-offs before they become problems.",
   },
   {
+    number: "03",
     icon: Layers,
-    title: "Built to last",
-    text: "Clean architecture and thoughtful details that make future changes straightforward.",
+    badgeClass: "bg-[#0D9488]/12 border-[#0D9488]/30 text-[#0D9488] dark:text-[#2DD4BF]",
+    spotlight: "rgba(13, 148, 136, 0.11)",
+    title: "Built to grow",
+    text: "Clean foundations make the next feature easier to add.",
   },
   {
+    number: "04",
     icon: ShieldCheck,
-    title: "Quality by default",
-    text: "Accessibility, performance, and security considered from the very beginning.",
+    badgeClass: "bg-[#D97706]/12 border-[#D97706]/30 text-[#D97706] dark:text-[#FBBF24]",
+    spotlight: "rgba(217, 119, 6, 0.11)",
+    title: "Quality from day one",
+    text: "Speed, security and accessibility are part of the build.",
   },
 ];
 
 export function WhySection() {
   return (
-    <section className="relative overflow-hidden bg-card/60 py-20 sm:py-28" aria-labelledby="why-heading">
-      <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div>
+    <Section
+      tone="stone"
+      bordered="both"
+      container={false}
+      className="overflow-hidden"
+      aria-labelledby="why-heading"
+    >
+      <div aria-hidden="true" className="bg-noise-overlay pointer-events-none absolute inset-0" />
+      <ScrollOrbitalRings tone="violet" size="lg" position="right" className="opacity-70" />
+
+      <div className="container-page relative grid items-stretch grid-gap lg:grid-cols-12">
+        <ScrollParallax offset={32} className="flex flex-col lg:col-span-5 lg:h-full">
           <SectionHeading
-            eyebrow="Why TechVenura"
-            title="Depth in the craft. Calm in the collaboration."
-            description="Water shapes itself to the terrain while staying strong at its core. We bring that same adaptability to every engagement."
+            eyebrow="Why Work With Us"
+            title="Always know where your project stands."
+            italicPhrase="project stands."
+            description="Work directly with the people building your product, with clear milestones and honest advice."
           />
-          <ul className="mt-8 space-y-3">
-            {[
-              "Senior, hands-on engineering",
-              "Design and development under one roof",
-              "No invented claims—just clear deliverables",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-3 text-sm font-medium text-foreground/90">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                  <Check className="size-3.5" aria-hidden="true" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {principles.map((item) => {
+
+          <div className="mt-6 lg:mt-auto lg:pt-6">
+            <StaggerGroup
+              className="divide-y divide-border border-y border-border"
+              stagger={0.06}
+            >
+              {[
+                "Direct access to senior builders",
+                "Design and engineering in one team",
+                "Clear deliverables at every stage",
+              ].map((item) => (
+                <StaggerItem key={item}>
+                  <div className="flex min-h-11 items-center gap-3 py-3 text-base leading-[1.6] font-medium text-foreground">
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[#0D9488]/35 bg-[#0D9488]/10 text-[#0D9488] dark:text-[#2DD4BF]">
+                      <Check className="size-3" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </div>
+        </ScrollParallax>
+
+        <div className="grid items-stretch grid-gap sm:grid-cols-2 lg:col-span-7 lg:h-full">
+          {principles.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
+              <ScrollCascadeDeck
                 key={item.title}
-                data-gsap-reveal
-                className="rounded-3xl border border-border/80 bg-background p-6 shadow-[0_14px_40px_-28px_rgba(6,40,61,0.35)]"
+                column={idx % 2 === 0 ? 0 : 2}
+                className="h-full"
               >
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </div>
+                <SpotlightCard
+                  spotlightColor={item.spotlight}
+                  className="flex h-full flex-col justify-between card-padding transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={cn(
+                        "relative flex size-10 items-center justify-center rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-6",
+                        item.badgeClass,
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-1 rounded-xl border border-dashed border-current opacity-0 transition-all duration-500 group-hover:rotate-45 group-hover:opacity-65"
+                      />
+                      <Icon
+                        className="relative size-4.5 transition-transform duration-300 group-hover:scale-110"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="text-xs font-bold tracking-[0.16em] text-muted-foreground transition-colors group-hover:text-foreground">
+                      {item.number}
+                    </span>
+                  </div>
+                  <div className="mt-4">
+                    <h3 className="font-heading text-lg font-bold tracking-tight sm:text-xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-[1.6] text-muted-foreground">{item.text}</p>
+                  </div>
+                </SpotlightCard>
+              </ScrollCascadeDeck>
             );
           })}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

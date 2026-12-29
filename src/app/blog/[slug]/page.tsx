@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
+import { Reveal } from "@/components/shared/motion-primitives";
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { siteConfig } from "@/data/site";
 
@@ -21,7 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.excerpt },
+    openGraph: {
+      type: "article",
+      title: `${post.title} | TechVenura`,
+      description: post.excerpt,
+      url: `/blog/${post.slug}`,
+    },
   };
 }
 
@@ -47,40 +54,49 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
-      <article className="container-page max-w-3xl py-14 sm:py-20">
+      <RouteViewTransition>
+        <article className="container-page max-w-3xl py-14 sm:py-20">
         <Link
           href="/blog"
+          transitionTypes={["nav-back"]}
           className="inline-flex items-center gap-2 rounded-full text-sm font-semibold text-primary hover:underline"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" /> All articles
+          <ArrowLeft className="size-4" aria-hidden="true" /> All Articles
         </Link>
 
-        <header className="mt-8">
-          <Badge>{post.category}</Badge>
-          <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl">
-            {post.title}
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {post.excerpt}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
-            <span>{post.author}</span>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="size-3.5" aria-hidden="true" /> {post.date}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-3.5" aria-hidden="true" /> {post.readingTime}
-            </span>
-          </div>
-        </header>
+        <Reveal>
+          <header className="mt-8">
+            <Badge>{post.category}</Badge>
+            <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl">
+              {post.title}
+            </h1>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {post.excerpt}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
+              <span>{post.author}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="size-3.5" aria-hidden="true" /> {post.formattedDate}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="size-3.5" aria-hidden="true" /> {post.readingTime}
+              </span>
+            </div>
+          </header>
+        </Reveal>
 
-        <div className="mt-10 border-t border-border pt-8">
-          <Content />
-        </div>
+        <Reveal delay={0.1}>
+          <div className="mt-10 border-t border-border pt-8">
+            <Content />
+          </div>
+        </Reveal>
       </article>
       <CtaSection />
+      </RouteViewTransition>
     </>
   );
 }

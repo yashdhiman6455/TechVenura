@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { Hero } from "@/components/sections/hero";
 import { TechStrip } from "@/components/sections/tech-strip";
 import { ServicesSection } from "@/components/sections/services-section";
@@ -9,35 +10,57 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { siteConfig } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "TechVenura | Software Engineering, Design & AI",
-  description: siteConfig.description,
-  alternates: { canonical: "/" },
-};
+const homeTitle = "Web, Mobile App & AI Development Company | TechVenura";
+const homeDescription =
+  "TechVenura builds fast websites, mobile apps, AI automation and cloud systems for growing businesses. Tell us about your project today.";
 
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  description: siteConfig.description,
+export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: "/",
+  },
 };
 
 export default function Home() {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: homeDescription,
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: siteConfig.email,
+      telephone: siteConfig.phone,
+      url: siteConfig.whatsappHref,
+    },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
-      <Hero />
-      <TechStrip />
-      <ServicesSection />
-      <WhySection />
-      <ProcessSection />
-      <ProjectsSection />
-      <FaqSection />
-      <CtaSection />
+      <RouteViewTransition>
+        <Hero />
+        <TechStrip />
+        <ServicesSection />
+        <WhySection />
+        <ProcessSection />
+        <ProjectsSection />
+        <FaqSection />
+        <CtaSection />
+      </RouteViewTransition>
     </>
   );
 }

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const projectTypes = [
   "Web Development",
-  "Mobile App",
+  "Mobile Apps",
   "UI/UX Design",
   "AI & Automation",
   "Cloud & DevOps",
@@ -55,15 +55,15 @@ export const timelines = [
 
 export const contactSchema = z
   .object({
-    name: z.string().trim().min(2, "Please enter your name").max(100),
-    email: z.string().trim().email("Please enter a valid email").max(160),
+    name: z.string().trim().min(2, "Enter your name.").max(100),
+    email: z.string().trim().email("Enter a valid email address.").max(160),
     company: z.string().trim().max(120).optional().default(""),
-    projectType: z.enum(projectTypes, { error: "Please choose a project type" }),
+    projectType: z.enum(projectTypes, { error: "Select a service type." }),
     currency: z.enum(budgetCurrencies).default("INR"),
-    budgetRange: z.string().trim().min(1, "Please choose a budget range").max(60),
-    timeline: z.enum(timelines, { error: "Please choose a timeline" }),
-    subject: z.string().trim().min(3, "Please add a subject").max(160),
-    message: z.string().trim().min(10, "Please tell us a little about your project").max(4000),
+    budgetRange: z.string().trim().min(1, "Select a budget range.").max(60),
+    timeline: z.enum(timelines, { error: "Select a timeline." }),
+    subject: z.string().trim().min(3, "Add a short project subject.").max(160),
+    message: z.string().trim().min(10, "Tell us a bit more about your project (at least 10 characters).").max(4000),
     website: z.string().max(200).optional().default(""),
   })
   .superRefine((data, ctx) => {
@@ -72,7 +72,7 @@ export const contactSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["budgetRange"],
-        message: "Please choose a budget range for the selected currency",
+        message: "Choose a budget range for the selected currency.",
       });
     }
   });

@@ -2,10 +2,18 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
 import { siteConfig } from "@/data/site";
 
+const privacyDescription =
+  "Read the TechVenura privacy policy template explaining how project enquiry data is collected, used, stored and protected.";
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How TechVenura collects, uses, and protects information.",
+  description: privacyDescription,
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy Policy | TechVenura",
+    description: privacyDescription,
+    url: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {
@@ -36,7 +44,7 @@ export default function PrivacyPage() {
           <h2 className="font-heading text-xl font-bold text-foreground">Retention and security</h2>
           <p className="mt-3">
             We keep enquiry data only as long as needed for our communication and legal obligations,
-            and apply reasonable technical and organizational safeguards.
+            and apply reasonable technical and organisational safeguards.
           </p>
         </section>
         <section>

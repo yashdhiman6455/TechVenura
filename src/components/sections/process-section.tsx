@@ -1,102 +1,281 @@
-import { SectionHeading } from "@/components/shared/section-heading";
+"use client";
 
-const steps = [
+import * as React from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/shared/section-heading";
+import {
+  EASE_FLUID,
+  ScrollApertureReveal,
+  ScrollScene,
+  SPRING_SNAPPY,
+} from "@/components/shared/motion-primitives";
+import { gsap, ScrollTrigger, ensureGsapRegistered, useGSAP } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+
+const stages = [
   {
     number: "01",
     title: "Discover",
-    text: "We learn your goals, users, and constraints, then align on a focused scope.",
+    accent: "#2563EB",
+    text: "We align on your business goals, user needs and timeline before writing code.",
+    output: "Clear scope map and build plan",
+    image: "/images/editorial/studio-lounge.jpg",
+    caption: "Stage 01: Discovery",
   },
   {
     number: "02",
     title: "Design",
-    text: "Structure, flows, and visuals come together into a clear product direction.",
+    accent: "#7C3AED",
+    text: "You review clickable screens and flows early so the product feels intuitive.",
+    output: "Clickable flows and UI system",
+    image: "/images/editorial/project-atlas.jpg",
+    caption: "Stage 02: Product Design",
   },
   {
     number: "03",
     title: "Build",
-    text: "We engineer in clean iterations with performance and quality built in.",
+    accent: "#0D9488",
+    text: "We build in weekly sprints with preview links so you test real progress.",
+    output: "Working software previews every week",
+    image: "/images/editorial/project-pulse.jpg",
+    caption: "Stage 03: Engineering",
   },
   {
     number: "04",
     title: "Launch",
-    text: "Thorough testing, smooth release, and a confident handover to production.",
+    accent: "#D97706",
+    text: "We test every key flow, launch carefully and give your team clear guides.",
+    output: "Live product and handover guide",
+    image: "/images/editorial/project-harbor.jpg",
+    caption: "Stage 04: Launch",
   },
   {
     number: "05",
     title: "Support",
-    text: "Monitoring, improvements, and ongoing partnership as your product grows.",
+    accent: "#0284C7",
+    text: "We monitor uptime, improve performance and add features as your business grows.",
+    output: "Uptime monitoring and roadmap updates",
+    image: "/images/editorial/project-atlas.jpg",
+    caption: "Stage 05: Ongoing Care",
   },
 ];
 
 export function ProcessSection() {
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const previewPinRef = React.useRef<HTMLDivElement>(null);
+  const previewImageRef = React.useRef<HTMLDivElement>(null);
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const reduceMotion = useReducedMotion();
+
+  useGSAP(
+    () => {
+      ensureGsapRegistered();
+      const section = sectionRef.current;
+      const previewPin = previewPinRef.current;
+      const list = listRef.current;
+      if (!section || !previewPin || !list) return;
+
+      const stageButtons = list.querySelectorAll<HTMLElement>("[data-process-stage]");
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        stageButtons.forEach((btn, idx) => {
+          ScrollTrigger.create({
+            trigger: btn,
+            start: "top 56%",
+            end: "bottom 56%",
+            onEnter: () => setActiveIndex(idx),
+            onEnterBack: () => setActiveIndex(idx),
+          });
+        });
+
+        if (previewImageRef.current) {
+          gsap.fromTo(
+            previewImageRef.current,
+            { yPercent: -10, scale: 1.12 },
+            {
+              yPercent: 10,
+              scale: 1.12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: list,
+                start: "top 85%",
+                end: "bottom 15%",
+                scrub: 0.75,
+              },
+            },
+          );
+        }
+      });
+
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        if (list.offsetHeight - previewPin.offsetHeight < 24) return;
+        ScrollTrigger.create({
+          trigger: list,
+          pin: previewPin,
+          start: "top 92px",
+          end: () => `+=${Math.max(1, list.offsetHeight - previewPin.offsetHeight)}`,
+          pinSpacing: false,
+          invalidateOnRefresh: true,
+        });
+      });
+    },
+    { scope: sectionRef },
+  );
+
+  const active = stages[activeIndex];
+
   return (
-    <section className="py-20 sm:py-28" aria-labelledby="process-heading" data-gsap-process>
-      <div className="container-page">
+    <Section
+      ref={sectionRef}
+      aria-labelledby="process-heading"
+    >
+      <div className="section-header-gap flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
-          eyebrow="How we work"
-          title="A process that keeps moving"
-          description="Five clear stages designed to reduce uncertainty and keep momentum flowing."
-          align="center"
-          className="mb-14"
+          eyebrow="Process"
+          title="Our software development process"
+          italicPhrase="development process"
+          description="Five clear stages, so you always know what happens next and what you'll receive."
+          className="max-w-2xl"
         />
+        <p style={{ color: active.accent }} className="text-xs font-bold tracking-[0.18em] uppercase shrink-0">
+          Stage {active.number} / 05
+        </p>
+      </div>
 
-        <div className="relative">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1000 60"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute top-6 left-0 hidden h-16 w-full lg:block"
-            data-gsap-process-line
-          >
-            <path
-              d="M0 30C80 4 140 56 220 30S360 4 440 30S580 56 660 30S800 4 880 30S960 50 1000 30"
-              fill="none"
-              stroke="var(--border)"
-              strokeWidth="3"
-            />
-            <path
-              d="M0 30C80 4 140 56 220 30S360 4 440 30S580 56 660 30S800 4 880 30S960 50 1000 30"
-              fill="none"
-              stroke="url(#process-gradient)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              data-gsap-process-path
-            />
-            <defs>
-              <linearGradient id="process-gradient" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#1363DF" />
-                <stop offset="50%" stopColor="#47B5FF" />
-                <stop offset="100%" stopColor="#22D3EE" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <div className="absolute top-3 bottom-3 left-5 w-0.5 bg-border lg:hidden" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="absolute top-3 bottom-3 left-5 w-0.5 origin-top bg-gradient-to-b from-blue via-aqua to-cyan lg:hidden"
-            data-gsap-process-mobile-line
-          />
-
-          <ol className="grid gap-6 lg:grid-cols-5 lg:gap-5">
-            {steps.map((step) => (
-              <li
-                key={step.number}
-                className="relative pl-14 lg:pl-0"
-                data-gsap-process-step
-              >
-                <span className="absolute top-0 left-0 flex size-11 items-center justify-center rounded-full border-2 border-primary/40 bg-background font-heading text-xs font-extrabold text-primary lg:static lg:mb-10 lg:size-14 lg:text-sm">
-                  {step.number}
-                </span>
-                <div className="rounded-3xl border border-border/80 bg-card p-5 shadow-[0_12px_36px_-26px_rgba(6,40,61,0.35)] sm:p-6">
-                  <h3 className="font-heading text-lg font-bold">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+      <div className="grid items-start grid-gap lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <div ref={previewPinRef}>
+            <ScrollApertureReveal>
+              <div className="rounded-2xl border border-border bg-card card-padding shadow-[0_20px_60px_-34px_rgba(11,18,32,0.18)]">
+                <div className="mb-3 flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                  <span>Stage Output</span>
+                  <span style={{ color: active.accent }}>{active.number} · {active.title}</span>
                 </div>
-              </li>
-            ))}
-          </ol>
+
+                <div className="grid grid-cols-5 gap-2" aria-hidden="true">
+                  {stages.map((stage, idx) => (
+                    <span
+                      key={stage.number}
+                      style={{
+                        backgroundColor: idx <= activeIndex ? active.accent : undefined,
+                      }}
+                      className={cn(
+                        "h-1.5 rounded-full transition-colors duration-300",
+                        idx > activeIndex && "bg-secondary",
+                      )}
+                    />
+                  ))}
+                </div>
+
+                <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
+                  <div
+                    ref={previewImageRef}
+                    className="relative size-full will-change-transform"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={active.number}
+                        initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.38, ease: EASE_FLUID }}
+                        className="relative size-full"
+                      >
+                        <Image
+                          src={active.image}
+                          alt={`${active.title} stage photograph`}
+                          fill
+                          quality={95}
+                          sizes="(max-width: 1024px) 100vw, 45vw"
+                          className="tv-photo-sharp object-cover"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {active.caption}
+                  </span>
+                  <span className="text-xs font-semibold text-foreground">
+                    {active.output}
+                  </span>
+                </div>
+              </div>
+            </ScrollApertureReveal>
+          </div>
+        </div>
+
+        <div ref={listRef} className="grid grid-gap lg:col-span-6">
+          {stages.map((stage, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <ScrollScene
+                key={stage.number}
+                from="bottom"
+                distance={64 + idx * 14}
+                yOffset={42}
+              >
+                <motion.button
+                  data-process-stage
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  aria-pressed={isActive}
+                  whileHover={reduceMotion ? undefined : { x: 4 }}
+                  transition={SPRING_SNAPPY}
+                  style={isActive ? { borderColor: `${stage.accent}88` } : undefined}
+                  className={cn(
+                    "relative min-h-11 w-full cursor-pointer rounded-2xl border card-padding text-left transition-all duration-250 focus-visible:outline-none",
+                    isActive
+                      ? "bg-card shadow-[0_16px_45px_-24px_rgba(11,18,32,0.18)]"
+                      : "border-border bg-card/70 hover:border-foreground/25 hover:bg-card",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-baseline gap-3">
+                      <span
+                        style={{ color: isActive ? stage.accent : undefined }}
+                        className="text-xs font-bold tracking-[0.16em] text-muted-foreground"
+                      >
+                        {stage.number}
+                      </span>
+                      <div>
+                        <h3 className="font-heading text-lg font-bold tracking-tight sm:text-xl">
+                          {stage.title}
+                        </h3>
+                        <p className="mt-2 text-base leading-[1.6] text-muted-foreground">
+                          {stage.text}
+                        </p>
+                        <p
+                          style={{ color: isActive ? stage.accent : undefined }}
+                          className="mt-3 text-xs font-semibold text-muted-foreground"
+                        >
+                          You receive: {stage.output}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: isActive ? stage.accent : undefined }}
+                      className={cn(
+                        "mt-1.5 size-2.5 shrink-0 rounded-full transition-colors",
+                        !isActive && "bg-border",
+                      )}
+                    />
+                  </div>
+                </motion.button>
+              </ScrollScene>
+            );
+          })}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,35 +1,58 @@
 "use client";
 
 import * as React from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/shared/theme-provider";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SPRING_SNAPPY } from "@/components/shared/motion-primitives";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [turn, setTurn] = React.useState(0);
+  const reduceMotion = useReducedMotion();
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+
+  const isDark = mounted && resolvedTheme === "dark";
 
   const toggle = () => {
     const current = resolvedTheme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light");
     setTheme(current === "dark" ? "light" : "dark");
-    setTurn((value) => value + 1);
   };
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggle}
+      whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+      transition={SPRING_SNAPPY}
       aria-label="Toggle color theme"
       title="Toggle color theme"
       className={cn(
-        "tv-theme-toggle relative flex size-10 items-center justify-center overflow-hidden rounded-full border border-border/80 bg-card/70 text-foreground backdrop-blur-md transition-colors hover:border-aqua/50 hover:bg-aqua/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        className
+        "relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-border bg-card/70 text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none",
+        className,
       )}
     >
-      <span key={turn} data-turn={turn} className={cn("tv-theme-icon", turn > 0 && "tv-theme-icon-spin")}>
-        <Sun className="tv-icon-sun size-5" aria-hidden="true" />
-        <Moon className="tv-icon-moon size-5" aria-hidden="true" />
-      </span>
-    </button>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={isDark ? "sun" : "moon"}
+          initial={reduceMotion ? false : { rotate: -70, scale: 0.6, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          exit={reduceMotion ? undefined : { rotate: 70, scale: 0.6, opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-center"
+        >
+          {isDark ? (
+            <Sun className="size-4 text-accent" aria-hidden="true" />
+          ) : (
+            <Moon className="size-4" aria-hidden="true" />
+          )}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   );
 }

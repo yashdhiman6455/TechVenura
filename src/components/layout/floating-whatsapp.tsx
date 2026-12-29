@@ -1,31 +1,56 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "motion/react";
-import { MessageCircle } from "lucide-react";
+import * as React from "react";
+import { useReducedMotion } from "motion/react";
+import { socialIcons } from "@/components/brand/social-icons";
 import { siteConfig } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+const WhatsAppIcon = socialIcons.WhatsApp;
 
 export function FloatingWhatsApp() {
   const href = siteConfig.whatsappHref;
+  const reduceMotion = useReducedMotion();
+  const [hiddenDuringHero, setHiddenDuringHero] = React.useState(true);
+
+  React.useEffect(() => {
+    const syncScroll = () => {
+      const threshold = window.innerWidth < 1024 ? 260 : 180;
+      setHiddenDuringHero(window.scrollY < threshold);
+    };
+
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    window.addEventListener("resize", syncScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", syncScroll);
+      window.removeEventListener("resize", syncScroll);
+    };
+  }, []);
+
+  const showFloating = reduceMotion || !hiddenDuringHero;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.6, duration: 0.3 }}
-      className="fixed right-5 bottom-5 z-40 sm:right-7 sm:bottom-7"
+    <div
+      className={cn(
+        "pointer-events-none fixed right-4 bottom-4 z-40 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-6 sm:bottom-6 xl:right-8 xl:bottom-8",
+        showFloating ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+      )}
     >
-      <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.96 }}>
-        <Link
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with TechVenura on WhatsApp"
-          className="tv-ripple flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(6,40,61,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
-        >
-          <MessageCircle className="size-7" aria-hidden="true" />
-        </Link>
-      </motion.div>
-    </motion.div>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={showFloating ? 0 : -1}
+        aria-hidden={!showFloating}
+        aria-label="Chat with TechVenura on WhatsApp"
+        className={cn(
+          "flex size-11 items-center justify-center rounded-full border border-[#1DA851] bg-[#25D366] text-white shadow-[0_14px_32px_-12px_rgba(37,211,102,0.55)] transition-[transform,border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#1EBE5D] focus-visible:outline-none",
+          showFloating ? "pointer-events-auto" : "pointer-events-none",
+        )}
+      >
+        <WhatsAppIcon className="size-5" />
+      </a>
+    </div>
   );
 }

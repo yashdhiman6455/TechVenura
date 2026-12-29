@@ -1,146 +1,332 @@
 "use client";
 
 import * as React from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Check, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/shared/magnetic";
+import {
+  AnimatedArrow,
+  EASE_FLUID,
+  Reveal,
+  SPRING_SNAPPY,
+} from "@/components/shared/motion-primitives";
 import { DropIcon } from "@/components/sections/drop-icon";
-import { ServiceDropVisual } from "@/components/sections/service-drop-visual";
 import {
   serviceDropOptions,
   type ServiceDropId,
 } from "@/data/service-drop";
+import { cn } from "@/lib/utils";
 
-const desktopPlacement = [
-  "md:col-start-1 md:row-start-1",
-  "md:col-start-3 md:row-start-1",
-  "md:col-start-1 md:row-start-2",
-  "md:col-start-3 md:row-start-2",
-];
+interface DisciplineMeta {
+  subtitle: string;
+  figure: string;
+  image: string;
+  imageAlt: string;
+  serviceHref: string;
+  stack: [string, string, string];
+  cadence: string;
+}
+
+const dropVisuals: Record<ServiceDropId, DisciplineMeta> = {
+  website: {
+    subtitle: "Fast websites that bring in leads",
+    figure: "Concept 01: Web Development",
+    image: "/images/editorial/project-atlas.jpg",
+    imageAlt: "Modern engineered web application workspace",
+    serviceHref: "/services/web-development",
+    stack: ["Next.js", "Edge CDN", "Headless CMS"],
+    cadence: "Built in weekly sprints",
+  },
+  mobile: {
+    subtitle: "Apps for iOS and Android",
+    figure: "Concept 02: Mobile Apps",
+    image: "/images/editorial/project-pulse.jpg",
+    imageAlt: "Minimal matte smartphone running crafted mobile interface",
+    serviceHref: "/services/mobile-apps",
+    stack: ["iOS & Android", "Offline Sync", "Store Release"],
+    cadence: "Smooth cross-platform delivery",
+  },
+  automation: {
+    subtitle: "Save your team hours every week",
+    figure: "Concept 03: AI & Automation",
+    image: "/images/editorial/studio-lounge.jpg",
+    imageAlt: "Architectural engineering studio built for AI collaboration",
+    serviceHref: "/services/ai-and-automation",
+    stack: ["AI Copilots", "Workflows", "Telemetry"],
+    cadence: "Measured operational time saved",
+  },
+  cloud: {
+    subtitle: "Reliable hosting and safer releases",
+    figure: "Concept 04: Cloud & DevOps",
+    image: "/images/editorial/project-harbor.jpg",
+    imageAlt: "Architectural twilight headquarters representing resilient cloud systems",
+    serviceHref: "/services/cloud-and-devops",
+    stack: ["CI/CD", "Zero-Downtime", "Observability"],
+    cadence: "Monitored uptime and steady releases",
+  },
+};
 
 export function ServiceDrop() {
   const [activeId, setActiveId] = React.useState<ServiceDropId>("website");
-  const [rippleKey, setRippleKey] = React.useState(0);
-  const dropRef = React.useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
-  const tiltX = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
-  const tiltY = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
-  const shiftX = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
-  const shiftY = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
-
-  React.useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const onMove = (event: PointerEvent) => {
-      const rect = dropRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      const dx = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / 320));
-      const dy = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / 320));
-      tiltY.set(dx * 7);
-      tiltX.set(-dy * 7);
-      shiftX.set(dx * 4);
-      shiftY.set(dy * 4);
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, [tiltX, tiltY, shiftX, shiftY]);
-
-  const active = serviceDropOptions.find((item) => item.id === activeId) ?? serviceDropOptions[0];
-
-  const select = (id: ServiceDropId) => {
-    if (id === activeId) return;
-    setActiveId(id);
-    setRippleKey((value) => value + 1);
-  };
+  const activeIndex = Math.max(
+    0,
+    serviceDropOptions.findIndex((item) => item.id === activeId),
+  );
+  const active = serviceDropOptions[activeIndex] ?? serviceDropOptions[0];
+  const visual = dropVisuals[active.id];
 
   return (
-    <div className="flex flex-col gap-5 md:grid md:grid-cols-[1fr_auto_1fr] md:grid-rows-2 md:items-center md:gap-3">
-      <div
-        ref={dropRef}
-        aria-hidden="true"
-        className="relative mx-auto aspect-square w-full max-w-[250px] shrink-0 md:col-start-2 md:row-start-1 md:row-span-2"
-      >
-        <div className="absolute inset-2 rounded-full bg-gradient-to-br from-blue/25 via-aqua/25 to-cyan/20 blur-2xl" />
-        <div className="absolute inset-6 rounded-full border border-aqua/25" />
-        <motion.div
-          style={{ rotateX: tiltX, rotateY: tiltY, x: shiftX, y: shiftY, transformPerspective: 800 }}
-          className="relative size-full"
-        >
-          <div className="tv-drop-float size-full">
-            <ServiceDropVisual
-              id={activeId}
-              rippleKey={rippleKey}
-              onTap={() => setRippleKey((value) => value + 1)}
-            />
-          </div>
-        </motion.div>
-      </div>
+    <Reveal>
+      <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-[#060A14] card-padding text-[#F8FAFC] shadow-[0_24px_70px_-28px_rgba(6,10,20,0.75)]">
+        {/* Continuous current top thread */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 left-0 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--current-line)] to-transparent opacity-60"
+        />
 
-      <div
-        role="group"
-        aria-label="Choose the service you need"
-        className="grid grid-cols-2 gap-2.5 md:contents"
-      >
-        {serviceDropOptions.map((option, index) => {
-          const isActive = option.id === activeId;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => select(option.id)}
-              className={`flex min-h-[64px] items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left text-sm font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                desktopPlacement[index]
-              } ${
-                isActive
-                  ? "border-aqua/70 bg-aqua/15 text-ocean shadow-[0_10px_30px_-14px_rgba(19,99,223,0.45)] dark:text-foam"
-                  : "border-border/80 bg-card/70 text-foreground/80 backdrop-blur-md hover:border-aqua/40 hover:bg-card"
-              }`}
-            >
-              <DropIcon
-                id={option.id}
-                className={`size-6 shrink-0 ${isActive ? "text-blue dark:text-aqua" : "text-muted-foreground"}`}
-              />
-              <span className="leading-snug">{option.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div
-        aria-live="polite"
-        className="rounded-3xl border border-aqua/25 bg-card/75 p-5 shadow-[0_20px_60px_-30px_rgba(6,40,61,0.5)] backdrop-blur-xl sm:p-6 md:col-span-3"
-      >
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        {/* Header row: strict 12px eyebrow -> heading spacing, 24px/32px section header gap */}
+        <div className="section-header-gap flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
-            <p className="text-xs font-bold tracking-wider text-blue uppercase dark:text-aqua">
-              {active.eyebrow}
-            </p>
-            <h2 className="mt-1 min-h-14 font-heading text-lg font-bold tracking-tight sm:text-xl">
-              {active.title}
+            <div className="flex items-center gap-3">
+              <span className="size-2 rounded-full bg-[#3B82F6]" aria-hidden="true" />
+              <p className="text-xs font-bold tracking-[0.16em] text-[#60A5FA] uppercase">
+                Project Scope
+              </p>
+              <span className="text-xs text-white/30" aria-hidden="true">·</span>
+              <span className="font-mono text-xs font-medium text-[#94A3B8]">
+                0{activeIndex + 1} / 0{serviceDropOptions.length}
+              </span>
+            </div>
+            <h2 className="mt-3 heading-h2 text-[#F8FAFC]">
+              What do you need to{" "}
+              <span className="text-[#60A5FA]">build?</span>
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{active.description}</p>
+          </div>
+
+          <span className="rounded-full border border-white/12 bg-[#0C1322] px-4 py-2 text-xs font-semibold tracking-wide text-[#CBD5E1]">
+            Interactive Guide
+          </span>
+        </div>
+
+        {/* Asymmetrical workbench: flush top and bottom alignment without stretching cards */}
+        <div className="grid items-stretch grid-gap lg:grid-cols-12">
+          <LayoutGroup id="commission-index">
+            <div
+              role="group"
+              aria-label="Choose the service you need"
+              className="flex flex-col gap-3 lg:h-full lg:justify-between lg:col-span-5"
+            >
+              {serviceDropOptions.map((option, index) => {
+                const isActive = option.id === activeId;
+                const optVisual = dropVisuals[option.id];
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveId(option.id)}
+                    className={cn(
+                      "group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border p-4 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none lg:min-h-24 lg:p-5",
+                      isActive
+                        ? "border-[#3B82F6]/60 bg-[#0C1322] text-[#F8FAFC]"
+                        : "border-white/10 bg-[#080E1B] text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]",
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="service-drop-active-rail"
+                        transition={SPRING_SNAPPY}
+                        aria-hidden="true"
+                        className="absolute top-3 bottom-3 left-0 w-[2.5px] rounded-r-full bg-[var(--current-line)]"
+                      />
+                    )}
+
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span
+                        className={cn(
+                          "font-mono text-xs font-bold tracking-wider transition-colors duration-200",
+                          isActive ? "text-[#60A5FA]" : "text-white/40 group-hover:text-white/75",
+                        )}
+                      >
+                        0{index + 1}
+                      </span>
+                      <span
+                        className={cn(
+                          "relative flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#3B82F6]/60",
+                          isActive
+                            ? "border-[#3B82F6]/45 bg-[#1D4ED8]/18 text-[#60A5FA]"
+                            : "border-white/10 bg-white/[0.03] text-[#94A3B8] group-hover:bg-white/[0.07] group-hover:text-white",
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -inset-1 rounded-xl border border-dashed border-[#60A5FA]/35 opacity-0 transition-all duration-500 group-hover:rotate-45 group-hover:opacity-100"
+                        />
+                        <DropIcon id={option.id} className="relative size-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-heading text-base font-bold leading-tight text-inherit lg:text-xl">
+                          {option.label}
+                        </p>
+                        <p className="mt-1 text-sm leading-tight text-[#94A3B8] lg:text-base">
+                          {optVisual.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className={cn(
+                        "size-4 shrink-0 transition-all duration-200",
+                        isActive
+                          ? "translate-x-0 text-[#60A5FA] opacity-100"
+                          : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-75",
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+
+          <div className="lg:col-span-7">
+            <div
+              aria-live="polite"
+              className="flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0C1322] lg:h-full"
+            >
+              <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#060A14] lg:max-h-[144px]">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={active.id}
+                    initial={
+                      reduceMotion
+                        ? false
+                        : { clipPath: "inset(0 100% 0 0)", scale: 1.08, opacity: 0.4 }
+                    }
+                    animate={{ clipPath: "inset(0 0% 0 0)", scale: 1, opacity: 1 }}
+                    exit={
+                      reduceMotion
+                        ? undefined
+                        : { clipPath: "inset(0 0 0 100%)", scale: 1, opacity: 0.3 }
+                    }
+                    transition={{ duration: 0.52, ease: EASE_FLUID }}
+                    className="relative size-full will-change-transform"
+                  >
+                    <Image
+                      src={visual.image}
+                      alt={visual.imageAlt}
+                      fill
+                      loading="lazy"
+                      quality={95}
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      className="tv-photo-sharp object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#0C1322] via-[#0C1322]/35 to-transparent"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-6">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#060A14]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#E2E8F0]">
+                    <Layers className="size-3 text-[#60A5FA]" aria-hidden="true" />
+                    <span>{visual.figure}</span>
+                  </span>
+
+                  <div className="hidden items-center gap-2 sm:flex">
+                    {visual.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-white/15 bg-[#060A14]/85 px-3 py-1 text-[11px] font-semibold text-[#CBD5E1]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-4 lg:p-5">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={active.id}
+                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24, ease: EASE_FLUID }}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-xs font-bold tracking-[0.16em] text-[#60A5FA] uppercase">
+                          {active.eyebrow}
+                        </p>
+                        <span className="text-xs font-medium text-[#94A3B8]">
+                          {visual.cadence}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-heading text-xl font-bold leading-[1.2] tracking-tight text-[#F8FAFC] sm:text-2xl">
+                        {active.title}
+                      </h3>
+                      <p className="mt-3 max-w-xl text-base leading-[1.6] text-[#CBD5E1]">
+                        {active.description}
+                      </p>
+
+                      <ul className="mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-3">
+                        {active.includes.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 rounded-xl border border-white/10 bg-[#080E1B] px-3 py-2.5 text-xs font-medium leading-snug text-[#E2E8F0]"
+                          >
+                            <Check className="mt-0.5 size-3.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+                      <div className="flex flex-wrap items-center gap-4">
+                        <Magnetic strength={0.12}>
+                          <Button
+                            asChild
+                            size="default"
+                            className="bg-[#F8FAFC] text-[#060A14] hover:bg-[#E2E8F0]"
+                          >
+                            <Link href={active.href} transitionTypes={["nav-forward"]}>
+                              <span>{active.ctaLabel}</span>
+                              <AnimatedArrow />
+                            </Link>
+                          </Button>
+                        </Magnetic>
+
+                        <Link
+                          href={visual.serviceHref}
+                          transitionTypes={["nav-forward"]}
+                          className="editorial-underline inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold tracking-wide text-[#CBD5E1] transition-colors duration-200 hover:text-white"
+                        >
+                          <span>Explore Service</span>
+                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+
+                      <span className="text-xs font-medium text-[#94A3B8]">
+                        Clear scope and fixed timeline
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </div>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-          {active.includes.map((item) => (
-            <li key={item} className="flex items-center gap-2 text-xs font-medium sm:text-sm">
-              <Check className="size-4 shrink-0 text-blue dark:text-aqua" aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-5">
-          <Button asChild size="lg">
-            <Link href={active.href}>
-              {active.ctaLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
