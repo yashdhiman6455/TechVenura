@@ -15,7 +15,6 @@ import { socialIcons } from "@/components/brand/social-icons";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/shared/magnetic";
 import { AnimatedArrow, Reveal, ScrollGlowBackdrop } from "@/components/shared/motion-primitives";
-import { gsap, ensureGsapRegistered, useGSAP } from "@/lib/motion";
 import { footerData, type FooterLink, type FooterSocial } from "@/data/footer";
 import { siteConfig } from "@/data/site";
 
@@ -28,13 +27,16 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.16em] text-[#38BDF8] uppercase">
+      <p className="text-xs font-bold tracking-[0.16em] text-[var(--dark-surface-accent)] uppercase">
         {title}
       </p>
-      <ul className="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+      <ul className="mt-4 space-y-2.5 text-sm text-[var(--dark-surface-muted)]">
         {links.map((link) => (
           <li key={link.label}>
-            <Link href={link.href} className="footer-link font-medium hover:text-white">
+            <Link
+              href={link.href}
+              className="footer-link font-medium hover:text-[var(--dark-surface-ink)]"
+            >
               {link.label}
             </Link>
           </li>
@@ -49,7 +51,7 @@ function SocialButton({ social }: { social: FooterSocial }) {
   const isLink = social.href.startsWith("http") || social.href.startsWith("/");
   const external = social.href.startsWith("http");
   const classes =
-    "footer-social flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#CBD5E1] hover:border-[#38BDF8]/65 hover:text-white";
+    "footer-social flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[var(--dark-surface-muted)] hover:border-[#60A5FA]/65 hover:text-[var(--dark-surface-ink)]";
 
   if (!isLink) {
     return (
@@ -58,7 +60,7 @@ function SocialButton({ social }: { social: FooterSocial }) {
         aria-label={`${social.label} profile coming soon`}
         data-cursor-state="not-allowed"
         title={`${social.label} profile coming soon`}
-        className="footer-social flex size-10 cursor-not-allowed items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[#64748B] opacity-70"
+        className="footer-social flex size-10 cursor-not-allowed items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[var(--dark-surface-muted)] opacity-55"
       >
         <Icon className="size-4" aria-hidden="true" />
       </span>
@@ -91,44 +93,12 @@ function SocialButton({ social }: { social: FooterSocial }) {
 const noopSubscribe = () => () => {};
 
 export function Footer() {
-  const footerRef = React.useRef<HTMLElement>(null);
-  const wordmarkRef = React.useRef<HTMLParagraphElement>(null);
   const reduceMotion = useReducedMotion();
 
   const year = React.useSyncExternalStore(
     noopSubscribe,
     () => new Date().getFullYear(),
     () => siteConfig.copyrightYear,
-  );
-
-  useGSAP(
-    () => {
-      ensureGsapRegistered();
-      const footer = footerRef.current;
-      const wordmark = wordmarkRef.current;
-      if (!footer || !wordmark) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          wordmark,
-          { y: 96, scale: 0.88, opacity: 0.2 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: footer,
-              start: "top 96%",
-              end: "top 40%",
-              scrub: 0.7,
-            },
-          },
-        );
-      });
-    },
-    { scope: footerRef },
   );
 
   const mouseX = useMotionValue(600);
@@ -151,9 +121,8 @@ export function Footer() {
 
   return (
     <footer
-      ref={footerRef}
       onPointerMove={onPointerMove}
-      className="site-footer relative overflow-hidden border-t border-white/10 bg-[var(--footer-bg)] text-[#F8FAFC]"
+      className="site-footer relative overflow-hidden border-t border-white/10 bg-[var(--footer-bg)] text-[var(--dark-surface-ink)]"
     >
       <div aria-hidden="true" className="bg-noise-overlay pointer-events-none absolute inset-0" />
       <ScrollGlowBackdrop variant="cobalt" />
@@ -165,23 +134,19 @@ export function Footer() {
         />
       )}
 
-      <div className="container-page relative pt-10 pb-5 sm:pt-12">
+      <div className="container-page relative pt-10 pb-6 sm:pt-12 sm:pb-8">
         <Reveal y={22}>
           <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-[#2DD4BF] uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-[var(--dark-surface-accent)] uppercase">
                 Work With Us
               </p>
-              <p className="mt-1.5 font-heading text-xl font-bold tracking-tight text-[#F8FAFC] sm:text-2xl">
+              <p className="mt-1.5 font-heading text-xl font-bold tracking-tight text-[var(--dark-surface-ink)] sm:text-2xl">
                 Ready to turn your idea into software?
               </p>
             </div>
             <Magnetic strength={0.14} className="w-fit shrink-0">
-              <Button
-                asChild
-                size="default"
-                className="bg-[#F8FAFC] text-[#06101E] hover:bg-[#E2E8F0]"
-              >
+              <Button asChild variant="inverse" size="default">
                 <Link href="/contact" transitionTypes={["nav-forward"]}>
                   <span>Start a Project</span>
                   <AnimatedArrow />
@@ -197,21 +162,21 @@ export function Footer() {
               <Link href="/" aria-label="TechVenura home" className="inline-flex items-center">
                 <Logo variant="white" />
               </Link>
-              <p className="max-w-xs text-sm leading-relaxed text-[#CBD5E1]">
+              <p className="max-w-xs text-sm leading-relaxed text-[var(--dark-surface-muted)]">
                 {footerData.description}
               </p>
-              <div className="space-y-1.5 text-sm text-[#E2E8F0]">
+              <div className="space-y-1.5 text-sm text-[var(--dark-surface-muted)]">
                 <a
                   href={footerData.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="footer-link font-medium hover:text-white"
+                  className="footer-link font-medium hover:text-[var(--dark-surface-ink)]"
                 >
                   WhatsApp: {footerData.whatsapp}
                 </a>
                 <a
                   href={`mailto:${footerData.email}`}
-                  className="footer-link block font-medium hover:text-white"
+                  className="footer-link block font-medium hover:text-[var(--dark-surface-ink)]"
                 >
                   {footerData.email}
                 </a>
@@ -235,25 +200,18 @@ export function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-8 border-t border-white/10 pt-6 pb-3 sm:mt-10 sm:pt-8 sm:pb-4">
-          <p
-            ref={wordmarkRef}
-            className="text-center font-heading text-[clamp(2.5rem,10vw,7.75rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-[#F8FAFC]/90 select-none will-change-transform"
-          >
-            Tech<span className="bg-gradient-to-r from-[#38BDF8] to-[#2DD4BF] bg-clip-text text-transparent">Venura</span>
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 pb-20 text-xs font-medium tracking-[0.12em] text-[#CBD5E1] uppercase sm:flex-row sm:items-center sm:justify-between sm:pb-4">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 pb-20 text-xs font-medium tracking-[0.12em] text-[var(--dark-surface-muted)] uppercase sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pb-4">
           <p>© {year} {siteConfig.name}. All rights reserved.</p>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={backToTop}
-            className="footer-link inline-flex items-center gap-2 self-start font-semibold text-[#F8FAFC] hover:text-[#38BDF8] sm:self-auto"
+            className="self-start text-xs font-semibold tracking-[0.12em] text-[var(--dark-surface-ink)] uppercase hover:bg-white/10 hover:text-[var(--dark-surface-accent)] sm:self-auto"
           >
             <span>Back to top</span>
             <ArrowUp className="size-3.5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
     </footer>

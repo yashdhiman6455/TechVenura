@@ -56,7 +56,7 @@ export function TechStrip() {
       <div className="container-page relative flex flex-col items-center grid-gap lg:flex-row">
         <ScrollParallax offset={0} xOffset={-18} className="shrink-0">
           <Reveal y={14}>
-            <p className="editorial-kicker">
+            <p className="text-sm font-semibold text-accent">
               Built on proven technology
             </p>
           </Reveal>

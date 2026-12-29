@@ -160,12 +160,12 @@ export function RotatingSeal({
           textLength="268"
           lengthAdjust="spacing"
           className={cn(
-            "fill-current font-sans text-[9.5px] font-bold tracking-[0.2em] uppercase transition-colors duration-300",
+            "fill-current font-sans text-xs font-bold tracking-[0.18em] uppercase transition-colors duration-300",
             isDarkSurface
-              ? "text-[#E2E8F0] group-hover:text-[#7DD3FC]"
+              ? "text-[var(--dark-surface-ink)] group-hover:text-[var(--dark-surface-accent)]"
               : isAutoSurface
                 ? "text-foreground/85 group-hover:text-accent"
-                : "text-[#1E293B] group-hover:text-[#1D4ED8]",
+                : "text-foreground group-hover:text-accent",
           )}
         >
           <textPath href={`#${pathId}`} startOffset="0%">

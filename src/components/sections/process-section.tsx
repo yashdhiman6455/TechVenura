@@ -18,7 +18,6 @@ const stages = [
   {
     number: "01",
     title: "Discover",
-    accent: "#2563EB",
     text: "We align on your business goals, user needs and timeline before writing code.",
     output: "Clear scope map and build plan",
     image: "/images/editorial/studio-lounge.jpg",
@@ -27,7 +26,6 @@ const stages = [
   {
     number: "02",
     title: "Design",
-    accent: "#7C3AED",
     text: "You review clickable screens and flows early so the product feels intuitive.",
     output: "Clickable flows and UI system",
     image: "/images/editorial/project-atlas.jpg",
@@ -36,7 +34,6 @@ const stages = [
   {
     number: "03",
     title: "Build",
-    accent: "#0D9488",
     text: "We build in weekly sprints with preview links so you test real progress.",
     output: "Working software previews every week",
     image: "/images/editorial/project-pulse.jpg",
@@ -45,7 +42,6 @@ const stages = [
   {
     number: "04",
     title: "Launch",
-    accent: "#D97706",
     text: "We test every key flow, launch carefully and give your team clear guides.",
     output: "Live product and handover guide",
     image: "/images/editorial/project-harbor.jpg",
@@ -54,10 +50,9 @@ const stages = [
   {
     number: "05",
     title: "Support",
-    accent: "#0284C7",
     text: "We monitor uptime, improve performance and add features as your business grows.",
     output: "Uptime monitoring and roadmap updates",
-    image: "/images/editorial/project-atlas.jpg",
+    image: "/images/editorial/process-support.jpg",
     caption: "Stage 05: Ongoing Care",
   },
 ];
@@ -129,10 +124,7 @@ export function ProcessSection() {
   const active = stages[activeIndex];
 
   return (
-    <Section
-      ref={sectionRef}
-      aria-labelledby="process-heading"
-    >
+    <Section ref={sectionRef} aria-labelledby="process-heading">
       <div className="section-header-gap flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           eyebrow="Process"
@@ -141,7 +133,7 @@ export function ProcessSection() {
           description="Five clear stages, so you always know what happens next and what you'll receive."
           className="max-w-2xl"
         />
-        <p style={{ color: active.accent }} className="text-xs font-bold tracking-[0.18em] uppercase shrink-0">
+        <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase shrink-0">
           Stage {active.number} / 05
         </p>
       </div>
@@ -153,29 +145,25 @@ export function ProcessSection() {
               <div className="rounded-2xl border border-border bg-card card-padding shadow-[0_20px_60px_-34px_rgba(11,18,32,0.18)]">
                 <div className="mb-3 flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                   <span>Stage Output</span>
-                  <span style={{ color: active.accent }}>{active.number} · {active.title}</span>
+                  <span className="text-accent">
+                    {active.number} · {active.title}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-5 gap-2" aria-hidden="true">
                   {stages.map((stage, idx) => (
                     <span
                       key={stage.number}
-                      style={{
-                        backgroundColor: idx <= activeIndex ? active.accent : undefined,
-                      }}
                       className={cn(
                         "h-1.5 rounded-full transition-colors duration-300",
-                        idx > activeIndex && "bg-secondary",
+                        idx <= activeIndex ? "bg-accent" : "bg-secondary",
                       )}
                     />
                   ))}
                 </div>
 
                 <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
-                  <div
-                    ref={previewImageRef}
-                    className="relative size-full will-change-transform"
-                  >
+                  <div ref={previewImageRef} className="relative size-full will-change-transform">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={active.number}
@@ -202,9 +190,7 @@ export function ProcessSection() {
                   <span className="text-xs font-medium text-muted-foreground">
                     {active.caption}
                   </span>
-                  <span className="text-xs font-semibold text-foreground">
-                    {active.output}
-                  </span>
+                  <span className="text-xs font-semibold text-foreground">{active.output}</span>
                 </div>
               </div>
             </ScrollApertureReveal>
@@ -225,23 +211,24 @@ export function ProcessSection() {
                   data-process-stage
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  onMouseEnter={() => setActiveIndex(idx)}
                   aria-pressed={isActive}
+                  aria-current={isActive ? "step" : undefined}
                   whileHover={reduceMotion ? undefined : { x: 4 }}
                   transition={SPRING_SNAPPY}
-                  style={isActive ? { borderColor: `${stage.accent}88` } : undefined}
                   className={cn(
                     "relative min-h-11 w-full cursor-pointer rounded-2xl border card-padding text-left transition-all duration-250 focus-visible:outline-none",
                     isActive
-                      ? "bg-card shadow-[0_16px_45px_-24px_rgba(11,18,32,0.18)]"
-                      : "border-border bg-card/70 hover:border-foreground/25 hover:bg-card",
+                      ? "border-accent bg-card opacity-100 shadow-[0_16px_45px_-24px_rgba(11,18,32,0.18)]"
+                      : "border-border bg-card/60 opacity-85 hover:border-foreground/25 hover:bg-card hover:opacity-100",
                   )}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-baseline gap-3">
                       <span
-                        style={{ color: isActive ? stage.accent : undefined }}
-                        className="text-xs font-bold tracking-[0.16em] text-muted-foreground"
+                        className={cn(
+                          "text-xs font-bold tracking-[0.16em]",
+                          isActive ? "text-accent" : "text-muted-foreground",
+                        )}
                       >
                         {stage.number}
                       </span>
@@ -253,8 +240,10 @@ export function ProcessSection() {
                           {stage.text}
                         </p>
                         <p
-                          style={{ color: isActive ? stage.accent : undefined }}
-                          className="mt-3 text-xs font-semibold text-muted-foreground"
+                          className={cn(
+                            "mt-3 text-xs font-semibold",
+                            isActive ? "text-accent" : "text-muted-foreground",
+                          )}
                         >
                           You receive: {stage.output}
                         </p>
@@ -263,10 +252,9 @@ export function ProcessSection() {
 
                     <span
                       aria-hidden="true"
-                      style={{ backgroundColor: isActive ? stage.accent : undefined }}
                       className={cn(
                         "mt-1.5 size-2.5 shrink-0 rounded-full transition-colors",
-                        !isActive && "bg-border",
+                        isActive ? "bg-accent ring-4 ring-accent/20" : "bg-border",
                       )}
                     />
                   </div>

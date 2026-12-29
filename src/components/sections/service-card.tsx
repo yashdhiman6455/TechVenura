@@ -77,7 +77,7 @@ export function ServiceCard({
     >
       <div>
         <div className="flex items-center justify-between border-b border-border/75 pb-3">
-          <span className={cn("text-xs font-bold tracking-[0.16em]", theme.num)}>
+          <span className="text-xs font-bold tracking-[0.16em] text-accent">
             {numberLabel}
           </span>
           <ViewTransition name={`service-badge-${service.slug}`} share="morph" default="none">

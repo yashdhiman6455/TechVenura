@@ -39,12 +39,7 @@ export function ProjectsSection() {
             className="max-w-2xl"
           />
           <Reveal y={18} delay={0.1} className="w-fit shrink-0">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="border-white/25 bg-white/[0.05] text-[#F8FAFC] hover:border-[#2DD4BF]/60 hover:bg-white/[0.1]"
-            >
+            <Button asChild variant="inverse-outline" size="sm">
               <Link href="/work" transitionTypes={["nav-forward"]}>
                 <span>View All Work</span>
                 <AnimatedArrow className="size-3.5" />

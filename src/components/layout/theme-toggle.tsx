@@ -17,6 +17,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   );
 
   const isDark = mounted && resolvedTheme === "dark";
+  const label = isDark ? "Switch to day mode" : "Switch to night mode";
 
   const toggle = () => {
     const current = resolvedTheme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light");
@@ -30,8 +31,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       whileHover={reduceMotion ? undefined : { scale: 1.05 }}
       whileTap={reduceMotion ? undefined : { scale: 0.94 }}
       transition={SPRING_SNAPPY}
-      aria-label="Toggle color theme"
-      title="Toggle color theme"
+      aria-label={label}
+      aria-pressed={isDark}
+      title={label}
       className={cn(
         "relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-border bg-card/70 text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none",
         className,
@@ -47,7 +49,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           className="flex items-center justify-center"
         >
           {isDark ? (
-            <Sun className="size-4 text-accent" aria-hidden="true" />
+            <Sun className="size-4 text-[#FBBF24]" aria-hidden="true" />
           ) : (
             <Moon className="size-4" aria-hidden="true" />
           )}

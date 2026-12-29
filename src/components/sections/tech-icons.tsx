@@ -1,4 +1,5 @@
 import type * as React from "react";
+import { cn } from "@/lib/utils";
 
 type IconProps = { className?: string };
 
@@ -41,18 +42,18 @@ export function LaravelIcon({ className = "size-4" }: IconProps) {
 
 export function LivewireIcon({ className = "size-4" }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" className={cn("text-[#DB2777] dark:text-[#FB70A9]", className)} aria-hidden="true">
       <path
         d="M13.3 2.8 6.4 13h5l-1 8.2L17.6 11h-5l.7-8.2Z"
-        fill="#FB70A9"
-        fillOpacity="0.22"
-        stroke="#FB70A9"
+        fill="currentColor"
+        fillOpacity="0.2"
+        stroke="currentColor"
         strokeWidth="1.65"
         strokeLinejoin="round"
       />
       <path
         d="M4.2 9.2 2.5 12l1.7 2.8M19.8 9.2 21.5 12l-1.7 2.8"
-        stroke="#FB70A9"
+        stroke="currentColor"
         strokeWidth="1.4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -111,16 +112,16 @@ export function TypeScriptIcon({ className = "size-4" }: IconProps) {
 
 export function ReactIcon({ className = "size-4" }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="2" fill="#38BDF8" />
-      <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#38BDF8" strokeWidth="1.4" />
+    <svg viewBox="0 0 24 24" fill="none" className={cn("text-[#0284C7] dark:text-[#38BDF8]", className)} aria-hidden="true">
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="currentColor" strokeWidth="1.4" />
       <ellipse
         cx="12"
         cy="12"
         rx="9.5"
         ry="3.7"
         transform="rotate(60 12 12)"
-        stroke="#38BDF8"
+        stroke="currentColor"
         strokeWidth="1.4"
       />
       <ellipse
@@ -129,7 +130,7 @@ export function ReactIcon({ className = "size-4" }: IconProps) {
         rx="9.5"
         ry="3.7"
         transform="rotate(120 12 12)"
-        stroke="#38BDF8"
+        stroke="currentColor"
         strokeWidth="1.4"
       />
     </svg>
@@ -267,15 +268,15 @@ export function DockerIcon({ className = "size-4" }: IconProps) {
 
 export function CiCdIcon({ className = "size-4" }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" className={cn("text-[#0D9488] dark:text-[#2DD4BF]", className)} aria-hidden="true">
       <path
         d="M7.5 8.2a3.8 3.8 0 0 0 0 7.6c1.6 0 2.8-1.1 4.5-3.8 1.7-2.7 2.9-3.8 4.5-3.8a3.8 3.8 0 1 1 0 7.6c-1.6 0-2.8-1.1-4.5-3.8-1.7-2.7-2.9-3.8-4.5-3.8Z"
-        stroke="#2DD4BF"
+        stroke="currentColor"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="m17.8 6.4 1.8 1.8-1.8 1.8" stroke="#2DD4BF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m17.8 6.4 1.8 1.8-1.8 1.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -326,12 +327,12 @@ export function StripeIcon({ className = "size-4" }: IconProps) {
 export function McpIcon({ className = "size-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="6.2" cy="12" r="2.6" stroke="#38BDF8" strokeWidth="1.65" />
-      <circle cx="17.8" cy="7.2" r="2.2" stroke="#2DD4BF" strokeWidth="1.65" />
-      <circle cx="17.8" cy="16.8" r="2.2" stroke="#2DD4BF" strokeWidth="1.65" />
+      <circle cx="6.2" cy="12" r="2.6" className="stroke-[#0284C7] dark:stroke-[#38BDF8]" strokeWidth="1.65" />
+      <circle cx="17.8" cy="7.2" r="2.2" className="stroke-[#0D9488] dark:stroke-[#2DD4BF]" strokeWidth="1.65" />
+      <circle cx="17.8" cy="16.8" r="2.2" className="stroke-[#0D9488] dark:stroke-[#2DD4BF]" strokeWidth="1.65" />
       <path
         d="M8.6 11l7-3M8.6 13l7 3"
-        stroke="#38BDF8"
+        className="stroke-[#0284C7] dark:stroke-[#38BDF8]"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -419,7 +420,7 @@ export function OpenAiIcon({ className = "size-4" }: IconProps) {
 export function MotionIcon({ className = "size-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <rect x="3" y="4.5" width="18" height="15" rx="3.5" fill="#FEF08A" />
+      <rect x="3" y="4.5" width="18" height="15" rx="3.5" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1" strokeOpacity="0.45" />
       <path
         d="M6.8 15.2V8.8L10 12.2l3.2-3.4v6.4M16.2 8.8l2 3.2-2 3.2"
         stroke="#0B1220"
@@ -433,11 +434,11 @@ export function MotionIcon({ className = "size-4" }: IconProps) {
 
 export function GsapIcon({ className = "size-4" }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="8.8" stroke="#88CE02" strokeWidth="1.55" />
+    <svg viewBox="0 0 24 24" fill="none" className={cn("text-[#65A30D] dark:text-[#88CE02]", className)} aria-hidden="true">
+      <circle cx="12" cy="12" r="8.8" stroke="currentColor" strokeWidth="1.55" />
       <path
         d="M12.5 7.2 8.6 12.4h3.5l-.8 4.4 4.1-5.2H12l.5-4.4Z"
-        fill="#88CE02"
+        fill="currentColor"
       />
     </svg>
   );

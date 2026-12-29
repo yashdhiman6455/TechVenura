@@ -89,35 +89,33 @@ export function ServiceDrop() {
           className="pointer-events-none absolute top-0 right-0 left-0 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--current-line)] to-transparent opacity-60"
         />
 
-        {/* Header row: strict 12px eyebrow -> heading spacing, 24px/32px section header gap */}
-        <div className="section-header-gap flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="size-2 rounded-full bg-[#3B82F6]" aria-hidden="true" />
-              <p className="text-xs font-bold tracking-[0.16em] text-[#60A5FA] uppercase">
-                Project Scope
-              </p>
-              <span className="text-xs text-white/30" aria-hidden="true">·</span>
-              <span className="font-mono text-xs font-medium text-[#94A3B8]">
-                0{activeIndex + 1} / 0{serviceDropOptions.length}
-              </span>
-            </div>
-            <h2 className="mt-3 heading-h2 text-[#F8FAFC]">
-              What do you need to{" "}
-              <span className="text-[#60A5FA]">build?</span>
-            </h2>
+        {/* Header row: eyebrow + inline interactive indicator, 12px heading rhythm */}
+        <div className="section-header-gap border-b border-white/10 pb-6">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="size-2 rounded-full bg-[#3B82F6]" aria-hidden="true" />
+            <p className="text-xs font-bold tracking-[0.16em] text-[var(--dark-surface-accent)] uppercase">
+              Project Scope
+            </p>
+            <span className="text-xs text-[var(--dark-surface-muted)]" aria-hidden="true">·</span>
+            <span className="text-xs font-medium text-[var(--dark-surface-muted)]">
+              Interactive Guide
+            </span>
+            <span className="text-xs text-[var(--dark-surface-muted)]" aria-hidden="true">·</span>
+            <span className="font-mono text-xs font-medium text-[var(--dark-surface-muted)]">
+              0{activeIndex + 1} / 0{serviceDropOptions.length}
+            </span>
           </div>
-
-          <span className="rounded-full border border-white/12 bg-[#0C1322] px-4 py-2 text-xs font-semibold tracking-wide text-[#CBD5E1]">
-            Interactive Guide
-          </span>
+          <h2 className="mt-3 heading-h2 text-[var(--dark-surface-ink)]">
+            What do you need to{" "}
+            <span className="text-[var(--dark-surface-accent)]">build?</span>
+          </h2>
         </div>
 
         {/* Asymmetrical workbench: flush top and bottom alignment without stretching cards */}
         <div className="grid items-stretch grid-gap lg:grid-cols-12">
           <LayoutGroup id="commission-index">
             <div
-              role="group"
+              role="tablist"
               aria-label="Choose the service you need"
               className="flex flex-col gap-3 lg:h-full lg:justify-between lg:col-span-5"
             >
@@ -128,13 +126,14 @@ export function ServiceDrop() {
                   <button
                     key={option.id}
                     type="button"
-                    aria-pressed={isActive}
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveId(option.id)}
                     className={cn(
                       "group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border p-4 text-left transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none lg:min-h-24 lg:p-5",
                       isActive
-                        ? "border-[#3B82F6]/60 bg-[#0C1322] text-[#F8FAFC]"
-                        : "border-white/10 bg-[#080E1B] text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]",
+                        ? "border-[#3B82F6]/60 bg-[#0C1322] text-[var(--dark-surface-ink)]"
+                        : "border-white/10 bg-[#080E1B] text-[var(--dark-surface-muted)] hover:border-white/25 hover:text-[var(--dark-surface-ink)]",
                     )}
                   >
                     {isActive && (
@@ -150,7 +149,9 @@ export function ServiceDrop() {
                       <span
                         className={cn(
                           "font-mono text-xs font-bold tracking-wider transition-colors duration-200",
-                          isActive ? "text-[#60A5FA]" : "text-white/40 group-hover:text-white/75",
+                          isActive
+                            ? "text-[var(--dark-surface-accent)]"
+                            : "text-[var(--dark-surface-muted)] group-hover:text-[var(--dark-surface-ink)]",
                         )}
                       >
                         0{index + 1}
@@ -159,8 +160,8 @@ export function ServiceDrop() {
                         className={cn(
                           "relative flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#3B82F6]/60",
                           isActive
-                            ? "border-[#3B82F6]/45 bg-[#1D4ED8]/18 text-[#60A5FA]"
-                            : "border-white/10 bg-white/[0.03] text-[#94A3B8] group-hover:bg-white/[0.07] group-hover:text-white",
+                            ? "border-[#3B82F6]/45 bg-[#1D4ED8]/18 text-[var(--dark-surface-accent)]"
+                            : "border-white/10 bg-white/[0.03] text-[var(--dark-surface-muted)] group-hover:bg-white/[0.07] group-hover:text-[var(--dark-surface-ink)]",
                         )}
                       >
                         <span
@@ -173,7 +174,7 @@ export function ServiceDrop() {
                         <p className="font-heading text-base font-bold leading-tight text-inherit lg:text-xl">
                           {option.label}
                         </p>
-                        <p className="mt-1 text-sm leading-tight text-[#94A3B8] lg:text-base">
+                        <p className="mt-1 text-sm leading-tight text-[var(--dark-surface-muted)] lg:text-base">
                           {optVisual.subtitle}
                         </p>
                       </div>
@@ -184,7 +185,7 @@ export function ServiceDrop() {
                       className={cn(
                         "size-4 shrink-0 transition-all duration-200",
                         isActive
-                          ? "translate-x-0 text-[#60A5FA] opacity-100"
+                          ? "translate-x-0 text-[var(--dark-surface-accent)] opacity-100"
                           : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-75",
                       )}
                     />
@@ -234,16 +235,16 @@ export function ServiceDrop() {
                 </AnimatePresence>
 
                 <div className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#060A14]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#E2E8F0]">
-                    <Layers className="size-3 text-[#60A5FA]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#060A14]/85 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[var(--dark-surface-ink)]">
+                    <Layers className="size-3 text-[var(--dark-surface-accent)]" aria-hidden="true" />
                     <span>{visual.figure}</span>
                   </span>
 
-                  <div className="hidden items-center gap-2 sm:flex">
+                  <div className="hidden flex-nowrap items-center gap-2 sm:flex">
                     {visual.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-white/15 bg-[#060A14]/85 px-3 py-1 text-[11px] font-semibold text-[#CBD5E1]"
+                        className="whitespace-nowrap shrink-0 rounded-full border border-white/15 bg-[#060A14]/85 px-3 py-1 text-xs font-semibold text-[var(--dark-surface-muted)]"
                       >
                         {tech}
                       </span>
@@ -262,19 +263,20 @@ export function ServiceDrop() {
                     transition={{ duration: 0.24, ease: EASE_FLUID }}
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs font-bold tracking-[0.16em] text-[#60A5FA] uppercase">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <p className="text-xs font-bold tracking-[0.16em] text-[var(--dark-surface-accent)] uppercase">
                           {active.eyebrow}
                         </p>
-                        <span className="text-xs font-medium text-[#94A3B8]">
+                        <span aria-hidden="true" className="text-xs text-[var(--dark-surface-muted)]">·</span>
+                        <span className="text-xs font-medium text-[var(--dark-surface-muted)]">
                           {visual.cadence}
                         </span>
                       </div>
 
-                      <h3 className="mt-2 font-heading text-xl font-bold leading-[1.2] tracking-tight text-[#F8FAFC] sm:text-2xl">
+                      <h3 className="mt-2 font-heading text-xl font-bold leading-[1.2] tracking-tight text-[var(--dark-surface-ink)] sm:text-2xl">
                         {active.title}
                       </h3>
-                      <p className="mt-3 max-w-xl text-base leading-[1.6] text-[#CBD5E1]">
+                      <p className="mt-3 max-w-xl text-base leading-[1.6] text-[var(--dark-surface-muted)]">
                         {active.description}
                       </p>
 
@@ -282,23 +284,19 @@ export function ServiceDrop() {
                         {active.includes.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2 rounded-xl border border-white/10 bg-[#080E1B] px-3 py-2.5 text-xs font-medium leading-snug text-[#E2E8F0]"
+                            className="flex items-start gap-2 rounded-xl border border-white/10 bg-[#080E1B] px-3 py-2.5 text-xs font-medium leading-snug text-[var(--dark-surface-ink)]"
                           >
-                            <Check className="mt-0.5 size-3.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
+                            <Check className="mt-0.5 size-3.5 shrink-0 text-[var(--dark-surface-accent)]" aria-hidden="true" />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+                    <div className="mt-4 border-t border-white/10 pt-4">
                       <div className="flex flex-wrap items-center gap-4">
                         <Magnetic strength={0.12}>
-                          <Button
-                            asChild
-                            size="default"
-                            className="bg-[#F8FAFC] text-[#060A14] hover:bg-[#E2E8F0]"
-                          >
+                          <Button asChild variant="inverse" size="default">
                             <Link href={active.href} transitionTypes={["nav-forward"]}>
                               <span>{active.ctaLabel}</span>
                               <AnimatedArrow />
@@ -309,16 +307,16 @@ export function ServiceDrop() {
                         <Link
                           href={visual.serviceHref}
                           transitionTypes={["nav-forward"]}
-                          className="editorial-underline inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold tracking-wide text-[#CBD5E1] transition-colors duration-200 hover:text-white"
+                          className="editorial-underline inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold leading-none text-[var(--dark-surface-muted)] transition-colors duration-200 hover:text-[var(--dark-surface-ink)]"
                         >
                           <span>Explore Service</span>
-                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                          <AnimatedArrow className="size-3.5" />
                         </Link>
                       </div>
 
-                      <span className="text-xs font-medium text-[#94A3B8]">
+                      <p className="mt-3 text-xs font-medium text-[var(--dark-surface-muted)]">
                         Clear scope and fixed timeline
-                      </span>
+                      </p>
                     </div>
                   </motion.div>
                 </AnimatePresence>

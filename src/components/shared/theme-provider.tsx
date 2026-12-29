@@ -15,6 +15,10 @@ const STORAGE_KEY = "tv-theme";
 const THEME_EVENT = "tv-theme-change";
 const MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
+let memoryTheme: Theme | null = null;
+let transitionStyleEl: HTMLStyleElement | null = null;
+let transitionTimerId: number | null = null;
+
 const ThemeContext = React.createContext<ThemeContextValue>({
   theme: "system",
   resolvedTheme: undefined,
@@ -27,9 +31,9 @@ function readStoredTheme(): Theme {
     const val = window.localStorage.getItem(STORAGE_KEY);
     if (val === "light" || val === "dark" || val === "system") return val;
   } catch {
-    // Ignore storage read failures.
+    // Ignore storage read failures and fall back to memoryTheme.
   }
-  return "system";
+  return memoryTheme ?? "system";
 }
 
 function readSystemTheme(): ResolvedTheme {
@@ -59,18 +63,28 @@ const noopSubscribe = () => () => {};
 
 function applyThemeToDom(resolved: ResolvedTheme) {
   const root = document.documentElement;
-  const style = document.createElement("style");
-  style.textContent =
-    "*,*::before,*::after{transition:none!important;-webkit-transition:none!important}";
-  document.head.appendChild(style);
+  if (transitionTimerId !== null) {
+    window.clearTimeout(transitionTimerId);
+    transitionTimerId = null;
+  }
+  if (!transitionStyleEl) {
+    transitionStyleEl = document.createElement("style");
+    transitionStyleEl.textContent =
+      "*,*::before,*::after{transition:none!important;-webkit-transition:none!important}";
+  }
+  if (!transitionStyleEl.isConnected) {
+    document.head.appendChild(transitionStyleEl);
+  }
 
   root.classList.remove("light", "dark");
   root.classList.add(resolved);
   root.style.colorScheme = resolved;
 
   void window.getComputedStyle(root).opacity;
-  window.setTimeout(() => {
-    style.remove();
+  transitionTimerId = window.setTimeout(() => {
+    transitionStyleEl?.remove();
+    transitionStyleEl = null;
+    transitionTimerId = null;
   }, 1);
 }
 
@@ -103,10 +117,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [mounted, resolvedTheme]);
 
   const setTheme = React.useCallback((next: Theme) => {
+    memoryTheme = next;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore storage write failures.
+      // Fall back cleanly to memoryTheme when localStorage is unavailable.
     }
     window.dispatchEvent(new Event(THEME_EVENT));
   }, []);

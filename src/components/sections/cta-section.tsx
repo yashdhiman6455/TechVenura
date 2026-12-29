@@ -20,7 +20,6 @@ import {
   ScrollGlowBackdrop,
   SplitLineReveal,
 } from "@/components/shared/motion-primitives";
-import { RotatingSeal } from "@/components/shared/rotating-seal";
 import { gsap, ensureGsapRegistered, useGSAP } from "@/lib/motion";
 import { siteConfig } from "@/data/site";
 
@@ -113,7 +112,7 @@ export function CtaSection() {
       <div
         ref={containerRef}
         onPointerMove={onPointerMove}
-        className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0B1426] via-[#132A54] to-[#0B4F54] card-padding text-center text-[#F8FAFC] shadow-[0_28px_80px_-30px_rgba(7,13,25,0.75)] will-change-transform"
+        className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0B1426] via-[#132A54] to-[#0B4F54] card-padding text-center text-[var(--dark-surface-ink)] shadow-[0_28px_80px_-30px_rgba(7,13,25,0.75)] will-change-transform"
       >
         <div
           aria-hidden="true"
@@ -135,23 +134,13 @@ export function CtaSection() {
         >
           <div
             ref={ringSpinRef}
-            className="size-full rounded-full border border-dashed border-[#2DD4BF]/25"
-          />
-        </div>
-
-        <div className="absolute top-6 right-6 z-10 hidden md:block">
-          <RotatingSeal
-            size="md"
-            tone="dark"
-            text="START A PROJECT • TECHVENURA • "
-            href="/contact"
-            ariaLabel="Start a new software engineering engagement"
+            className="size-full rounded-full border border-dashed border-[#60A5FA]/25"
           />
         </div>
 
         <div className="relative mx-auto max-w-3xl">
           <Reveal y={14}>
-            <p className="text-xs font-bold tracking-[0.18em] text-[#5EEAD4] uppercase">
+            <p className="text-xs font-bold tracking-[0.18em] text-[var(--dark-surface-accent)] uppercase">
               Next Step
             </p>
           </Reveal>
@@ -162,7 +151,7 @@ export function CtaSection() {
             mode="inView"
             text="Have a project in mind? Let's talk."
             highlight="Let's talk."
-            highlightClassName="bg-gradient-to-r from-[#F8FAFC] via-[#7DD3FC] to-[#5EEAD4] bg-clip-text text-transparent"
+            highlightClassName="bg-gradient-to-r from-[#F8FAFC] to-[#60A5FA] bg-clip-text text-transparent"
             className="mt-3 heading-h2 text-balance"
           />
 
@@ -171,17 +160,13 @@ export function CtaSection() {
             mode="scroll"
             delay={0.08}
             text="Share your idea and we'll suggest a practical way to get started."
-            className="mx-auto mt-4 max-w-xl text-base leading-[1.6] text-[#E2E8F0]"
+            className="mx-auto mt-4 max-w-xl text-base leading-[1.6] text-[var(--dark-surface-muted)]"
           />
 
           <Reveal delay={0.14} y={14}>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <Magnetic strength={0.14}>
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-[#F8FAFC] text-[#070D19] hover:bg-[#E2E8F0]"
-                >
+                <Button asChild variant="inverse" size="lg">
                   <Link href="/contact" transitionTypes={["nav-forward"]}>
                     <span>Start a Project</span>
                     <AnimatedArrow />
@@ -189,12 +174,7 @@ export function CtaSection() {
                 </Button>
               </Magnetic>
               <Magnetic strength={0.12}>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-white/30 bg-white/[0.06] text-[#F8FAFC] hover:border-[#5EEAD4]/60 hover:bg-white/[0.12]"
-                >
+                <Button asChild variant="inverse-outline" size="lg">
                   <Link href={`mailto:${siteConfig.email}`}>
                     <Mail className="size-4" aria-hidden="true" />
                     <span>Email Us</span>

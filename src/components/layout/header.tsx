@@ -64,7 +64,7 @@ export function Header() {
       <div
         className={cn(
           "transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          scrolled ? "px-4 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0",
+          scrolled ? "pt-3 sm:pt-4" : "pt-0",
         )}
       >
         <motion.header
@@ -73,16 +73,11 @@ export function Header() {
           className={cn(
             "pointer-events-auto relative mx-auto overflow-hidden bg-[#060A14] transition-[max-width,border-radius,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             scrolled
-              ? "max-w-5xl rounded-full border border-white/15 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.92)]"
+              ? "max-w-[var(--container-max)] rounded-full border border-white/15 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.92)]"
               : "max-w-full rounded-none border-b border-white/10",
           )}
         >
-          <div
-            className={cn(
-              "flex h-16 items-center justify-between gap-4 transition-[padding] duration-200 lg:grid lg:grid-cols-[1fr_auto_1fr]",
-              scrolled ? "px-4 sm:px-6" : "container-page",
-            )}
-          >
+          <div className="container-page flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
             <div className="flex items-center justify-start">
               <Link
                 href="/"
@@ -113,8 +108,8 @@ export function Header() {
                       onMouseEnter={() => setHovered(index)}
                       onFocus={() => setHovered(index)}
                       className={cn(
-                        "relative z-10 inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold leading-none transition-colors duration-200 focus-visible:outline-none",
-                        active ? "text-white" : "text-[#94A3B8] hover:text-white",
+                        "relative z-10 inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold leading-none transition-colors duration-200 focus-visible:outline-none",
+                        active ? "text-[var(--dark-surface-ink)]" : "text-[var(--dark-surface-muted)] hover:text-[var(--dark-surface-ink)]",
                       )}
                     >
                       {isHovered && !active && (
@@ -141,14 +136,10 @@ export function Header() {
             </LayoutGroup>
 
             <div className="flex items-center justify-end gap-3">
-              <ThemeToggle className="size-11 border-white/15 bg-[#0C1322] text-[#E2E8F0] hover:border-white/35 hover:text-white" />
+              <ThemeToggle className="size-11 border-white/15 bg-[#0C1322] text-[var(--dark-surface-ink)] hover:border-white/35" />
 
               <Magnetic strength={0.12} className="hidden sm:inline-flex">
-                <Button
-                  asChild
-                  size="sm"
-                  className="bg-[#F8FAFC] text-[#060A14] hover:bg-[#E2E8F0]"
-                >
+                <Button asChild variant={scrolled ? "inverse" : "inverse-outline"} size="sm">
                   <Link href="/contact" transitionTypes={["nav-forward"]}>
                     <span>Start a Project</span>
                     <AnimatedArrow className="size-3.5" />
@@ -219,11 +210,13 @@ export function Header() {
                         onClick={() => setOpen(false)}
                         className={cn(
                           "flex min-h-11 items-center justify-between py-3 text-base font-semibold transition-colors duration-200",
-                          active ? "text-[#60A5FA]" : "text-[#E2E8F0] hover:text-white",
+                          active
+                            ? "text-[var(--dark-surface-accent)]"
+                            : "text-[var(--dark-surface-muted)] hover:text-[var(--dark-surface-ink)]",
                         )}
                       >
                         <span>{item.label}</span>
-                        <span className="text-xs font-medium tracking-widest text-[#94A3B8]">
+                        <span className="text-xs font-medium tracking-widest text-[var(--dark-surface-muted)]">
                           0{index + 1}
                         </span>
                       </Link>
@@ -232,11 +225,12 @@ export function Header() {
                 })}
               </nav>
               <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
-                <span className="text-xs font-medium text-[#94A3B8]">Have an idea?</span>
+                <span className="text-xs font-medium text-[var(--dark-surface-muted)]">Have an idea?</span>
                 <Button
                   asChild
+                  variant="inverse"
                   size="default"
-                  className="flex-1 bg-[#F8FAFC] text-[#060A14] hover:bg-[#E2E8F0] sm:flex-initial"
+                  className="flex-1 sm:flex-initial"
                 >
                   <Link href="/contact" onClick={() => setOpen(false)}>
                     <span>Start a Project</span>

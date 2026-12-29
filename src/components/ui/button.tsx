@@ -10,8 +10,12 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(6,10,20,0.08)] hover:opacity-92",
+        inverse:
+          "bg-[#F8FAFC] text-[#060A14] shadow-[0_1px_2px_rgba(6,10,20,0.12)] hover:bg-[#E2E8F0]",
         outline:
           "border border-border bg-transparent text-foreground hover:border-foreground/45 hover:bg-foreground/[0.04]",
+        "inverse-outline":
+          "border border-white/25 bg-white/[0.05] text-[#F8FAFC] hover:border-white/45 hover:bg-white/[0.1]",
         ghost:
           "text-foreground hover:bg-foreground/[0.06]",
         accent:
@@ -20,7 +24,7 @@ const buttonVariants = cva(
       size: {
         sm: "min-h-11 px-4 text-xs tracking-wide",
         default: "min-h-11 px-6 text-sm",
-        lg: "min-h-12 px-8 text-[15px]",
+        lg: "min-h-12 px-8 text-base",
         icon: "size-11",
       },
     },
