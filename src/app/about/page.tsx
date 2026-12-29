@@ -13,7 +13,6 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/shared/motion-primitives";
-import { team } from "@/data/team";
 
 const aboutTitle = "About Our Software Development Team | TechVenura";
 const aboutDescription =
@@ -111,46 +110,6 @@ export default function AboutPage() {
                 </ScrollParallax>
               );
             })}
-          </StaggerGroup>
-        </div>
-
-        <div className="mt-12 border-t border-border pt-10">
-          <Reveal>
-            <p className="editorial-kicker text-accent">Leadership</p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
-              The people leading your project
-            </h2>
-            <p className="mt-2.5 text-sm text-muted-foreground">
-              Senior specialists guide your project from planning to launch.
-            </p>
-          </Reveal>
-          <StaggerGroup className="mt-6 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((member, index) => (
-              <ScrollParallax
-                key={`${member.name}-${index}`}
-                offset={index % 3 === 1 ? 20 : 10}
-                className="h-full"
-              >
-                <StaggerItem className="h-full">
-                  <SpotlightCard className="h-full p-5">
-                    <MaskReveal className="aspect-[4/5] rounded-xl border border-border bg-muted">
-                      <Image
-                        src={member.image}
-                        alt={`${member.name} portrait`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                    </MaskReveal>
-                    <h3 className="mt-4 font-heading text-lg font-bold sm:text-xl">{member.name}</h3>
-                    <p className="mt-1 text-xs font-semibold tracking-wider text-accent uppercase">
-                      {member.role}
-                    </p>
-                    <p className="mt-2 text-sm leading-[1.65] text-muted-foreground">{member.bio}</p>
-                  </SpotlightCard>
-                </StaggerItem>
-              </ScrollParallax>
-            ))}
           </StaggerGroup>
         </div>
         </div>
