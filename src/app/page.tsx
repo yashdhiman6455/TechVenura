@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
+import { ServiceDrop } from "@/components/sections/service-drop";
 import { TechStrip } from "@/components/sections/tech-strip";
 import { ServicesSection } from "@/components/sections/services-section";
 import { WhySection } from "@/components/sections/why-section";
@@ -30,6 +31,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
+<<<<<<< Updated upstream
       <Hero />
       <TechStrip />
       <ServicesSection />
@@ -38,6 +40,19 @@ export default function Home() {
       <ProjectsSection />
       <FaqSection />
       <CtaSection />
+=======
+      <RouteViewTransition>
+        <Hero />
+        <TechStrip />
+        <ServiceDrop />
+        <ServicesSection />
+        <WhySection />
+        <ProcessSection />
+        <ProjectsSection />
+        <FaqSection />
+        <CtaSection />
+      </RouteViewTransition>
+>>>>>>> Stashed changes
     </>
   );
 }

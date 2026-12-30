@@ -1,3 +1,10 @@
+<<<<<<< Updated upstream
+=======
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+>>>>>>> Stashed changes
 import { DropIcon } from "@/components/sections/drop-icon";
 import { serviceDropOptions, type ServiceDropId } from "@/data/service-drop";
 
@@ -91,9 +98,17 @@ export function ServiceDropVisual({
             className="tv-drop-icon"
             style={{ opacity: option.id === id ? 1 : 0 }}
           >
+<<<<<<< Updated upstream
             <DropIcon id={option.id} className="size-10 text-foam" />
           </g>
         ))}
+=======
+            <g transform="translate(-20 -20)">
+              <DropIcon id={id} className="size-10 text-foreground" />
+            </g>
+          </motion.g>
+        </AnimatePresence>
+>>>>>>> Stashed changes
       </g>
     </svg>
   );

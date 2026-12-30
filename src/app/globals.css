@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+<<<<<<< Updated upstream
   --ocean: #06283D;
   --blue: #1363DF;
   --aqua: #47B5FF;
@@ -26,9 +27,54 @@
   --input: #CFE3F2;
   --ring: #1363DF;
   --radius: 1rem;
+=======
+  color-scheme: light;
+
+  /* Daylight */
+  --background: #F5F8FA;
+  --foreground: #07162B;
+  --card: #FFFFFF;
+  --card-foreground: #07162B;
+  --primary: #07162B;
+  --primary-foreground: #F5F8FA;
+  --secondary: #E4EBF1;
+  --secondary-foreground: #07162B;
+  --muted: #EAF0F4;
+  --muted-foreground: #47586D;
+  --accent: #1746D1;
+  --accent-foreground: #FFFFFF;
+  --border: rgba(7, 22, 43, 0.13);
+  --input: rgba(7, 22, 43, 0.24);
+  --ring: #1746D1;
+  --radius: 1rem;
+
+  /* The current: brand blue running into teal. Read by the WebGL field too. */
+  --current-line: #0B7F77;
+  --strand-a: #1746D1;
+  --strand-b: #0B9A8E;
+
+  /* Layout and type scale (fluid, 360px to 1600px) */
+  --section-py: clamp(4rem, 2.75rem + 4.4vw, 7rem);
+  --container-px: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+  --container-max: 1280px;
+  /*             phone  desktop */
+  --text-h1: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);    /* 36  60 */
+  --text-page: clamp(2rem, 1.6rem + 1.75vw, 3rem);        /* 32  48 */
+  --text-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);     /* 28  40 */
+  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18  20 */
+  --text-lead: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);   /* 16  18 */
+  --card-p: clamp(1.25rem, 1rem + 0.9vw, 2rem);
+  --grid-gap: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+  --header-gap: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
+
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinema: cubic-bezier(0.7, 0, 0.16, 1);
+>>>>>>> Stashed changes
 }
 
+/* Night. Also applied to single sections that stay dark in both themes. */
 .dark {
+<<<<<<< Updated upstream
   --background: #041826;
   --foreground: #F4FAFF;
   --card: #082A40;
@@ -52,6 +98,33 @@
   --color-aqua: var(--aqua);
   --color-cyan: var(--cyan);
   --color-foam: var(--foam);
+=======
+  color-scheme: dark;
+
+  --background: #050C18;
+  --foreground: #EAF2FA;
+  --card: #0B1627;
+  --card-foreground: #EAF2FA;
+  --primary: #EAF2FA;
+  --primary-foreground: #050C18;
+  --secondary: #13223A;
+  --secondary-foreground: #EAF2FA;
+  --muted: #081120;
+  --muted-foreground: #A3B5CA;
+  --accent: #6FA8FF;
+  --accent-foreground: #050C18;
+  --border: rgba(214, 230, 248, 0.14);
+  --input: rgba(214, 230, 248, 0.26);
+  --ring: #6FA8FF;
+
+  --current-line: #3BD9C6;
+  --strand-a: #5C9BFF;
+  --strand-b: #3BD9C6;
+}
+
+@theme inline {
+  --color-current-line: var(--current-line);
+>>>>>>> Stashed changes
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -67,8 +140,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -82,13 +156,51 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+<<<<<<< Updated upstream
     -webkit-font-smoothing: antialiased;
+=======
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  textarea:disabled,
+  select:disabled,
+  [aria-disabled="true"],
+  [data-cursor-state="not-allowed"] {
+    cursor: not-allowed;
+>>>>>>> Stashed changes
   }
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }
 
 @layer utilities {
+<<<<<<< Updated upstream
   .text-balance { text-wrap: balance; }
   .container-page { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
   .gradient-text {
@@ -96,6 +208,88 @@
   }
   .dark .gradient-text {
     @apply bg-gradient-to-r from-foam via-aqua to-cyan bg-clip-text text-transparent;
+=======
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-page {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-px);
+  }
+  .section-padding {
+    padding-block: var(--section-py);
+  }
+  .card-padding {
+    padding: var(--card-p);
+  }
+  .grid-gap {
+    gap: var(--grid-gap);
+  }
+  .section-header-gap {
+    margin-bottom: var(--header-gap);
+  }
+  .heading-h1 {
+    font-size: var(--text-h1);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+  }
+  .heading-page {
+    font-size: var(--text-page);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+  .heading-h2 {
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+  .heading-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    font-weight: 600;
+  }
+  .text-lead {
+    font-size: var(--text-lead);
+    line-height: 1.55;
+  }
+  .editorial-kicker {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .editorial-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .editorial-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1.5px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s var(--ease-fluid);
+  }
+  .editorial-underline:hover::after,
+  .editorial-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .tv-photo-sharp {
+    filter: url(#tv-sharpen) contrast(1.03) saturate(1.02);
+>>>>>>> Stashed changes
   }
 }
 
@@ -187,8 +381,132 @@
   animation: tv-shimmer-move 0.85s ease-out;
 }
 
+<<<<<<< Updated upstream
 .site-footer { --footer-bg: #06283D; }
 .dark .site-footer { --footer-bg: #041826; }
+=======
+@keyframes tv-btn-shine {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Forward: the page you leave lifts away, the next one rises into place. */
+::view-transition-old(.nav-forward) {
+  --vt-shift: 0 -7vh;
+  animation:
+    260ms ease-in both vt-fade-out,
+    420ms var(--ease-cinema) both vt-leave;
+}
+::view-transition-new(.nav-forward) {
+  --vt-shift: 0 16vh;
+  animation:
+    420ms ease-out 180ms both vt-fade,
+    820ms var(--ease-fluid) 140ms both vt-arrive;
+}
+/* Back: the same move in reverse. */
+::view-transition-old(.nav-back) {
+  --vt-shift: 0 10vh;
+  animation:
+    260ms ease-in both vt-fade-out,
+    420ms var(--ease-cinema) both vt-leave;
+}
+::view-transition-new(.nav-back) {
+  --vt-shift: 0 -9vh;
+  animation:
+    420ms ease-out 180ms both vt-fade,
+    820ms var(--ease-fluid) 140ms both vt-arrive;
+}
+
+@keyframes vt-fade {
+  from { opacity: 0; }
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-arrive {
+  from { translate: var(--vt-shift); }
+}
+@keyframes vt-leave {
+  to { translate: var(--vt-shift); }
+}
+
+/* Theme switch: the new theme opens as a circle from the toggle (see theme-provider). */
+html[data-theme-switch] * {
+  view-transition-name: none !important;
+}
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Load-in for above-the-fold text. Pure CSS, so it never waits for hydration. */
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+.rise-word {
+  display: inline-block;
+  animation: rise-word 1000ms var(--ease-fluid) both;
+  animation-delay: var(--d, 0ms);
+}
+.rise {
+  animation: rise 900ms var(--ease-fluid) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise-word {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Headings that widen under the pointer, using the font's width axis. */
+.widen {
+  font-stretch: 100%;
+  transition: font-stretch 520ms var(--ease-fluid), color 200ms ease;
+}
+.group:hover .widen,
+.group:focus-visible .widen {
+  font-stretch: 112%;
+}
+
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+>>>>>>> Stashed changes
 
 .footer-link {
   display: inline-block;
@@ -210,11 +528,38 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+<<<<<<< Updated upstream
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .tv-drop-float, .tv-drop-wave, .tv-drop-ripple, .tv-drop-icon, .tv-footer-wave, .tv-theme-icon-spin, .tv-shimmer::after, .tv-ripple::after { animation: none !important; transition: none !important; }
   .tv-shimmer:hover::after, .tv-shimmer:focus-visible::after { opacity: 0; }
   .footer-link:hover { transform: none; }
   .footer-social:hover { transform: none; }
+=======
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .tv-btn-shine::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .editorial-underline::after,
+  .footer-link::after {
+    transition: none !important;
+  }
+  .footer-link:hover,
+  .footer-social:hover {
+    transform: none;
+  }
+>>>>>>> Stashed changes
 }
 

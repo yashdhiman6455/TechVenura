@@ -3,6 +3,11 @@
 import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+<<<<<<< Updated upstream
+=======
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+>>>>>>> Stashed changes
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import {
   contactSchema,
@@ -141,6 +146,7 @@ export function ContactForm() {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="contact-budget">Budget range *</Label>
+<<<<<<< Updated upstream
             <div
               role="group"
               aria-label="Budget currency"
@@ -163,6 +169,43 @@ export function ContactForm() {
                 </button>
               ))}
             </div>
+=======
+            <LayoutGroup id="currency-switch">
+              <div
+                role="group"
+                aria-label="Budget currency"
+                className="relative inline-flex rounded-full border border-border/80 bg-background/50 p-0.5"
+              >
+                {budgetCurrencies.map((item) => {
+                  const active = currency === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onCurrencyChange(item)}
+                      className={cn(
+                        "relative z-10 rounded-full px-3 py-1 text-sm font-medium transition-colors focus-visible:outline-none",
+                        active
+                          ? "text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="currency-pill"
+                          transition={SPRING_SNAPPY}
+                          aria-hidden="true"
+                          className="absolute inset-0 -z-10 rounded-full bg-primary"
+                        />
+                      )}
+                      {budgetCurrencyLabels[item]}
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
+>>>>>>> Stashed changes
           </div>
           <Controller
             control={control}

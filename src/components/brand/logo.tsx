@@ -30,6 +30,7 @@ export function Logo({ variant = "color", ripple = false, dropRipple = false, cl
       >
         <defs>
           <linearGradient id={`tv-droplet-${id}`} x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+<<<<<<< Updated upstream
             <stop offset="0%" stopColor="#1363DF" />
             <stop offset="55%" stopColor="#47B5FF" />
             <stop offset="100%" stopColor="#22D3EE" />
@@ -37,6 +38,10 @@ export function Logo({ variant = "color", ripple = false, dropRipple = false, cl
           <linearGradient id={`tv-wave-${id}`} x1="18" y1="30" x2="46" y2="52" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor={showGradient ? "#06283D" : variant === "white" ? "#1363DF" : "#47B5FF"} />
             <stop offset="100%" stopColor={showGradient ? "#1363DF" : variant === "white" ? "#22D3EE" : "#1363DF"} />
+=======
+            <stop offset="0%" stopColor={isWhite ? "#F8FAFC" : "#1746D1"} />
+            <stop offset="100%" stopColor={isWhite ? "#38BDF8" : "#0B8F86"} />
+>>>>>>> Stashed changes
           </linearGradient>
           <clipPath id={`tv-clip-${id}`}>
             <path d="M32 3C32 3 10 25.5 10 40.5A22 22 0 0 0 54 40.5C54 25.5 32 3 32 3Z" />
@@ -75,8 +80,13 @@ export function Logo({ variant = "color", ripple = false, dropRipple = false, cl
           <path
             d="M18 31C22.5 31 25 34.5 28.5 40.5C30.2 43.5 31.2 46 32 48.5C32.8 46 33.8 43.5 35.5 40.5C39 34.5 41.5 31 46 31"
             fill="none"
+<<<<<<< Updated upstream
             stroke={`url(#tv-wave-${id})`}
             strokeWidth="5"
+=======
+            stroke="#F8FAFC"
+            strokeWidth="4.2"
+>>>>>>> Stashed changes
             strokeLinecap="round"
             strokeLinejoin="round"
           />

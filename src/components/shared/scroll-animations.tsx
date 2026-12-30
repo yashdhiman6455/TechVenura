@@ -26,6 +26,19 @@ export function SmoothScroll() {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
+<<<<<<< Updated upstream
+=======
+  }, []);
+
+  React.useEffect(() => {
+    ensureGsapRegistered();
+    const id = window.requestAnimationFrame(() => {
+      // Drop any leftover inertia from the previous page.
+      lenisRef.current?.scrollTo(window.scrollY, { immediate: true, force: true });
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(id);
+>>>>>>> Stashed changes
   }, [pathname]);
 
   return null;

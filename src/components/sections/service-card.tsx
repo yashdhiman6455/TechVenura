@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 "use client";
 
 import Link from "next/link";
@@ -12,9 +13,15 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+=======
+import { ViewTransition } from "react";
+import Link from "next/link";
+import { Cloud, Globe, PenTool, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
+import { AnimatedArrow, SpotlightCard } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import type { Service } from "@/data/services";
 
-const icons: Record<string, LucideIcon> = {
+export const serviceIcons: Record<string, LucideIcon> = {
   "web-development": Globe,
   "mobile-apps": Smartphone,
   "ui-ux-design": PenTool,
@@ -23,6 +30,7 @@ const icons: Record<string, LucideIcon> = {
 };
 
 export function ServiceCard({ service }: { service: Service }) {
+<<<<<<< Updated upstream
   const Icon = icons[service.slug] ?? Globe;
 
   return (
@@ -50,5 +58,31 @@ export function ServiceCard({ service }: { service: Service }) {
         </CardContent>
       </Card>
     </motion.div>
+=======
+  const Icon = serviceIcons[service.slug] ?? Globe;
+
+  return (
+    <SpotlightCard className="flex h-full flex-col card-padding">
+      <ViewTransition name={`service-badge-${service.slug}`} share="morph" default="none">
+        <span className="flex size-12 items-center justify-center rounded-full border border-border bg-background text-accent">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+      </ViewTransition>
+      <h2 className="heading-h3 mt-10">
+        <Link
+          href={`/services/${service.slug}`}
+          transitionTypes={["nav-forward"]}
+          className="after:absolute after:inset-0 after:rounded-2xl"
+        >
+          {service.title}
+        </Link>
+      </h2>
+      <p className="mt-3 mb-8 text-muted-foreground">{service.short}</p>
+      <span aria-hidden="true" className="mt-auto inline-flex items-center gap-2 font-semibold">
+        Explore service
+        <AnimatedArrow className="size-4" />
+      </span>
+    </SpotlightCard>
+>>>>>>> Stashed changes
   );
 }

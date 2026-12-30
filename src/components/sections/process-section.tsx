@@ -1,34 +1,72 @@
+<<<<<<< Updated upstream
 import { SectionHeading } from "@/components/shared/section-heading";
+=======
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { cn } from "@/lib/utils";
+>>>>>>> Stashed changes
 
 const steps = [
   {
-    number: "01",
     title: "Discover",
+<<<<<<< Updated upstream
     text: "We learn your goals, users, and constraints, then align on a focused scope.",
+=======
+    text: "We align on your business goals, user needs and timeline before writing code.",
+    output: "Clear scope map and build plan",
+    image: "/images/editorial/studio-lounge.jpg",
+>>>>>>> Stashed changes
   },
   {
-    number: "02",
     title: "Design",
+<<<<<<< Updated upstream
     text: "Structure, flows, and visuals come together into a clear product direction.",
+=======
+    text: "You review clickable screens and flows early so the product feels intuitive.",
+    output: "Clickable flows and UI system",
+    image: "/images/editorial/project-atlas.jpg",
+>>>>>>> Stashed changes
   },
   {
-    number: "03",
     title: "Build",
+<<<<<<< Updated upstream
     text: "We engineer in clean iterations with performance and quality built in.",
+=======
+    text: "We build in weekly sprints with preview links so you test real progress.",
+    output: "Working software previews every week",
+    image: "/images/editorial/project-pulse.jpg",
+>>>>>>> Stashed changes
   },
   {
-    number: "04",
     title: "Launch",
+<<<<<<< Updated upstream
     text: "Thorough testing, smooth release, and a confident handover to production.",
+=======
+    text: "We test every key flow, launch carefully and give your team clear guides.",
+    output: "Live product and handover guide",
+    image: "/images/editorial/project-harbor.jpg",
+>>>>>>> Stashed changes
   },
   {
-    number: "05",
     title: "Support",
+<<<<<<< Updated upstream
     text: "Monitoring, improvements, and ongoing partnership as your product grows.",
+=======
+    text: "We monitor uptime, improve performance and add features as your business grows.",
+    output: "Uptime monitoring and roadmap updates",
+    image: "/images/editorial/process-support.jpg",
+>>>>>>> Stashed changes
   },
 ];
 
 export function ProcessSection() {
+<<<<<<< Updated upstream
   return (
     <section className="py-20 sm:py-28" aria-labelledby="process-heading" data-gsap-process>
       <div className="container-page">
@@ -96,6 +134,109 @@ export function ProcessSection() {
             ))}
           </ol>
         </div>
+=======
+  const listRef = React.useRef<HTMLOListElement>(null);
+  const [active, setActive] = React.useState(0);
+  const reduceMotion = useReducedMotion();
+
+  // The stage crossing the middle of the screen drives the picture.
+  React.useEffect(() => {
+    const items = Array.from(listRef.current?.children ?? []);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(items.indexOf(entry.target));
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Section tone="muted" aria-labelledby="process-heading">
+      <SectionHeading
+        id="process-heading"
+        title="Our software development process"
+        description="Five clear stages, so you always know what happens next and what you'll receive."
+      />
+
+      <div className="mt-(--header-gap) grid gap-x-16 lg:mt-0 lg:grid-cols-12">
+        <div className="hidden lg:col-span-7 lg:block">
+          <div className="sticky top-0 flex h-svh items-center">
+            <div className="relative aspect-[4/3] max-h-[72svh] w-full overflow-hidden rounded-3xl bg-secondary">
+              {stages.map((stage, index) => {
+                const shown = index <= active;
+                return (
+                  <motion.div
+                    key={stage.title}
+                    aria-hidden="true"
+                    initial={false}
+                    animate={
+                      reduceMotion
+                        ? { opacity: shown ? 1 : 0 }
+                        : { clipPath: shown ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)" }
+                    }
+                    transition={{ duration: 0.95, ease: [0.7, 0, 0.16, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <motion.div
+                      initial={false}
+                      animate={{ scale: shown || reduceMotion ? 1 : 1.25 }}
+                      transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative size-full"
+                    >
+                      <Image
+                        src={stage.image}
+                        alt=""
+                        fill
+                        quality={95}
+                        sizes="58vw"
+                        className="object-cover"
+                      />
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <ol ref={listRef} className="grid gap-14 lg:col-span-5 lg:gap-0">
+          {stages.map((stage, index) => (
+            <li
+              key={stage.title}
+              className={cn(
+                "flex flex-col justify-center transition-opacity duration-500 lg:min-h-[72svh] lg:first:min-h-svh lg:last:min-h-svh",
+                index !== active && "lg:opacity-90",
+              )}
+            >
+              <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl bg-secondary lg:hidden">
+                <Image
+                  src={stage.image}
+                  alt=""
+                  fill
+                  quality={95}
+                  sizes="(max-width: 1023px) 100vw, 1px"
+                  className="object-cover"
+                />
+              </div>
+              <p className="text-[0.9375rem] font-semibold text-accent">
+                Stage {index + 1} of {stages.length}
+              </p>
+              <h3 className="mt-2 text-[clamp(1.5rem,1.25rem+1.1vw,2.25rem)] leading-tight font-semibold tracking-[-0.022em]">
+                {stage.title}
+              </h3>
+              <p className="mt-3 max-w-md text-lead text-muted-foreground">{stage.text}</p>
+              <p className="mt-5 max-w-md">
+                <span className="text-muted-foreground">You receive: </span>
+                <span className="font-semibold">{stage.output}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+>>>>>>> Stashed changes
       </div>
     </section>
   );

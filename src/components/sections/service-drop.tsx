@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import Link from "next/link";
+<<<<<<< Updated upstream
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropIcon } from "@/components/sections/drop-icon";
@@ -142,5 +143,199 @@ export function ServiceDrop() {
         </div>
       </div>
     </div>
+=======
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { AnimatedArrow, EASE_FLUID } from "@/components/shared/motion-primitives";
+import { DropIcon } from "@/components/sections/drop-icon";
+import { serviceDropOptions, type ServiceDropId } from "@/data/service-drop";
+import { cn } from "@/lib/utils";
+
+const visuals: Record<ServiceDropId, { image: string; alt: string; serviceHref: string }> = {
+  website: {
+    image: "/images/editorial/project-atlas.jpg",
+    alt: "Desktop monitors on a wooden desk in front of tall windows",
+    serviceHref: "/services/web-development",
+  },
+  mobile: {
+    image: "/images/editorial/project-pulse.jpg",
+    alt: "Matte black smartphone resting on dark stone",
+    serviceHref: "/services/mobile-apps",
+  },
+  automation: {
+    image: "/images/editorial/studio-lounge.jpg",
+    alt: "Meeting room with a long wooden table and black-framed windows",
+    serviceHref: "/services/ai-and-automation",
+  },
+  cloud: {
+    image: "/images/editorial/project-harbor.jpg",
+    alt: "Modern glass office building lit up at dusk",
+    serviceHref: "/services/cloud-and-devops",
+  },
+};
+
+export function ServiceDrop() {
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const reduceMotion = useReducedMotion();
+
+  const active = serviceDropOptions[activeIndex];
+  const visual = visuals[active.id];
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const count = serviceDropOptions.length;
+    const next = {
+      ArrowDown: (activeIndex + 1) % count,
+      ArrowRight: (activeIndex + 1) % count,
+      ArrowUp: (activeIndex - 1 + count) % count,
+      ArrowLeft: (activeIndex - 1 + count) % count,
+      Home: 0,
+      End: count - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setActiveIndex(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  return (
+    <Section aria-labelledby="scope-heading">
+      <SectionHeading
+        id="scope-heading"
+        title="What do you need to build?"
+        className="section-header-gap"
+      />
+
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+        <div
+          role="tablist"
+          aria-label="Choose the service you need"
+          aria-orientation="vertical"
+          onKeyDown={onKeyDown}
+          className="flex flex-col lg:col-span-5"
+        >
+          {serviceDropOptions.map((option, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={option.id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
+                id={`scope-tab-${option.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls="scope-panel"
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => setActiveIndex(index)}
+                className="group relative flex items-center gap-4 border-b border-border py-5 text-left first:border-t sm:py-6 lg:flex-1"
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="scope-active"
+                    transition={{ type: "spring", stiffness: 320, damping: 34 }}
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-px h-0.5 bg-accent"
+                  />
+                )}
+                <DropIcon
+                  id={option.id}
+                  className={cn(
+                    "size-6 shrink-0 transition-colors duration-300",
+                    isActive ? "text-accent" : "text-muted-foreground",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "font-heading text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] leading-snug font-semibold tracking-[-0.015em] transition-colors duration-300",
+                    isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground",
+                  )}
+                >
+                  {option.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id="scope-panel"
+          role="tabpanel"
+          aria-labelledby={`scope-tab-${active.id}`}
+          className="lg:col-span-7"
+        >
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={active.id}
+                initial={reduceMotion ? { opacity: 0 } : { clipPath: "inset(100% 0 0 0)" }}
+                animate={reduceMotion ? { opacity: 1 } : { clipPath: "inset(0% 0 0 0)" }}
+                exit={{ opacity: 0.999 }}
+                transition={{ duration: 0.8, ease: [0.7, 0, 0.16, 1] }}
+                className="absolute inset-0"
+              >
+                <motion.div
+                  initial={reduceMotion ? false : { scale: 1.18 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.2, ease: EASE_FLUID }}
+                  className="relative size-full"
+                >
+                  <Image
+                    src={visual.image}
+                    alt={visual.alt}
+                    fill
+                    quality={95}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <motion.div
+            key={active.id}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: EASE_FLUID }}
+            className="mt-7 grid gap-6 md:grid-cols-[1.25fr_1fr] md:gap-10"
+          >
+            <div>
+              <h3 className="heading-h3">{active.title}</h3>
+              <p className="mt-3 text-muted-foreground">{active.description}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button asChild>
+                  <Link href={active.href} transitionTypes={["nav-forward"]}>
+                    <span>{active.ctaLabel}</span>
+                    <AnimatedArrow />
+                  </Link>
+                </Button>
+                <Link
+                  href={visual.serviceHref}
+                  transitionTypes={["nav-forward"]}
+                  className="inline-flex min-h-11 items-center font-semibold"
+                >
+                  <span className="editorial-underline">See {active.projectType}</span>
+                </Link>
+              </div>
+            </div>
+            <ul className="space-y-3 md:pt-1">
+              {active.includes.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check className="mt-1 size-4 shrink-0 text-current-line" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </div>
+    </Section>
+>>>>>>> Stashed changes
   );
 }

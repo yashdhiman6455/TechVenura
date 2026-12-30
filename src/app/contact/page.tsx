@@ -3,6 +3,13 @@ import { Check, Clock, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-re
 import { PageHeader } from "@/components/shared/page-header";
 import { ContactForm } from "@/components/sections/contact-form";
 import { Card, CardContent } from "@/components/ui/card";
+<<<<<<< Updated upstream
+=======
+import {
+  Reveal,
+  ScrollApertureReveal,
+} from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -35,6 +42,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
+<<<<<<< Updated upstream
         eyebrow="Get in touch"
         title="Let's start something that flows."
         description="Tell us what you're building, where you're headed, and what's in the way. We'll take it from there."
@@ -115,6 +123,94 @@ export default function ContactPage() {
               )}
             </Card>
           </aside>
+=======
+        title="Tell us about your project"
+        description="Share your goals and we'll reply with next steps within one business day."
+      />
+      <section className="relative overflow-x-clip section-padding">
+        <div className="container-page relative">
+        <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+          <ScrollApertureReveal>
+            <Card className="p-6 sm:p-8">
+              <h2 className="mt-2 font-heading text-2xl font-semibold tracking-[-0.02em]">Project enquiry</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Share a few details and we will reply with a practical starting plan.
+              </p>
+              <div className="mt-6">
+                <ContactForm />
+              </div>
+            </Card>
+          </ScrollApertureReveal>
+
+          <aside className="space-y-5">
+            <Reveal delay={0.05}>
+              <div className="relative overflow-hidden rounded-2xl border border-border dark bg-card p-7 text-foreground sm:p-8">
+                  <h2 className="relative font-heading text-2xl font-semibold">
+                    A direct way to build software.
+                  </h2>
+                  <ul className="relative mt-8 divide-y divide-border">
+                    {reasons.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <li key={item.title} className="flex gap-4 py-5 first:pt-0 last:pb-0">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent">
+                            <Icon className="size-4" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h3 className="font-heading text-lg font-medium">{item.title}</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <Card className="p-7 sm:p-8">
+                  <h2 className="editorial-kicker text-accent">Direct Channels</h2>
+                  <ul className="mt-6 space-y-4 text-sm">
+                    <li>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                      >
+                        <Mail className="size-4 text-accent" aria-hidden="true" />
+                        {siteConfig.email}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
+                        className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                      >
+                        <Phone className="size-4 text-accent" aria-hidden="true" />
+                        {siteConfig.phone}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                      >
+                        <socialIcons.WhatsApp className="size-4 text-accent" />
+                        WhatsApp: {siteConfig.whatsapp}
+                      </a>
+                    </li>
+                  </ul>
+                  {siteConfig.address.trim() && (
+                    <CardContent className="mt-4 px-0 pb-0 text-sm text-muted-foreground">
+                      {siteConfig.address}
+                    </CardContent>
+                  )}
+                </Card>
+              </Reveal>
+            </aside>
+        </div>
+>>>>>>> Stashed changes
         </div>
       </section>
     </>

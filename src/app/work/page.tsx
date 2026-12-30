@@ -14,9 +14,14 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
+<<<<<<< Updated upstream
         eyebrow="Our work"
         title="Ideas turned into working products."
         description="A curated set of placeholder case studies. Replace them with your real projects in src/data/projects.ts."
+=======
+        title="Concept projects in web, mobile, AI and cloud"
+        description="Explore how we plan, design and build software for web, mobile, AI and cloud."
+>>>>>>> Stashed changes
       />
       <section className="container-page py-16 sm:py-20">
         <WorkGrid />

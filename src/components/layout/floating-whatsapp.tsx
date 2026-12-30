@@ -1,8 +1,14 @@
 "use client";
 
+<<<<<<< Updated upstream
 import Link from "next/link";
 import { motion } from "motion/react";
 import { MessageCircle } from "lucide-react";
+=======
+import * as React from "react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { socialIcons } from "@/components/brand/social-icons";
+>>>>>>> Stashed changes
 import { siteConfig } from "@/data/site";
 
 export function FloatingWhatsApp() {

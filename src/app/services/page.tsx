@@ -21,6 +21,7 @@ export default function ServicesPage() {
         title="Focused capabilities, one flowing team."
         description="From first idea to long-term operation, we bring design and engineering together to build software that holds up in the real world."
       />
+<<<<<<< Updated upstream
       <section className="container-page py-16 sm:py-20">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
@@ -42,6 +43,46 @@ export default function ServicesPage() {
         </div>
       </section>
       <CtaSection />
+=======
+      <RouteViewTransition>
+        <PageHeader
+          title="Software development services built around your business"
+          description="Get strategy, design, engineering and cloud support from one dedicated team."
+        />
+        <section className="relative overflow-x-clip section-padding">
+          <div className="container-page relative">
+            <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, index) => (
+                <ScrollCascadeDeck
+                  key={service.slug}
+                  column={index % 3}
+                  className="h-full"
+                >
+                  <ServiceCard service={service} />
+                </ScrollCascadeDeck>
+              ))}
+              <Reveal className="h-full">
+                <div className="flex h-full flex-col items-start justify-between gap-8 rounded-2xl bg-primary card-padding text-primary-foreground">
+                  <div>
+                    <h2 className="heading-h3">Need more than one service?</h2>
+                    <p className="mt-3 opacity-80">
+                      We&apos;ll bring everything together in one clear plan built around your goals.
+                    </p>
+                  </div>
+                  <Button asChild className="bg-background text-foreground">
+                    <Link href="/contact" transitionTypes={["nav-forward"]}>
+                      <span>Start a project</span>
+                      <AnimatedArrow />
+                    </Link>
+                  </Button>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+        <CtaSection />
+      </RouteViewTransition>
+>>>>>>> Stashed changes
     </>
   );
 }

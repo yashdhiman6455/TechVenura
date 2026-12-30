@@ -17,9 +17,14 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader
+<<<<<<< Updated upstream
         eyebrow="Journal"
         title="Notes on clarity, craft, and flow."
         description="Practical writing about building software that stays fast, understandable, and useful."
+=======
+        title="Practical guides for growing teams."
+        description="Straightforward articles on software speed, usability and practical AI for business leaders."
+>>>>>>> Stashed changes
       />
       <section className="container-page py-16 sm:py-20">
         <BlogList posts={posts} categories={categories} />

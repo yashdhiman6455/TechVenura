@@ -1,15 +1,24 @@
+<<<<<<< Updated upstream
 "use client";
 
+=======
+import { ViewTransition } from "react";
+>>>>>>> Stashed changes
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+<<<<<<< Updated upstream
 import { Card, CardContent } from "@/components/ui/card";
+=======
+import { MaskReveal } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import type { Project } from "@/data/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
+<<<<<<< Updated upstream
     <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.22 }}>
       <Card className="group h-full overflow-hidden">
         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
@@ -46,5 +55,41 @@ export function ProjectCard({ project }: { project: Project }) {
         </CardContent>
       </Card>
     </motion.div>
+=======
+    <article className="group relative">
+      <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
+        <MaskReveal className="aspect-[16/10] rounded-2xl bg-muted">
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            quality={95}
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover transition-transform duration-1000 ease-(--ease-fluid) group-hover:scale-[1.04]"
+          />
+        </MaskReveal>
+      </ViewTransition>
+      <div className="mt-5 flex items-start justify-between gap-6">
+        <h2 className="heading-h3">
+          <Link
+            href={`/work/${project.slug}`}
+            transitionTypes={["nav-forward"]}
+            className="after:absolute after:inset-0 after:rounded-2xl"
+          >
+            {project.name}
+          </Link>
+        </h2>
+        <span className="pt-0.5 font-medium text-accent">{project.category}</span>
+      </div>
+      <p className="mt-2 max-w-lg text-muted-foreground">{project.summary}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <Badge key={tag} variant="secondary">
+            {tag}
+          </Badge>
+        ))}
+      </div>
+    </article>
+>>>>>>> Stashed changes
   );
 }

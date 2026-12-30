@@ -2,9 +2,15 @@
 
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
+<<<<<<< Updated upstream
 import { ProjectCard } from "@/components/sections/project-card";
+=======
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { ContinuousTabs } from "@/components/watermelon/continuous-tabs";
+import { ProjectCard } from "@/components/sections/project-card";
+import { EASE_FLUID } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import { projectCategories, projects } from "@/data/projects";
-import { cn } from "@/lib/utils";
 
 export function WorkGrid() {
   const [category, setCategory] = React.useState<string>("All");
@@ -12,6 +18,7 @@ export function WorkGrid() {
 
   return (
     <div>
+<<<<<<< Updated upstream
       <div
         role="group"
         aria-label="Filter projects by category"
@@ -49,6 +56,37 @@ export function WorkGrid() {
               <ProjectCard project={project} />
             </motion.div>
           ))}
+=======
+      <ContinuousTabs
+        items={projectCategories}
+        value={category}
+        onChange={setCategory}
+        label="Filter projects by category"
+        className="mb-12"
+      />
+
+      <motion.div layout className="grid items-stretch gap-x-10 gap-y-14 sm:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {visible.length === 0 ? (
+            <p className="col-span-full py-12 text-center text-muted-foreground">
+              No projects in this category yet. Select All to view all concept projects.
+            </p>
+          ) : (
+            visible.map((project) => (
+              <motion.div
+                key={project.slug}
+                layout
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, ease: EASE_FLUID }}
+                className="h-full"
+              >
+                <ProjectCard project={project} />
+              </motion.div>
+            ))
+          )}
+>>>>>>> Stashed changes
         </AnimatePresence>
       </motion.div>
     </div>
