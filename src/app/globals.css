@@ -4,29 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-<<<<<<< Updated upstream
-  /* Brand & core surface tokens */
-  --ocean: #060A14;
-  --blue: #1D4ED8;
-  --blue-soft: #3B82F6;
-  --current-line: #0D9488;
-  --foam: #F8FAFC;
-  --dark-surface-ink: #F8FAFC;
-  --dark-surface-muted: #CBD5E1;
-  --dark-surface-accent: #60A5FA;
-
-  --background: #F9FAFB;
-  --foreground: #0B1220;
-  --card: #FFFFFF;
-  --card-foreground: #0B1220;
-  --primary: #0B1220;
-  --primary-foreground: #F8FAFC;
-  --secondary: #ECEFF4;
-  --secondary-foreground: #0B1220;
-  --muted: #F1F5F9;
-  --muted-foreground: #475569;
-  --accent: #1D4ED8;
-=======
   color-scheme: light;
 
   /* Daylight */
@@ -41,30 +18,17 @@
   --muted: #EAF0F4;
   --muted-foreground: #47586D;
   --accent: #1746D1;
->>>>>>> Stashed changes
   --accent-foreground: #FFFFFF;
-  --border: rgba(11, 18, 32, 0.11);
-  --input: rgba(11, 18, 32, 0.2);
-  --ring: #1D4ED8;
+  --border: rgba(7, 22, 43, 0.13);
+  --input: rgba(7, 22, 43, 0.24);
+  --ring: #1746D1;
   --radius: 1rem;
 
-  /* Strict spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --space-32: 128px;
+  /* The current: brand blue running into teal. Read by the WebGL field too. */
+  --current-line: #0B7F77;
+  --strand-a: #1746D1;
+  --strand-b: #0B9A8E;
 
-<<<<<<< Updated upstream
-  /* Responsive layout & typography tokens (Phone <640 | Tablet 640-1023 | Laptop 1024-1439 | Desktop 1440+) */
-  --section-py: 40px;
-  --container-px: 16px;
-=======
   --glass: rgba(250, 252, 254, 0.86);
   --glass-edge: rgba(7, 22, 43, 0.1);
   --glass-shine: rgba(255, 255, 255, 0.9);
@@ -75,90 +39,23 @@
   /* Layout and type scale (fluid, 360px to 1600px) */
   --section-py: clamp(4rem, 2.75rem + 4.4vw, 7rem);
   --container-px: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
->>>>>>> Stashed changes
   --container-max: 1280px;
-  --text-h1: 32px;
-  --text-h2: 24px;
-  --card-p: 16px;
-  --grid-gap: 12px;
-  --header-gap: 24px;
+  /*             phone  desktop */
+  --text-h1: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);    /* 36  60 */
+  --text-page: clamp(2rem, 1.6rem + 1.75vw, 3rem);        /* 32  48 */
+  --text-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);     /* 28  40 */
+  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18  20 */
+  --text-lead: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);   /* 16  18 */
+  --card-p: clamp(1.25rem, 1rem + 0.9vw, 2rem);
+  --grid-gap: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+  --header-gap: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
 
-  /* Typographic & motion rhythm tokens */
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
-<<<<<<< Updated upstream
-  --duration-micro: 200ms;
-  --duration-reveal: 720ms;
-  --duration-page: 480ms;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --section-py: 48px;
-    --container-px: 24px;
-    --text-h1: 40px;
-    --text-h2: 28px;
-    --card-p: 20px;
-    --grid-gap: 16px;
-    --header-gap: 32px;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --section-py: 64px;
-    --container-px: 32px;
-    --text-h1: 48px;
-    --text-h2: 32px;
-    --card-p: 24px;
-    --grid-gap: 20px;
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    --section-py: 80px;
-    --container-px: 40px;
-    --text-h1: 56px;
-    --text-h2: 36px;
-    --card-p: 24px;
-    --grid-gap: 24px;
-  }
-=======
   --ease-cinema: cubic-bezier(0.7, 0, 0.16, 1);
->>>>>>> Stashed changes
 }
 
+/* Night. Also applied to single sections that stay dark in both themes. */
 .dark {
-<<<<<<< Updated upstream
-  --ocean: #060A14;
-  --blue: #3B82F6;
-  --blue-soft: #60A5FA;
-  --current-line: #2DD4BF;
-  --foam: #F1F5F9;
-
-  --background: #060A14;
-  --foreground: #F1F5F9;
-  --card: #0C1322;
-  --card-foreground: #F1F5F9;
-  --primary: #F1F5F9;
-  --primary-foreground: #060A14;
-  --secondary: #131C2E;
-  --secondary-foreground: #F1F5F9;
-  --muted: #0F172A;
-  --muted-foreground: #A8B8CD;
-  --accent: #3B82F6;
-  --accent-foreground: #FFFFFF;
-  --border: rgba(241, 245, 249, 0.12);
-  --input: rgba(241, 245, 249, 0.22);
-  --ring: #3B82F6;
-}
-
-@theme inline {
-  --color-ocean: var(--ocean);
-  --color-blue: var(--blue);
-  --color-current: var(--current-line);
-  --color-foam: var(--foam);
-=======
   color-scheme: dark;
 
   --background: #050C18;
@@ -191,7 +88,6 @@
 
 @theme inline {
   --color-current-line: var(--current-line);
->>>>>>> Stashed changes
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -207,8 +103,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -226,18 +123,18 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-<<<<<<< Updated upstream
-    font-size: 16px;
-=======
     font-size: 1rem;
->>>>>>> Stashed changes
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3, h4, h5, h6, .font-heading {
     font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -286,51 +183,52 @@
     margin-bottom: var(--header-gap);
   }
   .heading-h1 {
-    font-family: var(--font-heading);
     font-size: var(--text-h1);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+  }
+  .heading-page {
+    font-size: var(--text-page);
     line-height: 1.1;
     letter-spacing: -0.025em;
-    font-weight: 800;
+    font-weight: 600;
   }
   .heading-h2 {
-    font-family: var(--font-heading);
     font-size: var(--text-h2);
     line-height: 1.15;
-    letter-spacing: -0.02em;
-    font-weight: 800;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+  .heading-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    font-weight: 600;
+  }
+  .text-lead {
+    font-size: var(--text-lead);
+    line-height: 1.55;
   }
   .editorial-kicker {
-    @apply text-xs font-bold tracking-[0.16em] uppercase text-accent;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--accent);
   }
-  .gradient-text {
-    @apply bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] bg-clip-text text-transparent;
-  }
-  .dark .gradient-text {
-    @apply bg-gradient-to-r from-[#F8FAFC] to-[#60A5FA] bg-clip-text text-transparent;
-  }
-  .bg-tech-grid {
-    background-image:
-      linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .bg-dot-matrix {
-    background-image: radial-gradient(rgba(11, 18, 32, 0.1) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-  .dark .bg-dot-matrix {
-    background-image: radial-gradient(rgba(241, 245, 249, 0.1) 1px, transparent 1px);
-  }
-  .bg-stone-texture {
-    background-color: #EFF3F8;
-  }
-  .dark .bg-stone-texture {
-    background-color: #0B1220;
-  }
+
   .editorial-underline {
     position: relative;
     display: inline-flex;
     align-items: center;
+  }
+  /* A fingertip-sized target, without moving anything. */
+  @media (pointer: coarse) {
+    .editorial-underline::before {
+      content: "";
+      position: absolute;
+      inset: -12px -8px;
+    }
   }
   .editorial-underline::after {
     content: "";
@@ -458,35 +356,34 @@
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Forward: the page you leave lifts away, the next one rises into place. */
 ::view-transition-old(.nav-forward) {
-  --vt-slide-offset: -24px;
+  --vt-shift: 0 -7vh;
   animation:
-    160ms ease-in both vt-fade reverse,
-    440ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide reverse;
+    260ms ease-in both vt-fade-out,
+    420ms var(--ease-cinema) both vt-leave;
 }
 ::view-transition-new(.nav-forward) {
-  --vt-slide-offset: 24px;
+  --vt-shift: 0 16vh;
   animation:
-    220ms ease-out 100ms both vt-fade,
-    440ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+    420ms ease-out 180ms both vt-fade,
+    820ms var(--ease-fluid) 140ms both vt-arrive;
 }
-
+/* Back: the same move in reverse. */
 ::view-transition-old(.nav-back) {
-  --vt-slide-offset: 24px;
+  --vt-shift: 0 10vh;
   animation:
-    160ms ease-in both vt-fade reverse,
-    440ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide reverse;
+    260ms ease-in both vt-fade-out,
+    420ms var(--ease-cinema) both vt-leave;
 }
 ::view-transition-new(.nav-back) {
-  --vt-slide-offset: -24px;
+  --vt-shift: 0 -9vh;
   animation:
-    220ms ease-out 100ms both vt-fade,
-    440ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+    420ms ease-out 180ms both vt-fade,
+    820ms var(--ease-fluid) 140ms both vt-arrive;
 }
 
 @keyframes vt-fade {
-<<<<<<< Updated upstream
-=======
   from { opacity: 0; }
 }
 @keyframes vt-fade-out {
@@ -556,28 +453,12 @@ html[data-theme-switch]::view-transition-new(root) {
   }
 }
 @keyframes rise {
->>>>>>> Stashed changes
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes vt-slide {
-  from {
-    translate: var(--vt-slide-offset);
-  }
-  to {
-    translate: 0;
+    transform: translateY(18px);
   }
 }
 
-<<<<<<< Updated upstream
-.site-footer {
-  --footer-bg: #060A14;
-}
-=======
 /* First-visit loader (see components/reveals/intro-loader). */
 @property --intro-n {
   syntax: "<integer>";
@@ -827,13 +708,19 @@ html[data-passage]::view-transition-new(root) {
 @keyframes marquee {
   to { transform: translateX(calc(-100% - var(--gap))); }
 }
->>>>>>> Stashed changes
 
 .footer-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   transition: color 200ms var(--ease-fluid), transform 200ms var(--ease-fluid);
+}
+@media (pointer: coarse) {
+  .footer-link::before {
+    content: "";
+    position: absolute;
+    inset: -6px -8px;
+  }
 }
 .footer-link::after {
   content: "";
@@ -865,6 +752,8 @@ html[data-passage]::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
   ::view-transition-old(*),

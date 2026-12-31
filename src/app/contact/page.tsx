@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { Check, Clock, Mail, Phone, ShieldCheck } from "lucide-react";
 import { socialIcons } from "@/components/brand/social-icons";
-<<<<<<< Updated upstream
-=======
 import { LetterScene } from "@/components/scenes/letter-scene";
->>>>>>> Stashed changes
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -12,7 +9,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import {
   Reveal,
   ScrollApertureReveal,
-  ScrollGlowBackdrop,
 } from "@/components/shared/motion-primitives";
 import { siteConfig } from "@/data/site";
 
@@ -55,21 +51,16 @@ export default function ContactPage() {
   return (
     <RouteViewTransition>
       <PageHeader
-<<<<<<< Updated upstream
-        eyebrow="Contact"
-=======
->>>>>>> Stashed changes
         title="Tell us about your project"
         description="Share your goals and we'll reply with next steps within one business day."
-        visual={<LetterScene className="h-72 w-full sm:h-88 lg:h-[27rem]" />}
+        visual={<LetterScene className="h-72 w-full sm:h-88 lg:h-[27rem] max-lg:[mask-image:linear-gradient(#000_92%,transparent)]" />}
       />
-      <section className="relative overflow-x-clip py-10 sm:py-12">
+      <section className="relative overflow-x-clip section-padding">
         <div className="container-page relative">
         <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
           <ScrollApertureReveal>
             <Card className="p-6 sm:p-8">
-              <p className="editorial-kicker text-accent">Project Brief</p>
-              <h2 className="mt-2 font-heading text-2xl font-bold sm:text-3xl">Project enquiry</h2>
+              <h2 className="mt-2 font-heading text-2xl font-semibold tracking-[-0.02em]">Project enquiry</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Share a few details and we will reply with a practical starting plan.
               </p>
@@ -81,25 +72,21 @@ export default function ContactPage() {
 
           <aside className="space-y-5">
             <Reveal delay={0.05}>
-              <div className="relative overflow-hidden rounded-2xl border border-accent/35 bg-[#06101E] p-7 text-[#F8FAFC] sm:p-8 dark:bg-[#0B1728]">
-                <ScrollGlowBackdrop variant="cobalt" />
-                <p className="relative text-[11px] font-medium tracking-[0.22em] text-[#60A5FA] uppercase">
-                  Why Work With Us
-                </p>
-                  <h2 className="relative mt-4 font-heading text-2xl font-bold">
+              <div className="relative overflow-hidden rounded-2xl border border-border dark bg-card p-7 text-foreground sm:p-8">
+                  <h2 className="relative font-heading text-2xl font-semibold">
                     A direct way to build software.
                   </h2>
-                  <ul className="relative mt-8 divide-y divide-white/12">
+                  <ul className="relative mt-8 divide-y divide-border">
                     {reasons.map((item) => {
                       const Icon = item.icon;
                       return (
                         <li key={item.title} className="flex gap-4 py-5 first:pt-0 last:pb-0">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#60A5FA]/40 text-[#60A5FA]">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent">
                             <Icon className="size-4" aria-hidden="true" />
                           </span>
                           <div>
                             <h3 className="font-heading text-lg font-medium">{item.title}</h3>
-                            <p className="mt-1 text-xs leading-relaxed text-[#F8FAFC]/75">{item.text}</p>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                           </div>
                         </li>
                       );
@@ -111,11 +98,11 @@ export default function ContactPage() {
               <Reveal delay={0.08}>
                 <Card className="p-7 sm:p-8">
                   <h2 className="editorial-kicker text-accent">Direct Channels</h2>
-                  <ul className="mt-6 space-y-4 text-sm">
+                  <ul className="mt-4 text-[0.9375rem] lg:text-sm">
                     <li>
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                        className="flex min-h-11 items-center gap-3 text-foreground transition-colors hover:text-accent"
                       >
                         <Mail className="size-4 text-accent" aria-hidden="true" />
                         {siteConfig.email}
@@ -124,7 +111,7 @@ export default function ContactPage() {
                     <li>
                       <a
                         href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                        className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                        className="flex min-h-11 items-center gap-3 text-foreground transition-colors hover:text-accent"
                       >
                         <Phone className="size-4 text-accent" aria-hidden="true" />
                         {siteConfig.phone}
@@ -135,7 +122,7 @@ export default function ContactPage() {
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                        className="flex min-h-11 items-center gap-3 text-foreground transition-colors hover:text-accent"
                       >
                         <socialIcons.WhatsApp className="size-4 text-accent" />
                         WhatsApp: {siteConfig.whatsapp}
@@ -143,7 +130,7 @@ export default function ContactPage() {
                     </li>
                   </ul>
                   {siteConfig.address.trim() && (
-                    <CardContent className="mt-4 px-0 pb-0 text-xs text-muted-foreground">
+                    <CardContent className="mt-4 px-0 pb-0 text-sm text-muted-foreground">
                       {siteConfig.address}
                     </CardContent>
                   )}

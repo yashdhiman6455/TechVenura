@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+const withMDX = createMDX({
+  // Named as a string so Turbopack can load it.
+  options: { remarkPlugins: ["remark-frontmatter"] },
+});
 
 export default withMDX(nextConfig);

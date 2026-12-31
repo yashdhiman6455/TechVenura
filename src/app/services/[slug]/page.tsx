@@ -15,10 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
-<<<<<<< Updated upstream
-=======
 import { ServiceVisual } from "@/components/heroes/service-visual";
->>>>>>> Stashed changes
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/shared/motion-primitives";
@@ -35,12 +32,9 @@ const icons: Record<string, LucideIcon> = {
   "cloud-and-devops": Cloud,
 };
 
-<<<<<<< Updated upstream
-=======
 // Every page here is built ahead of time, so there is nothing to stream in.
 export const instant = false;
 
->>>>>>> Stashed changes
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
@@ -88,22 +82,17 @@ export default async function ServiceDetailPage({ params }: Props) {
         }}
       />
       <RouteViewTransition>
-<<<<<<< Updated upstream
-        <PageHeader eyebrow="Service" title={service.pageHeadline} description={service.description} />
-      <section className="container-page py-16 sm:py-20">
-=======
         <PageHeader
           title={service.pageHeadline}
           description={service.description}
           visual={<div aria-hidden="true"><ServiceVisual slug={service.slug} /></div>}
         />
       <section className="container-page py-16 sm:py-24">
->>>>>>> Stashed changes
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/services"
             transitionTypes={["nav-back"]}
-            className="editorial-underline inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-foreground uppercase"
+            className="editorial-underline inline-flex items-center gap-2 text-sm font-medium text-foreground"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" /> All Services
           </Link>
@@ -117,18 +106,13 @@ export default async function ServiceDetailPage({ params }: Props) {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="editorial-kicker text-accent">What Is Included</p>
-            <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="mt-3 heading-h2">
               Built for clear business value
             </h2>
             <StaggerGroup className="mt-8 grid gap-4 sm:grid-cols-2">
               {service.deliverables.map((item) => (
                 <StaggerItem key={item}>
-<<<<<<< Updated upstream
-                  <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5 text-sm font-medium">
-=======
                   <div className="flex items-start gap-3 glass rounded-2xl p-5 text-sm font-medium">
->>>>>>> Stashed changes
                     <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
@@ -140,21 +124,21 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
 
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-2xl border border-accent/35 bg-[#06101E] p-8 text-[#F8FAFC] sm:p-10 dark:bg-[#0B1728]">
-              <p className="text-[11px] font-medium tracking-[0.22em] text-[#60A5FA] uppercase">
+            <div className="rounded-2xl border border-border dark bg-card p-8 text-foreground sm:p-10">
+              <p className="text-sm font-medium text-accent">
                 Business Outcomes
               </p>
-              <ul className="mt-6 divide-y divide-white/12">
+              <ul className="mt-6 divide-y divide-border">
                 {service.outcomes.map((item) => (
-                  <li key={item} className="flex items-start gap-3 py-4 text-sm leading-relaxed text-[#F8FAFC]/85">
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#38BDF8]" />
+                  <li key={item} className="flex items-start gap-3 py-4 text-sm leading-relaxed text-muted-foreground">
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-current-line" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <Button asChild className="mt-8 bg-[#F8FAFC] text-[#06101E] hover:bg-[#E2E8F0]">
+              <Button asChild className="mt-8">
                 <Link href="/contact" transitionTypes={["nav-forward"]}>
-                  Start a Project <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  Start a project <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </Button>
             </div>
@@ -163,15 +147,14 @@ export default async function ServiceDetailPage({ params }: Props) {
 
         <Reveal delay={0.15}>
           <div className="mt-20 border-t border-border pt-12">
-            <p className="editorial-kicker text-accent">More Services</p>
-            <h2 className="mt-2 font-heading text-2xl font-bold">Other services</h2>
+            <h2 className="mt-2 font-heading text-2xl font-semibold">Other services</h2>
             <div className="mt-6 flex flex-wrap gap-3">
               {others.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
                   transitionTypes={["nav-forward"]}
-                  className="rounded-full border border-border bg-card px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors hover:border-foreground/40 hover:bg-secondary"
+                  className="rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium transition-colors hover:border-foreground/40 hover:bg-secondary"
                 >
                   {item.title}
                 </Link>
@@ -180,14 +163,10 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </Reveal>
       </section>
-<<<<<<< Updated upstream
-      <CtaSection />
-=======
       <CtaSection
         title={`Need help with ${service.title === "UI/UX Design" ? "UI/UX design" : service.title.replace(/^(Web|Mobile) (\w)/, (_, a, b) => `${a.toLowerCase()} ${b.toLowerCase()}`)}?`}
         text="Tell us what you want to build or improve, and we'll suggest the simplest way to get there."
       />
->>>>>>> Stashed changes
       </RouteViewTransition>
     </>
   );

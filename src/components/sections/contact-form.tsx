@@ -3,14 +3,9 @@
 import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-<<<<<<< Updated upstream
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
-=======
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Loader2, Send } from "lucide-react";
->>>>>>> Stashed changes
 import {
   contactSchema,
   budgetCurrencies,
@@ -140,7 +135,7 @@ export function ContactForm() {
         <FieldError message={errors.company?.message} />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="contact-project-type">Project type *</Label>
           <Controller
@@ -163,6 +158,27 @@ export function ContactForm() {
         </div>
 
         <div className="space-y-2">
+          <Label htmlFor="contact-timeline">Timeline *</Label>
+          <Controller
+            control={control}
+            name="timeline"
+            render={({ field }) => (
+              <Select value={field.value ?? ""} onValueChange={field.onChange}>
+                <SelectTrigger id="contact-timeline" aria-label="Timeline">
+                  <SelectValue placeholder="Choose a timeline" />
+                </SelectTrigger>
+                <SelectContent>
+                  {timelines.map((item) => (
+                    <SelectItem key={item} value={item}>{item}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+          <FieldError message={errors.timeline?.message} />
+        </div>
+
+        <div className="space-y-2 sm:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="contact-budget">Budget range *</Label>
             <LayoutGroup id="currency-switch">
@@ -180,7 +196,7 @@ export function ContactForm() {
                       aria-pressed={active}
                       onClick={() => onCurrencyChange(item)}
                       className={cn(
-                        "relative z-10 rounded-full px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-none",
+                        "relative z-10 rounded-full min-h-9 px-4 text-sm font-medium transition-colors focus-visible:outline-none",
                         active
                           ? "text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground",
@@ -219,27 +235,6 @@ export function ContactForm() {
           />
           <FieldError message={errors.budgetRange?.message} />
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="contact-timeline">Timeline *</Label>
-          <Controller
-            control={control}
-            name="timeline"
-            render={({ field }) => (
-              <Select value={field.value ?? ""} onValueChange={field.onChange}>
-                <SelectTrigger id="contact-timeline" aria-label="Timeline">
-                  <SelectValue placeholder="Choose a timeline" />
-                </SelectTrigger>
-                <SelectContent>
-                  {timelines.map((item) => (
-                    <SelectItem key={item} value={item}>{item}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
-          <FieldError message={errors.timeline?.message} />
-        </div>
       </div>
 
       <div className="space-y-2">
@@ -273,16 +268,6 @@ export function ContactForm() {
             exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: EASE_FLUID }}
             role={result.ok ? "status" : "alert"}
-<<<<<<< Updated upstream
-            className={`flex items-start gap-2 rounded-2xl border p-4 text-sm ${
-              result.ok
-                ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-700 dark:text-emerald-300"
-                : "border-red-400/40 bg-red-400/10 text-red-700 dark:text-red-300"
-            }`}
-          >
-            {result.ok && <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
-            {result.message}
-=======
             className={`flex rounded-2xl border ${
               result.ok
                 ? "items-center gap-6 border-border bg-muted p-6 text-lg font-semibold text-foreground"
@@ -291,7 +276,6 @@ export function ContactForm() {
           >
             {result.ok && <SentDroplet still={reduceMotion} />}
             <span>{result.message}</span>
->>>>>>> Stashed changes
           </motion.p>
         )}
       </AnimatePresence>

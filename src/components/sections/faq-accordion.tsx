@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Plus } from "lucide-react";
 import type { FaqItem } from "@/data/faqs";
 import { EASE_FLUID, ScrollScene, SPRING_SNAPPY } from "@/components/shared/motion-primitives";
@@ -27,14 +28,6 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               yOffset={28}
               className="relative transition-colors"
             >
-              {isOpen && (
-                <motion.span
-                  layoutId="faq-active-bar"
-                  transition={SPRING_SNAPPY}
-                  aria-hidden="true"
-                  className="absolute top-3 bottom-3 left-0 w-[2px] rounded-full bg-accent"
-                />
-              )}
 
               <button
                 id={buttonId}
@@ -42,21 +35,16 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 py-4 pl-4 text-left focus-visible:outline-none"
+                className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 py-6 text-left"
               >
-                <div className="flex items-baseline gap-4">
-                  <span className="text-xs font-semibold tracking-[0.18em] text-accent">
-                    0{index + 1}
-                  </span>
-                  <span
+                <span
                     className={cn(
-                      "font-heading text-lg font-bold tracking-tight transition-colors sm:text-xl",
+                      "heading-h3 transition-colors",
                       isOpen ? "text-foreground" : "text-foreground/85 group-hover:text-foreground",
                     )}
                   >
                     {item.question}
                   </span>
-                </div>
 
                 <motion.span
                   animate={reduceMotion ? undefined : { rotate: isOpen ? 45 : 0 }}
@@ -84,7 +72,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                     transition={{ duration: 0.32, ease: EASE_FLUID }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-4 pl-10 pr-6 text-base leading-[1.6] text-muted-foreground sm:pl-12 sm:pr-12">
+                    <div className="max-w-2xl pb-7 pr-14 text-muted-foreground">
                       {item.answer}
                     </div>
                   </motion.div>

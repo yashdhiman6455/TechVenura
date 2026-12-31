@@ -25,32 +25,21 @@ export default function WorkPage() {
   return (
     <RouteViewTransition>
       <PageHeader
-<<<<<<< Updated upstream
-        eyebrow="Selected Work"
-        title="Concept projects in web, mobile, AI and cloud"
-        description="Explore how we plan, design and build software for web, mobile, AI and cloud."
-      />
-=======
         title="Concept projects in web, mobile, AI and cloud"
         description="Explore how we plan, design and build software for web, mobile, AI and cloud."
         visual={<WorkWall />}
         bleed
       />
       <PortfolioZoom />
->>>>>>> Stashed changes
       <section className="overflow-x-clip py-12 sm:py-16">
         <div className="container-page">
           <WorkGrid />
         </div>
       </section>
-<<<<<<< Updated upstream
-      <CtaSection />
-=======
       <CtaSection
         title="Your project could be next."
         text="Share your goal and we'll show you how we would approach it."
       />
->>>>>>> Stashed changes
     </RouteViewTransition>
   );
 }

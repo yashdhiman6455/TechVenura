@@ -1,10 +1,7 @@
 "use client";
 
 import * as React from "react";
-<<<<<<< Updated upstream
-=======
 import { flushSync } from "react-dom";
->>>>>>> Stashed changes
 
 export type Theme = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
@@ -12,7 +9,8 @@ export type ResolvedTheme = "light" | "dark";
 type ThemeContextValue = {
   theme: Theme;
   resolvedTheme: ResolvedTheme | undefined;
-  setTheme: (theme: Theme) => void;
+  /** Pass a viewport point to open the new theme as a circle from there. */
+  setTheme: (theme: Theme, origin?: { x: number; y: number }) => void;
 };
 
 const STORAGE_KEY = "tv-theme";
@@ -120,14 +118,54 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     applyThemeToDom(resolvedTheme);
   }, [mounted, resolvedTheme]);
 
-  const setTheme = React.useCallback((next: Theme) => {
-    memoryTheme = next;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Fall back cleanly to memoryTheme when localStorage is unavailable.
+  const setTheme = React.useCallback((next: Theme, origin?: { x: number; y: number }) => {
+    const commit = () => {
+      memoryTheme = next;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Fall back cleanly to memoryTheme when localStorage is unavailable.
+      }
+      flushSync(() => window.dispatchEvent(new Event(THEME_EVENT)));
+      applyThemeToDom(next === "system" ? readSystemTheme() : next);
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!origin || reduced || !document.startViewTransition) {
+      commit();
+      return;
     }
-    window.dispatchEvent(new Event(THEME_EVENT));
+
+    const root = document.documentElement;
+    root.dataset.themeSwitch = "";
+    const transition = document.startViewTransition(commit);
+    const radius = Math.hypot(
+      Math.max(origin.x, window.innerWidth - origin.x),
+      Math.max(origin.y, window.innerHeight - origin.y),
+    );
+    transition.ready
+      .then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${origin.x}px ${origin.y}px)`,
+              `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
+            ],
+          },
+          {
+            duration: 720,
+            easing: "cubic-bezier(0.7, 0, 0.16, 1)",
+            fill: "both",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {
+        // The browser skipped the animation. The theme itself has still changed.
+      });
+    transition.finished.finally(() => {
+      delete root.dataset.themeSwitch;
+    });
   }, []);
 
   const value = React.useMemo(

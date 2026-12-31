@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { Hero } from "@/components/sections/hero";
+import { ServiceDrop } from "@/components/sections/service-drop";
 import { TechStrip } from "@/components/sections/tech-strip";
 import { ServicesSection } from "@/components/sections/services-section";
 import { WhySection } from "@/components/sections/why-section";
@@ -55,6 +56,7 @@ export default function Home() {
       <RouteViewTransition>
         <Hero />
         <TechStrip />
+        <ServiceDrop />
         <ServicesSection />
         <VideoReveal />
         <WhySection />

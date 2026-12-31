@@ -4,10 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { ArticleCover } from "@/components/heroes/covers";
 import { Badge } from "@/components/ui/badge";
-<<<<<<< Updated upstream
-=======
 import { ReadingProgress } from "@/components/shared/reading-progress";
->>>>>>> Stashed changes
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal } from "@/components/shared/motion-primitives";
@@ -66,38 +63,28 @@ export default async function BlogPostPage({ params }: Props) {
           __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-<<<<<<< Updated upstream
-      <RouteViewTransition>
-        <article className="container-page max-w-3xl py-14 sm:py-20">
-=======
       <ReadingProgress />
       <RouteViewTransition>
         <section className="relative -mt-16 overflow-hidden border-b border-border bg-muted pt-16">
           <div aria-hidden="true" className="aurora" />
           <div className="container-page relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12">
             <div className="rise lg:col-span-7">
->>>>>>> Stashed changes
         <Link
           href="/blog"
           transitionTypes={["nav-back"]}
-          className="inline-flex items-center gap-2 rounded-full text-sm font-semibold text-primary hover:underline"
+          className="-my-3 inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-primary hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> All Articles
         </Link>
-<<<<<<< Updated upstream
-
-        <Reveal>
-=======
->>>>>>> Stashed changes
           <header className="mt-8">
             <Badge>{post.category}</Badge>
-            <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl">
+            <h1 className="mt-5 heading-page">
               {post.title}
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               {post.excerpt}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
               <span>{post.author}</span>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="size-3.5" aria-hidden="true" /> {post.formattedDate}
@@ -107,17 +94,6 @@ export default async function BlogPostPage({ params }: Props) {
               </span>
             </div>
           </header>
-<<<<<<< Updated upstream
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="mt-10 border-t border-border pt-8">
-            <Content />
-          </div>
-        </Reveal>
-      </article>
-      <CtaSection />
-=======
             </div>
             <div className="lg:col-span-5"><ArticleCover category={post.category} /></div>
           </div>
@@ -133,7 +109,6 @@ export default async function BlogPostPage({ params }: Props) {
         title="Want this for your own product?"
         text="Tell us where you are today and we'll suggest a sensible next step."
       />
->>>>>>> Stashed changes
       </RouteViewTransition>
     </>
   );

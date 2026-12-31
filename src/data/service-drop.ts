@@ -25,11 +25,7 @@ export const serviceDropOptions: ServiceDropOption[] = [
     title: "Websites that turn visitors into customers",
     description: "Get more enquiries with clear wording, fast pages and content you can update easily.",
     includes: ["Pages planned around your goals", "Fast, SEO-friendly code", "Content you can update yourself"],
-<<<<<<< Updated upstream
-    ctaLabel: "Start a Project",
-=======
     ctaLabel: "Start a project",
->>>>>>> Stashed changes
     href: "/contact?type=website",
   },
   {
@@ -40,11 +36,7 @@ export const serviceDropOptions: ServiceDropOption[] = [
     title: "Apps your customers want to open",
     description: "Keep users engaged on iOS and Android with reliable performance and clear screens.",
     includes: ["iOS & Android app", "Works offline cleanly", "App Store launch care"],
-<<<<<<< Updated upstream
-    ctaLabel: "Start a Project",
-=======
     ctaLabel: "Start a project",
->>>>>>> Stashed changes
     href: "/contact?type=mobile",
   },
   {
@@ -55,11 +47,7 @@ export const serviceDropOptions: ServiceDropOption[] = [
     title: "Automated workflows without heavy overhead",
     description: "Save your team hours every week with AI tools built around how your business works.",
     includes: ["Manual task review", "Human-reviewed AI tools", "Safe staged rollout"],
-<<<<<<< Updated upstream
-    ctaLabel: "Start a Project",
-=======
     ctaLabel: "Start a project",
->>>>>>> Stashed changes
     href: "/contact?type=automation",
   },
   {
@@ -70,11 +58,7 @@ export const serviceDropOptions: ServiceDropOption[] = [
     title: "Cloud setups that stay steady under load",
     description: "Release updates safely and manage hosting costs with automated checks and monitoring.",
     includes: ["Cloud cost & health check", "Automated release steps", "Live uptime alerts"],
-<<<<<<< Updated upstream
-    ctaLabel: "Start a Project",
-=======
     ctaLabel: "Start a project",
->>>>>>> Stashed changes
     href: "/contact?type=cloud",
   },
 ];

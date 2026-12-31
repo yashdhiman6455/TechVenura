@@ -2,12 +2,8 @@
 
 import * as React from "react";
 import { ArrowUpRight } from "lucide-react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   gsap,
   MOTION,
@@ -190,7 +186,7 @@ export function KineticText({
   id,
   text,
   highlight,
-  highlightClassName = "gradient-text",
+  highlightClassName = "text-accent",
   className,
   as: Tag = "h1",
   mode = "mount",
@@ -258,7 +254,7 @@ export function KineticText({
           <React.Fragment key={`${word}-${index}`}>
             <span
               aria-hidden="true"
-              className="inline-block overflow-hidden align-baseline pb-[0.06em] -mb-[0.06em]"
+              className="inline-block overflow-hidden align-baseline pb-[0.18em] -mb-[0.18em]"
             >
               <span
                 data-kinetic-word

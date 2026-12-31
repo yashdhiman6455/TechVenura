@@ -4,11 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-<<<<<<< Updated upstream
-  "group tv-btn-shine relative inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold leading-none tracking-[-0.005em] transition-[transform,background-color,color,border-color,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:shrink-0",
-=======
   "group tv-btn-shine relative inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold leading-none transition-[transform,background-color,color,border-color,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:active:scale-100 [&>svg]:shrink-0",
->>>>>>> Stashed changes
   {
     variants: {
       variant: {
@@ -23,12 +19,12 @@ const buttonVariants = cva(
         ghost:
           "text-foreground hover:bg-foreground/[0.06]",
         accent:
-          "bg-accent text-accent-foreground shadow-[0_10px_28px_-12px_rgba(29,78,216,0.45)] hover:opacity-92",
+          "bg-accent text-accent-foreground hover:opacity-92",
       },
       size: {
-        sm: "min-h-11 px-4 text-xs tracking-wide",
-        default: "min-h-11 px-6 text-sm",
-        lg: "min-h-12 px-8 text-base",
+        sm: "min-h-11 px-4.5 text-sm",
+        default: "min-h-11 px-5 text-[0.9375rem]",
+        lg: "min-h-12 px-6 text-base",
         icon: "size-11",
       },
     },

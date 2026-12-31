@@ -1,26 +1,9 @@
-import Link from "next/link";
-<<<<<<< Updated upstream
-import { Button } from "@/components/ui/button";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { ProjectCard } from "@/components/sections/project-card";
-import {
-  AnimatedArrow,
-  Reveal,
-  ScrollCascadeDeck,
-  ScrollCurtainGate,
-  ScrollGlowBackdrop,
-} from "@/components/shared/motion-primitives";
-import { projects } from "@/data/projects";
+"use client";
 
-export function ProjectsSection() {
-  return (
-    <Section
-      tone="dark"
-      bordered="both"
-      container={false}
-      className="overflow-hidden"
-=======
+import * as React from "react";
+import { ViewTransition } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import {
   motion,
   useMotionValueEvent,
@@ -151,8 +134,9 @@ export function ProjectsSection() {
   return (
     <section
       ref={sectionRef}
->>>>>>> Stashed changes
       aria-labelledby="projects-heading"
+      style={film ? { height: `calc(100svh + ${distance}px)` } : undefined}
+      className="dark relative bg-background text-foreground"
     >
       <svg aria-hidden="true" className="absolute size-0">
         <filter id="film-smear" x="-10%" width="120%" y="0" height="100%">
@@ -160,44 +144,22 @@ export function ProjectsSection() {
         </filter>
       </svg>
       <div
-        aria-hidden="true"
-        className="bg-tech-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black,transparent)]"
-      />
-      <div aria-hidden="true" className="bg-noise-overlay pointer-events-none absolute inset-0" />
-      <ScrollGlowBackdrop variant="emerald" />
-
-      <div className="container-page relative">
-        <div className="section-header-gap flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        className={cn(
+          "overflow-x-clip section-padding",
+          film && "sticky top-0 flex h-svh flex-col justify-center gap-[3.5svh] pt-24 pb-6",
+        )}
+      >
+        <div
+          className={cn(
+            "container-page flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between",
+            !film && "section-header-gap",
+          )}
+        >
           <SectionHeading
-            tone="light"
-            eyebrow="Featured Builds"
+            id="projects-heading"
             title="Concept projects that show how we work"
-            italicPhrase="how we work"
-            description="Explore how we plan, design and build software for web, mobile, AI and cloud."
-            className="max-w-2xl"
+            className={cn(film && "max-w-none")}
           />
-<<<<<<< Updated upstream
-          <Reveal y={18} delay={0.1} className="w-fit shrink-0">
-            <Button asChild variant="inverse-outline" size="sm">
-              <Link href="/work" transitionTypes={["nav-forward"]}>
-                <span>View All Work</span>
-                <AnimatedArrow className="size-3.5" />
-              </Link>
-            </Button>
-          </Reveal>
-        </div>
-
-        <ScrollCurtainGate>
-          <div className="grid items-stretch grid-gap sm:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(0, 3).map((project, index) => (
-              <ScrollCascadeDeck
-                key={project.slug}
-                column={index}
-                className="h-full"
-              >
-                <ProjectCard project={project} index={index} surface="dark" />
-              </ScrollCascadeDeck>
-=======
           <Magnetic className="w-fit shrink-0">
             <Button asChild variant="outline">
               <Link href="/work" transitionTypes={["nav-forward"]}>
@@ -219,15 +181,21 @@ export function ProjectsSection() {
           >
             {projects.map((project) => (
               <ProjectFrame key={project.slug} project={project} drift={film ? drift : undefined} blur={film ? blur : undefined} />
->>>>>>> Stashed changes
             ))}
+          </motion.div>
+        </div>
+
+        {film && (
+          <div aria-hidden="true" className="container-page">
+            <div className="h-0.5 overflow-hidden rounded-full bg-border">
+              <motion.div
+                style={{ scaleX: scrollYProgress }}
+                className="h-full origin-left bg-gradient-to-r from-(--strand-a) to-(--strand-b)"
+              />
+            </div>
           </div>
-<<<<<<< Updated upstream
-        </ScrollCurtainGate>
-=======
         )}
->>>>>>> Stashed changes
       </div>
-    </Section>
+    </section>
   );
 }
