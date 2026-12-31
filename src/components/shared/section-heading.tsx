@@ -1,8 +1,12 @@
+<<<<<<< Updated upstream
 "use client";
 
 import * as React from "react";
 import { KineticText, Reveal, SplitLineReveal } from "@/components/shared/motion-primitives";
 import { gsap, MOTION, ensureGsapRegistered, useGSAP } from "@/lib/motion";
+=======
+import { KineticText, SplitLineReveal } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -10,6 +14,7 @@ type SectionHeadingProps = {
   title: string;
   italicPhrase?: string;
   description?: string;
+<<<<<<< Updated upstream
   align?: "left" | "center";
   tone?: "default" | "light";
   className?: string;
@@ -107,6 +112,22 @@ export function SectionHeading({
         )}
       />
 
+=======
+  /** Title left, description right, on a ruled line. */
+  split?: boolean;
+  className?: string;
+};
+
+export function SectionHeading({ id, title, description, split = false, className }: SectionHeadingProps) {
+  return (
+    <div className={cn(
+        split
+          ? "grid gap-x-16 gap-y-5 border-t border-foreground/80 pt-6 lg:grid-cols-12 lg:items-end"
+          : "max-w-4xl",
+        className,
+      )}>
+      <KineticText id={id} as="h2" mode="inView" text={title} className={cn("heading-h2", split && "lg:col-span-7")} />
+>>>>>>> Stashed changes
       {description && (
         <SplitLineReveal
           as="p"
@@ -114,9 +135,14 @@ export function SectionHeading({
           delay={0.08}
           text={description}
           className={cn(
+<<<<<<< Updated upstream
             "mt-4 max-w-2xl text-base leading-[1.6]",
             align === "center" && "mx-auto",
             isLight ? "text-[#CBD5E1]" : "text-muted-foreground",
+=======
+            "max-w-2xl text-lead text-muted-foreground",
+            split ? "lg:col-span-5" : "mt-5",
+>>>>>>> Stashed changes
           )}
         />
       )}

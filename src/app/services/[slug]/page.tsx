@@ -15,6 +15,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
+<<<<<<< Updated upstream
+=======
+import { ServiceVisual } from "@/components/heroes/service-visual";
+>>>>>>> Stashed changes
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/shared/motion-primitives";
@@ -31,6 +35,12 @@ const icons: Record<string, LucideIcon> = {
   "cloud-and-devops": Cloud,
 };
 
+<<<<<<< Updated upstream
+=======
+// Every page here is built ahead of time, so there is nothing to stream in.
+export const instant = false;
+
+>>>>>>> Stashed changes
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
@@ -78,8 +88,17 @@ export default async function ServiceDetailPage({ params }: Props) {
         }}
       />
       <RouteViewTransition>
+<<<<<<< Updated upstream
         <PageHeader eyebrow="Service" title={service.pageHeadline} description={service.description} />
       <section className="container-page py-16 sm:py-20">
+=======
+        <PageHeader
+          title={service.pageHeadline}
+          description={service.description}
+          visual={<div aria-hidden="true"><ServiceVisual slug={service.slug} /></div>}
+        />
+      <section className="container-page py-16 sm:py-24">
+>>>>>>> Stashed changes
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/services"
@@ -90,7 +109,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           </Link>
 
           <ViewTransition name={`service-badge-${service.slug}`} share="morph" default="none">
-            <span className="flex size-11 items-center justify-center rounded-full border border-border bg-card text-accent">
+            <span className="clay flex size-11 items-center justify-center text-accent">
               <Icon className="size-4" aria-hidden="true" />
             </span>
           </ViewTransition>
@@ -105,7 +124,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             <StaggerGroup className="mt-8 grid gap-4 sm:grid-cols-2">
               {service.deliverables.map((item) => (
                 <StaggerItem key={item}>
+<<<<<<< Updated upstream
                   <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5 text-sm font-medium">
+=======
+                  <div className="flex items-start gap-3 glass rounded-2xl p-5 text-sm font-medium">
+>>>>>>> Stashed changes
                     <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
@@ -157,7 +180,14 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </Reveal>
       </section>
+<<<<<<< Updated upstream
       <CtaSection />
+=======
+      <CtaSection
+        title={`Need help with ${service.title === "UI/UX Design" ? "UI/UX design" : service.title.replace(/^(Web|Mobile) (\w)/, (_, a, b) => `${a.toLowerCase()} ${b.toLowerCase()}`)}?`}
+        text="Tell us what you want to build or improve, and we'll suggest the simplest way to get there."
+      />
+>>>>>>> Stashed changes
       </RouteViewTransition>
     </>
   );

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 export const EASE_FLUID = [0.22, 1, 0.36, 1] as const;
 export const EASE_EXPO = [0.22, 1, 0.36, 1] as const;
-export const SPRING_SNAPPY = { duration: 0.22, ease: EASE_FLUID } as const;
+export const SPRING_SNAPPY = { type: "spring", stiffness: 420, damping: 27, mass: 0.8 } as const;
 export const SPRING_FLUID = { duration: 0.35, ease: EASE_FLUID } as const;
 
 export function AnimatedArrow({ className = "size-4" }: { className?: string }) {
@@ -649,15 +649,21 @@ export function ScrollApertureReveal({
   return <Reveal className={className}>{children}</Reveal>;
 }
 
+/** Cards in a row arrive one after another. */
 export function ScrollCascadeDeck({
   children,
+  column = 0,
   className,
 }: {
   children: React.ReactNode;
   column?: number;
   className?: string;
 }) {
-  return <Reveal className={className}>{children}</Reveal>;
+  return (
+    <Reveal delay={column * 0.09} y={36} className={className}>
+      {children}
+    </Reveal>
+  );
 }
 
 export function ScrollCurtainGate({

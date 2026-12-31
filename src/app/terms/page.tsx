@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
+import { LegalSheet } from "@/components/heroes/legal-sheet";
 import { siteConfig } from "@/data/site";
 
 const termsDescription =
@@ -23,6 +24,7 @@ export default function TermsPage() {
         eyebrow="Legal"
         title="Terms of Use"
         description="This page is a template and should be reviewed by legal counsel before launch."
+        visual={<LegalSheet />}
       />
       <article className="container-page max-w-3xl space-y-8 py-16 text-sm leading-relaxed text-muted-foreground">
         <section>

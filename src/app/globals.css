@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+<<<<<<< Updated upstream
   /* Brand & core surface tokens */
   --ocean: #060A14;
   --blue: #1D4ED8;
@@ -25,6 +26,22 @@
   --muted: #F1F5F9;
   --muted-foreground: #475569;
   --accent: #1D4ED8;
+=======
+  color-scheme: light;
+
+  /* Daylight */
+  --background: #F5F8FA;
+  --foreground: #07162B;
+  --card: #FFFFFF;
+  --card-foreground: #07162B;
+  --primary: #07162B;
+  --primary-foreground: #F5F8FA;
+  --secondary: #E4EBF1;
+  --secondary-foreground: #07162B;
+  --muted: #EAF0F4;
+  --muted-foreground: #47586D;
+  --accent: #1746D1;
+>>>>>>> Stashed changes
   --accent-foreground: #FFFFFF;
   --border: rgba(11, 18, 32, 0.11);
   --input: rgba(11, 18, 32, 0.2);
@@ -43,9 +60,22 @@
   --space-24: 96px;
   --space-32: 128px;
 
+<<<<<<< Updated upstream
   /* Responsive layout & typography tokens (Phone <640 | Tablet 640-1023 | Laptop 1024-1439 | Desktop 1440+) */
   --section-py: 40px;
   --container-px: 16px;
+=======
+  --glass: rgba(250, 252, 254, 0.86);
+  --glass-edge: rgba(7, 22, 43, 0.1);
+  --glass-shine: rgba(255, 255, 255, 0.9);
+  --clay-low: rgba(23, 70, 209, 0.2);
+  --clay-high: rgba(255, 255, 255, 1);
+  --aurora: 0.17;
+
+  /* Layout and type scale (fluid, 360px to 1600px) */
+  --section-py: clamp(4rem, 2.75rem + 4.4vw, 7rem);
+  --container-px: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+>>>>>>> Stashed changes
   --container-max: 1280px;
   --text-h1: 32px;
   --text-h2: 24px;
@@ -55,6 +85,7 @@
 
   /* Typographic & motion rhythm tokens */
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+<<<<<<< Updated upstream
   --duration-micro: 200ms;
   --duration-reveal: 720ms;
   --duration-page: 480ms;
@@ -92,9 +123,13 @@
     --card-p: 24px;
     --grid-gap: 24px;
   }
+=======
+  --ease-cinema: cubic-bezier(0.7, 0, 0.16, 1);
+>>>>>>> Stashed changes
 }
 
 .dark {
+<<<<<<< Updated upstream
   --ocean: #060A14;
   --blue: #3B82F6;
   --blue-soft: #60A5FA;
@@ -123,6 +158,40 @@
   --color-blue: var(--blue);
   --color-current: var(--current-line);
   --color-foam: var(--foam);
+=======
+  color-scheme: dark;
+
+  --background: #050C18;
+  --foreground: #EAF2FA;
+  --card: #0B1627;
+  --card-foreground: #EAF2FA;
+  --primary: #EAF2FA;
+  --primary-foreground: #050C18;
+  --secondary: #13223A;
+  --secondary-foreground: #EAF2FA;
+  --muted: #081120;
+  --muted-foreground: #A3B5CA;
+  --accent: #6FA8FF;
+  --accent-foreground: #050C18;
+  --border: rgba(214, 230, 248, 0.14);
+  --input: rgba(214, 230, 248, 0.26);
+  --ring: #6FA8FF;
+
+  --current-line: #3BD9C6;
+  --strand-a: #5C9BFF;
+  --strand-b: #3BD9C6;
+
+  --glass: rgba(9, 19, 36, 0.8);
+  --glass-edge: rgba(214, 230, 248, 0.16);
+  --glass-shine: rgba(255, 255, 255, 0.08);
+  --clay-low: rgba(0, 4, 14, 0.6);
+  --clay-high: rgba(170, 205, 255, 0.22);
+  --aurora: 0.22;
+}
+
+@theme inline {
+  --color-current-line: var(--current-line);
+>>>>>>> Stashed changes
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -157,7 +226,11 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+<<<<<<< Updated upstream
     font-size: 16px;
+=======
+    font-size: 1rem;
+>>>>>>> Stashed changes
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -276,6 +349,54 @@
     transform: scaleX(1);
     transform-origin: left;
   }
+  /* Frosted glass panel. */
+  .glass {
+    border: 1px solid var(--glass-edge);
+    background-color: var(--glass);
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 18px 44px -26px rgba(5, 12, 24, 0.45);
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
+  /* Soft moulded tile, matching the 3D models. */
+  .clay {
+    border-radius: 34%;
+    background-color: var(--card);
+    box-shadow:
+      inset 0 -4px 7px var(--clay-low),
+      inset 0 3px 4px var(--clay-high),
+      0 8px 16px -8px var(--clay-low);
+  }
+  /* Slow northern light behind headers. Gradients only, so it costs almost nothing. */
+  .aurora {
+    pointer-events: none;
+    position: absolute;
+    inset: -20% -15% 0;
+    opacity: var(--aurora);
+    background:
+      radial-gradient(34% 52% at 78% 24%, var(--strand-b), transparent 72%),
+      radial-gradient(38% 48% at 55% 6%, var(--strand-a), transparent 72%),
+      radial-gradient(28% 44% at 98% 52%, #7c5cff, transparent 72%);
+    animation: aurora 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  /* Water rings seen at an angle, spreading from one point. */
+  .ripples {
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    left: 74%;
+    width: min(92rem, 150vw);
+    aspect-ratio: 2.4;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--strand-a) 26%, transparent), transparent);
+  }
+  .ripples i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--strand-b);
+    opacity: 0;
+    animation: ripple 9s linear infinite;
+  }
   .tv-photo-sharp {
     filter: url(#tv-sharpen) contrast(1.03) saturate(1.02);
   }
@@ -364,6 +485,78 @@
 }
 
 @keyframes vt-fade {
+<<<<<<< Updated upstream
+=======
+  from { opacity: 0; }
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-arrive {
+  from { translate: var(--vt-shift); }
+}
+@keyframes vt-leave {
+  to { translate: var(--vt-shift); }
+}
+
+/* Theme switch: the new theme opens as a circle from the toggle (see theme-provider). */
+html[data-theme-switch] * {
+  view-transition-name: none !important;
+}
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes ripple {
+  from { transform: scale(0.06); opacity: 0; border-color: var(--strand-a); }
+  12% { opacity: 0.6; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes aurora {
+  from { transform: translate3d(-3%, 0, 0) skewX(-6deg); }
+  to { transform: translate3d(4%, 2%, 0) skewX(7deg) scale(1.06); }
+}
+
+/* Load-in for above-the-fold text. Pure CSS, so it never waits for hydration. */
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+.rise-word {
+  display: inline-block;
+  animation: rise-word 1000ms var(--ease-fluid) both;
+  animation-delay: var(--d, 0ms);
+}
+.rise {
+  animation: rise 900ms var(--ease-fluid) both;
+  animation-delay: var(--d, 0ms);
+}
+/* A photograph uncovered from the bottom edge up. */
+.unveil {
+  animation: unveil 1100ms cubic-bezier(0.7, 0, 0.15, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.unveil > img { animation: unveil-settle 1900ms var(--ease-fluid) both; animation-delay: inherit; }
+@keyframes unveil {
+  from { clip-path: inset(100% 0 0 0 round 1rem); }
+  to { clip-path: inset(0 0 0 0 round 1rem); }
+}
+@keyframes unveil-settle {
+  from { transform: scale(1.3); }
+}
+@keyframes rise-word {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes rise {
+>>>>>>> Stashed changes
   from {
     opacity: 0;
   }
@@ -380,9 +573,261 @@
   }
 }
 
+<<<<<<< Updated upstream
 .site-footer {
   --footer-bg: #060A14;
 }
+=======
+/* First-visit loader (see components/reveals/intro-loader). */
+@property --intro-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  animation: intro-end 2650ms step-end both;
+}
+.intro-pictures {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26vmax;
+  height: 26vmax;
+  translate: -50% -50%;
+  background: linear-gradient(var(--strand-a), var(--strand-b));
+  animation:
+    intro-open 1000ms cubic-bezier(0.75, 0, 0.2, 1) 1650ms both,
+    intro-gone 420ms ease-in 1900ms forwards;
+}
+.intro-pictures i {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: intro-flash 800ms step-end 100ms 2 both;
+}
+.intro-pictures i:nth-child(2) { animation-delay: 260ms; }
+.intro-pictures i:nth-child(3) { animation-delay: 420ms; }
+.intro-pictures i:nth-child(4) { animation-delay: 580ms; }
+.intro-pictures i:nth-child(5) { animation-delay: 740ms; }
+.intro-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--background);
+}
+.intro-sheet .intro-v {
+  fill: none;
+  stroke: var(--background);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: intro-gone 260ms ease-out 1560ms both;
+}
+.intro-sheet path:first-child {
+  animation: intro-open 1000ms cubic-bezier(0.75, 0, 0.2, 1) 1650ms both;
+}
+.intro-count {
+  position: absolute;
+  bottom: clamp(1.5rem, 6vh, 3.5rem);
+  left: var(--container-px);
+  font-size: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  animation: intro-out 260ms ease-in 1600ms both;
+}
+.intro-count::after {
+  counter-reset: intro var(--intro-n);
+  content: counter(intro) "%";
+  animation: intro-count 1550ms cubic-bezier(0.4, 0.1, 0.3, 1) both;
+}
+/* The headline waits for the droplet to open. */
+html[data-intro] .rise,
+html[data-intro] .rise-word,
+html[data-intro] .unveil {
+  animation-delay: calc(var(--d, 0ms) + 1850ms);
+}
+@keyframes intro-count {
+  from { --intro-n: 0; }
+  to { --intro-n: 100; }
+}
+@keyframes intro-flash {
+  0% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+@keyframes intro-gone {
+  to { opacity: 0; }
+}
+@keyframes intro-open {
+  from { transform: scale(1); }
+  30% { transform: scale(0.86); }
+  to { transform: scale(16); }
+}
+@keyframes intro-out {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes intro-end {
+  to { visibility: hidden; }
+}
+
+/* Loader between pages (see components/reveals/page-loader). */
+.passage {
+  --cap: clamp(7rem, 26vh, 16rem);
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: hidden;
+}
+.passage-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1746d1;
+}
+/* Curved leading and trailing edges. */
+.passage-panel::before,
+.passage-panel::after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: var(--cap);
+  border-radius: 50%;
+  background: inherit;
+}
+.passage-panel::before { top: calc(var(--cap) / -2); }
+.passage-panel::after { bottom: calc(var(--cap) / -2); }
+.passage[data-phase="cover"] .passage-panel {
+  animation: passage-in 620ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.passage[data-phase="open"] .passage-panel {
+  animation: passage-out 720ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.passage-logo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: #fff;
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 3rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+/* The logo trails the panel a little, which gives the exit some depth. */
+.passage[data-phase="open"] .passage-logo {
+  animation: passage-trail 720ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.passage-logo svg {
+  position: relative;
+  z-index: 1;
+  width: 1.5em;
+  overflow: visible;
+  transform-origin: 50% 62%;
+  animation:
+    passage-dot 300ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--wait) both,
+    passage-aside 520ms var(--ease-fluid) calc(var(--wait) + 540ms) both,
+    passage-idle 1100ms ease-in-out calc(var(--wait) + 1300ms) infinite alternate;
+}
+.passage-v {
+  fill: none;
+  stroke: #1746d1;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: passage-draw 340ms ease-out calc(var(--wait) + 420ms) both;
+}
+.passage-logo p { overflow: hidden; }
+.passage-logo span {
+  display: block;
+  animation: passage-word 540ms var(--ease-fluid) calc(var(--wait) + 540ms) both;
+}
+@keyframes passage-in {
+  from { transform: translateY(calc(100% + var(--cap) / 2)); }
+}
+@keyframes passage-out {
+  to { transform: translateY(calc(-100% - var(--cap) / 2)); }
+}
+@keyframes passage-trail {
+  to { transform: translateY(26vh); }
+}
+@keyframes passage-dot {
+  from { scale: 0; }
+}
+@keyframes passage-aside {
+  from { transform: translateX(2.85em); }
+}
+@keyframes passage-idle {
+  to { translate: 0 -0.12em; }
+}
+@keyframes passage-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* Blurred while it moves fast, sharp as it settles. */
+@keyframes passage-word {
+  from { transform: translateX(-108%); filter: blur(7px); opacity: 0; }
+  8% { opacity: 1; }
+  60% { filter: blur(1.5px); }
+}
+/* The new page rises to meet the panel. */
+html[data-passage="open"] #main-content {
+  animation: passage-page 900ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+@keyframes passage-page {
+  from { transform: translateY(14vh); }
+}
+html[data-passage] .rise,
+html[data-passage] .rise-word,
+html[data-passage] .unveil {
+  animation-delay: calc(var(--d, 0ms) + 620ms);
+}
+/* The panel is the transition, so nothing may slide or morph on top of it. */
+html[data-passage] * {
+  view-transition-name: none !important;
+}
+html[data-passage]::view-transition-old(root) {
+  display: none;
+}
+html[data-passage]::view-transition-new(root) {
+  animation: none;
+}
+.curtain {
+  background: linear-gradient(120deg, var(--strand-a), var(--strand-b));
+}
+
+/* Headings that widen under the pointer, using the font's width axis. */
+.widen {
+  font-stretch: 100%;
+  transition: font-stretch 520ms var(--ease-fluid), color 200ms ease;
+}
+.group:hover .widen,
+.group:focus-visible .widen {
+  font-stretch: 112%;
+}
+
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+>>>>>>> Stashed changes
 
 .footer-link {
   position: relative;

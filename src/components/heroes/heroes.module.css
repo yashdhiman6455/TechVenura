@@ -1,0 +1,163 @@
+/* Every element rests in its finished state, so reduced motion shows a complete picture. */
+.stage { perspective: 1400px; }
+.plane { transform-style: preserve-3d; }
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 32px rgb(3 10 24 / 0.32));
+}
+.flat .screen { filter: none; }
+.flat * { animation: none !important; }
+
+/* Shared: a pointer that travels, a button it presses, and the reply. */
+.pointer { animation: pointer 7s var(--ease-cinema) infinite; }
+.press { transform-box: fill-box; transform-origin: center; animation: press 7s ease infinite; }
+.reply { animation: reply 7s var(--ease-fluid) infinite; }
+@keyframes pointer {
+  0%, 8% { transform: translate(210px, 130px); }
+  30%, 80% { transform: none; }
+  100% { transform: translate(210px, 130px); }
+}
+@keyframes press {
+  0%, 32%, 40%, 100% { transform: none; }
+  36% { transform: scale(0.93); }
+}
+@keyframes reply {
+  0%, 40% { opacity: 0; transform: translateY(26px); }
+  50%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+.glow { animation: glow 7s ease-in-out infinite; }
+@keyframes glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* Phone: a job is ticked off without signal, then synced. */
+.tick { stroke-dasharray: 1; animation: tick 7s ease infinite; }
+@keyframes tick {
+  0%, 24% { stroke-dashoffset: 1; opacity: 0; }
+  25% { opacity: 1; }
+  34%, 94% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.before { opacity: 0; animation: before 7s ease infinite; }
+.after { animation: after 7s ease infinite; }
+@keyframes before {
+  0%, 52% { opacity: 1; }
+  57%, 97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes after {
+  0%, 52% { opacity: 0; }
+  57%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Something travelling along a line. */
+.flow { stroke-dasharray: 0.14 1; stroke-dashoffset: 0.14; animation: flow 3.6s ease-in-out infinite; }
+@keyframes flow {
+  0% { stroke-dashoffset: 0.14; }
+  70%, 100% { stroke-dashoffset: -1; }
+}
+.beat { transform-box: fill-box; transform-origin: 50% 65%; animation: beat 3.6s ease-in-out infinite; }
+@keyframes beat {
+  0%, 30%, 70%, 100% { transform: none; }
+  48% { transform: scale(1.09); }
+}
+
+/* Release pipeline. */
+.fill { transform-box: fill-box; transform-origin: left; animation: fill 7s ease-in-out infinite; }
+@keyframes fill {
+  0%, 5% { transform: scaleX(0); }
+  26%, 94% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.trace { stroke-dasharray: 1; animation: trace 7s linear infinite; }
+@keyframes trace {
+  0% { stroke-dashoffset: 1; }
+  80%, 100% { stroke-dashoffset: 0; }
+}
+
+/* Design canvas: the card is stretched and everything inside follows. */
+.stretch { animation: stretch 7s var(--ease-cinema) infinite; }
+.corner { animation: corner 7s var(--ease-cinema) infinite; }
+@keyframes stretch {
+  0%, 15%, 95%, 100% { width: 178px; }
+  40%, 75% { width: 252px; }
+}
+@keyframes corner {
+  0%, 15%, 95%, 100% { transform: translateX(-74px); }
+  40%, 75% { transform: none; }
+}
+
+/* About: four people carry their part into one product. */
+.part { animation: part 11s var(--ease-cinema) infinite; animation-delay: var(--at); }
+@keyframes part {
+  0%, 6% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  24%, 86% { transform: none; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+}
+.person { animation: person 11s var(--ease-cinema) infinite; animation-delay: var(--at); }
+@keyframes person {
+  0%, 6%, 24% { transform: none; }
+  36%, 74% { transform: translate(var(--px), var(--py)); }
+  86%, 100% { transform: none; }
+}
+
+/* Work: columns of screens drifting past each other on a tilted plane. */
+.wall {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: 1.25rem;
+  width: 50rem;
+  margin: -40rem 0 0 -23rem;
+  transform: rotateX(38deg) rotateZ(-24deg) skewX(6deg);
+}
+.column { flex: 1; animation: drift 46s linear infinite; }
+.column:nth-child(2) { animation-duration: 58s; animation-direction: reverse; }
+.column:nth-child(3) { animation-duration: 52s; }
+.column > * { margin-bottom: 1.25rem; }
+@keyframes drift {
+  to { transform: translateY(-50%); }
+}
+.fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 82%, transparent);
+}
+@media (min-width: 1024px) {
+  .fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32%), linear-gradient(to bottom, transparent 3.5rem, #000 11rem);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 32%), linear-gradient(to bottom, transparent 3.5rem, #000 11rem);
+    mask-composite: intersect;
+  }
+}
+
+/* Blog: printed covers, fanned out. The one you point at comes forward. */
+.cover {
+  transform: translateX(var(--x)) translateY(var(--y)) rotate(var(--r));
+  transition: transform 620ms var(--ease-fluid);
+  animation: deal 1000ms var(--ease-fluid) both;
+  animation-delay: var(--d);
+}
+.cover:hover, .cover:focus-visible {
+  z-index: 5;
+  transform: translateX(var(--x)) translateY(calc(var(--y) - 5%)) rotate(0deg) scale(1.05);
+}
+@keyframes deal {
+  from { opacity: 0; transform: translateY(40%) rotate(0deg); }
+}
+:global(html[data-passage]) .cover { animation-delay: calc(var(--d) + 620ms); }
+.streak { animation: streak 4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes streak {
+  0%, 100% { transform: none; }
+  50% { transform: translateX(26px); }
+}
+.bob { animation: bob 7s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes bob {
+  to { transform: translateY(-10px); }
+}

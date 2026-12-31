@@ -2,7 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
+<<<<<<< Updated upstream
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+=======
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+>>>>>>> Stashed changes
 import { Calendar, Clock } from "lucide-react";
 import {
   AnimatedArrow,
@@ -10,6 +15,10 @@ import {
   ScrollParallax,
   SPRING_SNAPPY,
 } from "@/components/shared/motion-primitives";
+<<<<<<< Updated upstream
+=======
+import { ContinuousTabs } from "@/components/watermelon/continuous-tabs";
+>>>>>>> Stashed changes
 import type { BlogPostMeta } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +29,7 @@ export function BlogList({ posts, categories }: { posts: BlogPostMeta[]; categor
 
   return (
     <div>
+<<<<<<< Updated upstream
       <LayoutGroup id="blog-filter">
         <div
           role="group"
@@ -55,6 +65,15 @@ export function BlogList({ posts, categories }: { posts: BlogPostMeta[]; categor
           })}
         </div>
       </LayoutGroup>
+=======
+      <ContinuousTabs
+        items={categories}
+        value={category}
+        onChange={setCategory}
+        label="Filter posts by category"
+        className="mb-12"
+      />
+>>>>>>> Stashed changes
 
       <motion.div layout className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
@@ -67,10 +86,10 @@ export function BlogList({ posts, categories }: { posts: BlogPostMeta[]; categor
             <motion.div
               key={post.slug}
               layout
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3, ease: EASE_FLUID }}
+              transition={{ duration: 0.45, ease: EASE_FLUID, delay: index * 0.07 }}
               className="h-full"
             >
               <ScrollParallax
@@ -108,7 +127,11 @@ export function BlogList({ posts, categories }: { posts: BlogPostMeta[]; categor
                 <Link
                   href={`/blog/${post.slug}`}
                   transitionTypes={["nav-forward"]}
+<<<<<<< Updated upstream
                   className="editorial-underline inline-flex items-center gap-1.5 text-sm font-semibold leading-none text-foreground hover:text-accent"
+=======
+                  className="editorial-underline inline-flex items-center gap-1.5 font-semibold leading-none text-foreground hover:text-accent"
+>>>>>>> Stashed changes
                 >
                   <span>Read Article</span>
                   <AnimatedArrow className="size-3.5" />

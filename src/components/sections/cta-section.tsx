@@ -1,5 +1,6 @@
 "use client";
 
+<<<<<<< Updated upstream
 import * as React from "react";
 import Link from "next/link";
 import {
@@ -9,6 +10,9 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
+=======
+import Link from "next/link";
+>>>>>>> Stashed changes
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/shared/magnetic";
@@ -23,6 +27,7 @@ import {
 import { gsap, ensureGsapRegistered, useGSAP } from "@/lib/motion";
 import { siteConfig } from "@/data/site";
 
+<<<<<<< Updated upstream
 export function CtaSection() {
   const sectionRef = React.useRef<HTMLElement>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -145,10 +150,40 @@ export function CtaSection() {
             </p>
           </Reveal>
 
+=======
+const steps = [
+  { title: "You send your idea", text: "A few lines are enough. No technical detail needed." },
+  { title: "We reply within one business day", text: "With questions, honest advice and a first view of the scope." },
+  { title: "You get a clear plan", text: "Timeline, priorities and cost, before any work begins." },
+];
+
+type CtaSectionProps = { title?: string; text?: string };
+
+/** Each page passes its own words, so the closing section never reads as a repeat. */
+export function CtaSection({
+  title = "Have a project in mind? Let's talk.",
+  text = "Share your idea and we'll suggest a practical way to get started.",
+}: CtaSectionProps) {
+  return (
+    <section
+      aria-labelledby="cta-heading"
+      className="dark relative overflow-hidden bg-background text-foreground"
+    >
+      {/* Rings spread from where a drop has landed. */}
+      <div aria-hidden="true" className="ripples">
+        {[0, 1, 2, 3, 4].map((ring) => (
+          <i key={ring} style={{ animationDelay: `${ring * -1.8}s` }} />
+        ))}
+      </div>
+
+      <div className="container-page section-padding relative grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-6">
+>>>>>>> Stashed changes
           <KineticText
             id="cta-heading"
             as="h2"
             mode="inView"
+<<<<<<< Updated upstream
             text="Have a project in mind? Let's talk."
             highlight="Let's talk."
             highlightClassName="bg-gradient-to-r from-[#F8FAFC] to-[#60A5FA] bg-clip-text text-transparent"
@@ -165,6 +200,14 @@ export function CtaSection() {
 
           <Reveal delay={0.14} y={14}>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+=======
+            text={title}
+            className="heading-page max-w-[13em]"
+          />
+          <Reveal>
+            <p className="mt-5 max-w-lg text-lead text-muted-foreground">{text}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+>>>>>>> Stashed changes
               <Magnetic strength={0.14}>
                 <Button asChild variant="inverse" size="lg">
                   <Link href="/contact" transitionTypes={["nav-forward"]}>
@@ -184,7 +227,28 @@ export function CtaSection() {
             </div>
           </Reveal>
         </div>
+<<<<<<< Updated upstream
       </div>
     </Section>
+=======
+
+        <Reveal delay={0.1} className="lg:col-span-6">
+          <ol className="glass rounded-3xl px-6 sm:px-8">
+            {steps.map((step, index) => (
+              <li key={step.title} className="flex gap-5 border-b border-border py-6 last:border-b-0">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-current-line/60 text-sm font-semibold text-current-line">
+                  {index + 1}
+                </span>
+                <span>
+                  <strong className="heading-h3 block">{step.title}</strong>
+                  <span className="mt-1.5 block text-muted-foreground">{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </div>
+    </section>
+>>>>>>> Stashed changes
   );
 }

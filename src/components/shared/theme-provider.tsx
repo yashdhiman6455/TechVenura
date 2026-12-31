@@ -1,6 +1,10 @@
 "use client";
 
 import * as React from "react";
+<<<<<<< Updated upstream
+=======
+import { flushSync } from "react-dom";
+>>>>>>> Stashed changes
 
 export type Theme = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";

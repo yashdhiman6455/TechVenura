@@ -1,17 +1,21 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+<<<<<<< Updated upstream
 import { PageHeader } from "@/components/shared/page-header";
+=======
+import { ProjectHero } from "@/components/heroes/project-hero";
+>>>>>>> Stashed changes
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal } from "@/components/shared/motion-primitives";
 import { getProject, projects } from "@/data/projects";
 
 type Props = PageProps<"/work/[slug]">;
+
+// Every page here is built ahead of time, so there is nothing to stream in.
+export const instant = false;
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -41,6 +45,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <RouteViewTransition>
+<<<<<<< Updated upstream
       <PageHeader eyebrow={`Concept Project · ${project.category}`} title={project.name} description={project.summary} />
       <article className="container-page py-14 sm:py-20">
         <Link
@@ -66,6 +71,11 @@ export default async function CaseStudyPage({ params }: Props) {
         </ViewTransition>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
+=======
+      <ProjectHero project={project} />
+      <article className="container-page py-16 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-12">
+>>>>>>> Stashed changes
           <Reveal className="lg:col-span-8">
             <p className="editorial-kicker text-accent">Overview</p>
             <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
@@ -106,7 +116,14 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </Reveal>
       </article>
+<<<<<<< Updated upstream
       <CtaSection />
+=======
+      <CtaSection
+        title="Planning something similar?"
+        text="Tell us what you have in mind and we'll map out how to build it."
+      />
+>>>>>>> Stashed changes
     </RouteViewTransition>
   );
 }

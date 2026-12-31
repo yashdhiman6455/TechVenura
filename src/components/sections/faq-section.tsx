@@ -13,7 +13,11 @@ export function FaqSection() {
           title="Frequently asked questions"
           italicPhrase="asked questions"
           description="Straight answers on how we scope, build and support software for your business."
+<<<<<<< Updated upstream
           className="section-header-gap"
+=======
+          className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
+>>>>>>> Stashed changes
         />
         <FaqAccordion items={faqs} />
       </div>

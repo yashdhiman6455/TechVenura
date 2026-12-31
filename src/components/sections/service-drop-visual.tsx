@@ -1,6 +1,11 @@
 "use client";
 
+<<<<<<< Updated upstream
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+=======
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+>>>>>>> Stashed changes
 import { DropIcon } from "@/components/sections/drop-icon";
 import { type ServiceDropId } from "@/data/service-drop";
 import { SPRING_SNAPPY } from "@/components/shared/motion-primitives";

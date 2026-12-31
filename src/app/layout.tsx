@@ -7,7 +7,12 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { SmoothScroll } from "@/components/shared/scroll-animations";
+<<<<<<< Updated upstream
 import { PageTransition } from "@/components/shared/page-transition";
+=======
+import { IntroLoader, introScript } from "@/components/reveals/intro-loader";
+import { PageLoader } from "@/components/reveals/page-loader";
+>>>>>>> Stashed changes
 import { siteConfig } from "@/data/site";
 
 const inter = Inter({
@@ -16,12 +21,17 @@ const inter = Inter({
   display: "swap",
 });
 
+<<<<<<< Updated upstream
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
+=======
+/* Runs before first paint, so a saved or system dark theme never flashes light. */
+const themeScript = `(function(){var t;try{t=localStorage.getItem("tv-theme")}catch(e){}var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.add(d?"dark":"light");r.style.colorScheme=d?"dark":"light"})()`;
+>>>>>>> Stashed changes
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -58,8 +68,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
+<<<<<<< Updated upstream
     { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
     { media: "(prefers-color-scheme: dark)", color: "#060E1A" },
+=======
+    { media: "(prefers-color-scheme: light)", color: "#F5F8FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#050C18" },
+>>>>>>> Stashed changes
   ],
 };
 
@@ -70,6 +85,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${jakarta.variable}`}
       suppressHydrationWarning
     >
+<<<<<<< Updated upstream
+=======
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript + ";" + introScript }} />
+      </head>
+>>>>>>> Stashed changes
       <body className="flex min-h-screen flex-col antialiased selection:bg-accent/20 selection:text-foreground">
         <svg aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
           <defs>
@@ -82,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </filter>
           </defs>
         </svg>
+        <IntroLoader />
         <ThemeProvider>
           <MotionProvider>
             <SmoothScroll />
@@ -97,6 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </main>
             <Footer />
             <FloatingWhatsApp />
+            <PageLoader />
           </MotionProvider>
         </ThemeProvider>
       </body>

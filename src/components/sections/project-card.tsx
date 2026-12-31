@@ -1,14 +1,21 @@
+<<<<<<< Updated upstream
 "use client";
 
+=======
+>>>>>>> Stashed changes
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+<<<<<<< Updated upstream
 import {
   AnimatedArrow,
   MaskReveal,
   SpotlightCard,
 } from "@/components/shared/motion-primitives";
+=======
+import { CurtainReveal } from "@/components/reveals/curtain-reveal";
+>>>>>>> Stashed changes
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +34,7 @@ export function ProjectCard({
     : "text-accent";
 
   return (
+<<<<<<< Updated upstream
     <SpotlightCard
       spotlightColor={isDarkSurface ? "rgba(59, 130, 246, 0.14)" : "rgba(22, 82, 200, 0.1)"}
       className={cn(
@@ -42,6 +50,28 @@ export function ProjectCard({
               "aspect-[16/9] rounded-xl border bg-muted",
               isDarkSurface ? "border-white/10" : "border-border",
             )}
+=======
+    <article className="group relative">
+      <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
+        <CurtainReveal className="aspect-[16/10] rounded-2xl bg-muted">
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            quality={95}
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover transition-transform duration-1000 ease-(--ease-fluid) group-hover:scale-[1.04]"
+          />
+        </CurtainReveal>
+      </ViewTransition>
+      <div className="mt-5 flex items-start justify-between gap-6">
+        <h2 className="heading-h3">
+          <Link
+            href={`/work/${project.slug}`}
+            transitionTypes={["nav-forward"]}
+            data-morph
+            className="after:absolute after:inset-0 after:rounded-2xl"
+>>>>>>> Stashed changes
           >
             <Image
               src={project.image}
@@ -115,6 +145,10 @@ export function ProjectCard({
           </Badge>
         ))}
       </div>
+<<<<<<< Updated upstream
     </SpotlightCard>
+=======
+    </article>
+>>>>>>> Stashed changes
   );
 }

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
+<<<<<<< Updated upstream
+=======
+import { BlogCovers } from "@/components/heroes/covers";
+>>>>>>> Stashed changes
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { BlogList } from "@/components/sections/blog-list";
 import { CtaSection } from "@/components/sections/cta-section";
@@ -27,14 +31,27 @@ export default function BlogPage() {
   return (
     <RouteViewTransition>
       <PageHeader
+<<<<<<< Updated upstream
         eyebrow="Insights"
         title="Practical guides for growing teams."
         description="Straightforward articles on software speed, usability and practical AI for business leaders."
+=======
+        title="Practical guides for growing teams."
+        description="Straightforward articles on software speed, usability and practical AI for business leaders."
+        visual={<BlogCovers posts={posts} />}
+>>>>>>> Stashed changes
       />
       <section className="container-page py-12 sm:py-16">
         <BlogList posts={posts} categories={categories} />
       </section>
+<<<<<<< Updated upstream
       <CtaSection />
+=======
+      <CtaSection
+        title="Have a question we haven't covered?"
+        text="Ask us directly. You'll get a straight answer from someone who builds software."
+      />
+>>>>>>> Stashed changes
     </RouteViewTransition>
   );
 }

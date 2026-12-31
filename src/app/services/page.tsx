@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+<<<<<<< Updated upstream
+=======
+import { Magnetic } from "@/components/shared/magnetic";
+>>>>>>> Stashed changes
 import { PageHeader } from "@/components/shared/page-header";
+import { PhotoCluster } from "@/components/sections/photo-cluster";
 import { ServiceCard } from "@/components/sections/service-card";
 import { CtaSection } from "@/components/sections/cta-section";
 import {
@@ -64,6 +69,7 @@ export default function ServicesPage() {
           eyebrow="Services"
           title="Software development services built around your business"
           description="Get strategy, design, engineering and cloud support from one dedicated team."
+          visual={<PhotoCluster />}
         />
         <section className="relative overflow-x-clip py-10 sm:py-12">
           <div className="container-page relative">
@@ -77,6 +83,27 @@ export default function ServicesPage() {
                   <ServiceCard service={service} index={index} />
                 </ScrollCascadeDeck>
               ))}
+<<<<<<< Updated upstream
+=======
+              <Reveal className="h-full">
+                <div className="flex h-full flex-col items-start justify-between gap-8 rounded-2xl bg-primary card-padding text-primary-foreground">
+                  <div>
+                    <h2 className="heading-h3">Need more than one service?</h2>
+                    <p className="mt-3 opacity-80">
+                      We&apos;ll bring everything together in one clear plan built around your goals.
+                    </p>
+                  </div>
+                  <Magnetic>
+                  <Button asChild className="bg-background text-foreground">
+                    <Link href="/contact" transitionTypes={["nav-forward"]}>
+                      <span>Start a project</span>
+                      <AnimatedArrow />
+                    </Link>
+                  </Button>
+                  </Magnetic>
+                </div>
+              </Reveal>
+>>>>>>> Stashed changes
             </div>
             <Reveal delay={0.08} className="mt-8">
               <div className="flex flex-col justify-between gap-6 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
@@ -99,7 +126,10 @@ export default function ServicesPage() {
             </Reveal>
           </div>
         </section>
-        <CtaSection />
+        <CtaSection
+        title="Not sure which service you need?"
+        text="Describe the problem in your own words and we'll recommend the right mix."
+      />
       </RouteViewTransition>
     </>
   );

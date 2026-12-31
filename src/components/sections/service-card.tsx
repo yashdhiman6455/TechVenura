@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 "use client";
 
 import { ViewTransition } from "react";
@@ -16,6 +17,12 @@ import {
   SpotlightCard,
   SPRING_SNAPPY,
 } from "@/components/shared/motion-primitives";
+=======
+import { ViewTransition } from "react";
+import Link from "next/link";
+import { Cloud, Globe, PenTool, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
+import { AnimatedArrow, SpotlightCard } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import type { Service } from "@/data/services";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +34,7 @@ const icons: Record<string, LucideIcon> = {
   "cloud-and-devops": Cloud,
 };
 
+<<<<<<< Updated upstream
 const cardAccents: Record<
   string,
   { badge: string; num: string; spotlight: string }
@@ -97,6 +105,10 @@ export function ServiceCard({
             </motion.span>
           </ViewTransition>
         </div>
+=======
+export function ServiceCard({ service }: { service: Service }) {
+  const Icon = serviceIcons[service.slug] ?? Globe;
+>>>>>>> Stashed changes
 
         <h3 className="mt-3 font-heading text-lg font-bold leading-[1.2] tracking-tight text-foreground sm:text-xl">
           {service.title}

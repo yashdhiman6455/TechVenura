@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+<<<<<<< Updated upstream
 import {
   AnimatePresence,
   LayoutGroup,
@@ -12,15 +13,23 @@ import {
   useScroll,
 } from "motion/react";
 import { Menu, X } from "lucide-react";
+=======
+import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+>>>>>>> Stashed changes
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Magnetic } from "@/components/shared/magnetic";
+<<<<<<< Updated upstream
 import {
   AnimatedArrow,
   EASE_FLUID,
   SPRING_SNAPPY,
 } from "@/components/shared/motion-primitives";
+=======
+import { AnimatedArrow, EASE_FLUID, SPRING_SNAPPY } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -58,8 +67,12 @@ export function Header() {
 
   return (
     <div
+<<<<<<< Updated upstream
       style={{ viewTransitionName: "site-header" }}
       className="pointer-events-none sticky top-0 z-50"
+=======
+      className="pointer-events-none sticky top-0 z-50 h-16"
+>>>>>>> Stashed changes
     >
       <div
         className={cn(
@@ -67,6 +80,7 @@ export function Header() {
           scrolled ? "pt-3 sm:pt-4" : "pt-0",
         )}
       >
+<<<<<<< Updated upstream
         <motion.header
           layout={!reduceMotion}
           transition={{ duration: 0.45, ease: EASE_FLUID }}
@@ -75,6 +89,16 @@ export function Header() {
             scrolled
               ? "max-w-[var(--container-max)] rounded-full border border-white/15 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.92)]"
               : "max-w-full rounded-none border-b border-white/10",
+=======
+        {/* The name sits here, not on a parent: a named parent would stop the glass from blurring. */}
+        <header
+          style={{ viewTransitionName: "site-header" }}
+          className={cn(
+            "pointer-events-auto relative mx-auto rounded-full border transition-[background-color,border-color,box-shadow] duration-500 ease-(--ease-fluid)",
+            scrolled && !open
+              ? "max-w-(--container-max) border-border glass"
+              : "max-w-full border-transparent bg-transparent",
+>>>>>>> Stashed changes
           )}
         >
           <div className="container-page flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
@@ -156,6 +180,7 @@ export function Header() {
                 onClick={() => setOpen((value) => !value)}
                 className="flex size-11 items-center justify-center rounded-full border border-white/15 bg-[#0C1322] text-[#F8FAFC] transition-colors duration-200 hover:border-white/35 focus-visible:outline-none lg:hidden"
               >
+<<<<<<< Updated upstream
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={open ? "close" : "menu"}
@@ -168,6 +193,23 @@ export function Header() {
                     {open ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
                   </motion.span>
                 </AnimatePresence>
+=======
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="size-5" aria-hidden="true">
+                  {/* Two lines that swing into a cross. */}
+                  {[-1, 1].map((side) => (
+                    <motion.line
+                      key={side}
+                      x1="3"
+                      x2="17"
+                      y1="10"
+                      y2="10"
+                      initial={false}
+                      animate={open ? { y: 0, rotate: side * 45 } : { y: side * 3.5, rotate: 0 }}
+                      transition={reduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    />
+                  ))}
+                </svg>
+>>>>>>> Stashed changes
               </button>
             </div>
           </div>
@@ -176,6 +218,7 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
+<<<<<<< Updated upstream
           <>
             <motion.div
               aria-hidden="true"
@@ -240,6 +283,49 @@ export function Header() {
               </div>
             </motion.div>
           </>
+=======
+          <motion.div
+            id="mobile-nav-panel"
+            initial={reduceMotion ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
+            animate={reduceMotion ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
+            exit={reduceMotion ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.6, ease: [0.7, 0, 0.16, 1] }}
+            className="pointer-events-auto fixed inset-0 flex flex-col justify-between overflow-y-auto bg-background px-(--container-px) pt-24 pb-8 lg:hidden"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col">
+              {NAV_ITEMS.map((item, index) => {
+                const active = index === activeIndex;
+                return (
+                  <motion.div
+                    key={item.href}
+                    initial={reduceMotion ? false : { opacity: 0, y: 36 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.18 + index * 0.05, duration: 0.6, ease: EASE_FLUID }}
+                  >
+                    <Link
+                      href={item.href}
+                      transitionTypes={["nav-forward"]}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "block py-2 font-heading text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]",
+                        active ? "text-accent" : "text-foreground",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </nav>
+            <Button asChild size="lg" className="mt-8 w-full">
+              <Link href="/contact" transitionTypes={["nav-forward"]} onClick={() => setOpen(false)}>
+                <span>Start a project</span>
+                <AnimatedArrow />
+              </Link>
+            </Button>
+          </motion.div>
+>>>>>>> Stashed changes
         )}
       </AnimatePresence>
     </div>

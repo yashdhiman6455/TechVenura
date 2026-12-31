@@ -2,6 +2,7 @@
 
 import { Check, Compass, Droplets, Layers, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/shared/section";
+<<<<<<< Updated upstream
 import { SectionHeading } from "@/components/shared/section-heading";
 import {
   ScrollCascadeDeck,
@@ -12,13 +13,22 @@ import {
   StaggerItem,
 } from "@/components/shared/motion-primitives";
 import { cn } from "@/lib/utils";
+=======
+import { StaggerGroup, StaggerItem } from "@/components/shared/motion-primitives";
+
+const statement =
+  "Always know where your project stands. Work directly with the people building your product, with clear milestones and honest advice.";
+>>>>>>> Stashed changes
 
 const principles = [
   {
     number: "01",
     icon: Droplets,
+<<<<<<< Updated upstream
     badgeClass: "bg-[#2563EB]/12 border-[#2563EB]/30 text-[#1D4ED8] dark:text-[#60A5FA]",
     spotlight: "rgba(37, 99, 235, 0.11)",
+=======
+>>>>>>> Stashed changes
     title: "Keep it simple",
     text: "We remove steps, screens and code that don't earn their place.",
   },
@@ -50,6 +60,7 @@ const principles = [
 
 export function WhySection() {
   return (
+<<<<<<< Updated upstream
     <Section
       tone="stone"
       bordered="both"
@@ -137,6 +148,43 @@ export function WhySection() {
           })}
         </div>
       </div>
+=======
+    <Section aria-labelledby="why-heading">
+      <h2
+        id="why-heading"
+        ref={ref}
+        aria-label={statement}
+        className="max-w-[24em] font-heading text-[clamp(1.5rem,1.1rem+1.75vw,2.5rem)] leading-[1.25] font-semibold tracking-[-0.022em] [text-wrap:wrap]"
+      >
+        <span aria-hidden="true">
+          {reduceMotion
+            ? statement
+            : words.map((word, index) => (
+                <LitWord
+                  key={index}
+                  word={word}
+                  range={[index / words.length, Math.min(1, (index + 2.5) / words.length)]}
+                  progress={scrollYProgress}
+                />
+              ))}
+        </span>
+      </h2>
+
+      <StaggerGroup className="mt-[clamp(3rem,5vw,5rem)] grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((item) => {
+          const Icon = item.icon;
+          return (
+            <StaggerItem key={item.title}>
+              <span className="clay flex size-14 items-center justify-center text-accent">
+                <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <h3 className="heading-h3 mt-5">{item.title}</h3>
+              <p className="mt-2 text-muted-foreground">{item.text}</p>
+            </StaggerItem>
+          );
+        })}
+      </StaggerGroup>
+>>>>>>> Stashed changes
     </Section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+<<<<<<< Updated upstream
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { ProjectCard } from "@/components/sections/project-card";
 import {
@@ -8,6 +9,13 @@ import {
   ScrollCascadeDeck,
   SPRING_SNAPPY,
 } from "@/components/shared/motion-primitives";
+=======
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { ContinuousTabs } from "@/components/watermelon/continuous-tabs";
+import { ProjectCard } from "@/components/sections/project-card";
+import { EASE_FLUID } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 import { projectCategories, projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +26,7 @@ export function WorkGrid() {
 
   return (
     <div>
+<<<<<<< Updated upstream
       <LayoutGroup id="work-filter">
         <div
           role="group"
@@ -55,6 +64,17 @@ export function WorkGrid() {
       </LayoutGroup>
 
       <motion.div layout className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+=======
+      <ContinuousTabs
+        items={projectCategories}
+        value={category}
+        onChange={setCategory}
+        label="Filter projects by category"
+        className="mb-12"
+      />
+
+      <motion.div layout className="grid items-stretch gap-x-10 gap-y-14 sm:grid-cols-2">
+>>>>>>> Stashed changes
         <AnimatePresence mode="popLayout">
           {visible.length === 0 ? (
             <p className="col-span-full py-12 text-center text-sm text-muted-foreground">
@@ -65,10 +85,10 @@ export function WorkGrid() {
               <motion.div
                 key={project.slug}
                 layout
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, ease: EASE_FLUID }}
+                transition={{ duration: 0.45, ease: EASE_FLUID, delay: index * 0.07 }}
                 className="h-full"
               >
                 <ScrollCascadeDeck column={index % 3} className="h-full">

@@ -28,8 +28,13 @@ export function Logo({ variant = "color", className, ...props }: LogoProps) {
       >
         <defs>
           <linearGradient id={`tv-droplet-${id}`} x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+<<<<<<< Updated upstream
             <stop offset="0%" stopColor={isWhite ? "#F8FAFC" : "#0B1526"} />
             <stop offset="100%" stopColor={isWhite ? "#38BDF8" : "#1A5FD1"} />
+=======
+            <stop offset="0%" stopColor={isWhite ? "#F8FAFC" : "#1746D1"} />
+            <stop offset="100%" stopColor={isWhite ? "#38BDF8" : "#0B8F86"} />
+>>>>>>> Stashed changes
           </linearGradient>
           <clipPath id={`tv-clip-${id}`}>
             <path d="M32 3C32 3 10 25.5 10 40.5A22 22 0 0 0 54 40.5C54 25.5 32 3 32 3Z" />
@@ -63,7 +68,11 @@ export function Logo({ variant = "color", className, ...props }: LogoProps) {
           <path
             d="M18 31C22.5 31 25 34.5 28.5 40.5C30.2 43.5 31.2 46 32 48.5C32.8 46 33.8 43.5 35.5 40.5C39 34.5 41.5 31 46 31"
             fill="none"
+<<<<<<< Updated upstream
             stroke={isWhite ? "#F8FAFC" : "#38BDF8"}
+=======
+            stroke="#F8FAFC"
+>>>>>>> Stashed changes
             strokeWidth="4.2"
             strokeLinecap="round"
             strokeLinejoin="round"

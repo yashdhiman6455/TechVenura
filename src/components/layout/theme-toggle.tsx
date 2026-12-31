@@ -2,7 +2,12 @@
 
 import * as React from "react";
 import { useTheme } from "@/components/shared/theme-provider";
+<<<<<<< Updated upstream
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+=======
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+>>>>>>> Stashed changes
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SPRING_SNAPPY } from "@/components/shared/motion-primitives";
@@ -17,11 +22,19 @@ export function ThemeToggle({ className }: { className?: string }) {
   );
 
   const isDark = mounted && resolvedTheme === "dark";
+<<<<<<< Updated upstream
   const label = isDark ? "Switch to day mode" : "Switch to night mode";
+=======
+  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+>>>>>>> Stashed changes
 
   const toggle = () => {
     const current = resolvedTheme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light");
+<<<<<<< Updated upstream
     setTheme(current === "dark" ? "light" : "dark");
+=======
+    setTheme(current === "dark" ? "light" : "dark", origin);
+>>>>>>> Stashed changes
   };
 
   return (
@@ -35,7 +48,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-pressed={isDark}
       title={label}
       className={cn(
+<<<<<<< Updated upstream
         "relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-border bg-card/70 text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none",
+=======
+        "relative flex size-11 items-center justify-center overflow-hidden rounded-full border border-border bg-card/70 text-foreground transition-colors hover:border-foreground/40",
+>>>>>>> Stashed changes
         className,
       )}
     >

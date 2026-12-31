@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Check, Clock, Mail, Phone, ShieldCheck } from "lucide-react";
 import { socialIcons } from "@/components/brand/social-icons";
+<<<<<<< Updated upstream
+=======
+import { LetterScene } from "@/components/scenes/letter-scene";
+>>>>>>> Stashed changes
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -51,9 +55,13 @@ export default function ContactPage() {
   return (
     <RouteViewTransition>
       <PageHeader
+<<<<<<< Updated upstream
         eyebrow="Contact"
+=======
+>>>>>>> Stashed changes
         title="Tell us about your project"
         description="Share your goals and we'll reply with next steps within one business day."
+        visual={<LetterScene className="h-72 w-full sm:h-88 lg:h-[27rem]" />}
       />
       <section className="relative overflow-x-clip py-10 sm:py-12">
         <div className="container-page relative">

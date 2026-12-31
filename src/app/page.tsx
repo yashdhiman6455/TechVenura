@@ -6,6 +6,7 @@ import { ServicesSection } from "@/components/sections/services-section";
 import { WhySection } from "@/components/sections/why-section";
 import { ProcessSection } from "@/components/sections/process-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
+import { VideoReveal } from "@/components/reveals/video-reveal";
 import { FaqSection } from "@/components/sections/faq-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { siteConfig } from "@/data/site";
@@ -55,6 +56,7 @@ export default function Home() {
         <Hero />
         <TechStrip />
         <ServicesSection />
+        <VideoReveal />
         <WhySection />
         <ProcessSection />
         <ProjectsSection />

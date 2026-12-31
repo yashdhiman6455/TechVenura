@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { ArticleCover } from "@/components/heroes/covers";
 import { Badge } from "@/components/ui/badge";
+<<<<<<< Updated upstream
+=======
+import { ReadingProgress } from "@/components/shared/reading-progress";
+>>>>>>> Stashed changes
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Reveal } from "@/components/shared/motion-primitives";
@@ -10,6 +15,9 @@ import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { siteConfig } from "@/data/site";
 
 type Props = PageProps<"/blog/[slug]">;
+
+// Every page here is built ahead of time, so there is nothing to stream in.
+export const instant = false;
 
 export function generateStaticParams() {
   return getBlogPosts().map((post) => ({ slug: post.slug }));
@@ -58,8 +66,17 @@ export default async function BlogPostPage({ params }: Props) {
           __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
         }}
       />
+<<<<<<< Updated upstream
       <RouteViewTransition>
         <article className="container-page max-w-3xl py-14 sm:py-20">
+=======
+      <ReadingProgress />
+      <RouteViewTransition>
+        <section className="relative -mt-16 overflow-hidden border-b border-border bg-muted pt-16">
+          <div aria-hidden="true" className="aurora" />
+          <div className="container-page relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12">
+            <div className="rise lg:col-span-7">
+>>>>>>> Stashed changes
         <Link
           href="/blog"
           transitionTypes={["nav-back"]}
@@ -67,8 +84,11 @@ export default async function BlogPostPage({ params }: Props) {
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> All Articles
         </Link>
+<<<<<<< Updated upstream
 
         <Reveal>
+=======
+>>>>>>> Stashed changes
           <header className="mt-8">
             <Badge>{post.category}</Badge>
             <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl">
@@ -87,6 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
               </span>
             </div>
           </header>
+<<<<<<< Updated upstream
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -96,6 +117,23 @@ export default async function BlogPostPage({ params }: Props) {
         </Reveal>
       </article>
       <CtaSection />
+=======
+            </div>
+            <div className="lg:col-span-5"><ArticleCover category={post.category} /></div>
+          </div>
+        </section>
+        <article className="container-page max-w-[52rem]! py-12 sm:py-16">
+        <Reveal delay={0.1}>
+          <div>
+            <Content />
+          </div>
+        </Reveal>
+        </article>
+      <CtaSection
+        title="Want this for your own product?"
+        text="Tell us where you are today and we'll suggest a sensible next step."
+      />
+>>>>>>> Stashed changes
       </RouteViewTransition>
     </>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Droplets, Compass, Layers, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
+<<<<<<< Updated upstream
 import { RouteViewTransition } from "@/components/shared/route-view-transition";
 import { CtaSection } from "@/components/sections/cta-section";
 import {
@@ -13,6 +13,14 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/shared/motion-primitives";
+=======
+import { TeamBuild } from "@/components/heroes/team-build";
+import { RouteViewTransition } from "@/components/shared/route-view-transition";
+import { CurtainReveal } from "@/components/reveals/curtain-reveal";
+import { ValueStack } from "@/components/sections/value-stack";
+import { CtaSection } from "@/components/sections/cta-section";
+import { Reveal } from "@/components/shared/motion-primitives";
+>>>>>>> Stashed changes
 
 const aboutTitle = "About Our Software Development Team | TechVenura";
 const aboutDescription =
@@ -29,6 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
+<<<<<<< Updated upstream
 const values = [
   { icon: Droplets, title: "Simplicity", text: "We remove extra steps and clutter so software stays easy to use." },
   { icon: Compass, title: "Honesty", text: "Clear estimates, regular updates and straight answers at every milestone." },
@@ -36,13 +45,19 @@ const values = [
   { icon: ShieldCheck, title: "Accountability", text: "Security, accessibility and speed checked thoroughly before every release." },
 ];
 
+=======
+>>>>>>> Stashed changes
 export default function AboutPage() {
   return (
     <RouteViewTransition>
       <PageHeader
+<<<<<<< Updated upstream
         eyebrow="About Us"
+=======
+>>>>>>> Stashed changes
         title="One team for your entire software project"
         description="We help businesses turn product goals into dependable websites, apps, AI workflows and cloud systems."
+        visual={<TeamBuild />}
       />
 
       <section className="relative overflow-x-clip py-10 sm:py-12">
@@ -63,8 +78,7 @@ export default function AboutPage() {
             </p>
           </Reveal>
 
-          <ScrollApertureReveal className="lg:col-span-7">
-            <MaskReveal className="aspect-[16/10] rounded-2xl border border-border bg-muted shadow-sm">
+            <CurtainReveal className="lg:col-span-7 aspect-[16/10] rounded-2xl bg-muted">
               <Image
                 src="/images/editorial/studio-lounge.jpg"
                 alt="TechVenura minimalist engineering studio interior"
@@ -73,12 +87,12 @@ export default function AboutPage() {
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 className="tv-photo-sharp object-cover"
               />
-            </MaskReveal>
-          </ScrollApertureReveal>
+            </CurtainReveal>
         </div>
 
-        <div className="mt-12 border-t border-border pt-10">
+        <div className="mt-20 lg:mt-28">
           <Reveal>
+<<<<<<< Updated upstream
             <p className="editorial-kicker text-accent">How We Work</p>
             <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
               Our values
@@ -115,6 +129,18 @@ export default function AboutPage() {
         </div>
       </section>
       <CtaSection />
+=======
+            <h2 className="heading-h2">Our values</h2>
+          </Reveal>
+          <ValueStack />
+        </div>
+        </div>
+      </section>
+      <CtaSection
+        title="Like the way we work?"
+        text="Tell us about your project and meet the people who would build it."
+      />
+>>>>>>> Stashed changes
     </RouteViewTransition>
   );
 }
