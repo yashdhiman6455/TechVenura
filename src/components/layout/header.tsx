@@ -3,12 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { TextRoll } from "@/components/premium/text-roll";
 import { Magnetic } from "@/components/shared/magnetic";
 import { AnimatedArrow, SPRING_SNAPPY } from "@/components/shared/motion-primitives";
 import { siteConfig } from "@/data/site";
@@ -25,7 +26,10 @@ export function Header() {
   const [origin, setOrigin] = React.useState({ x: 0, y: 0 });
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
 
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
+  // Articles have their own reading line at the top of the screen.
+  const showProgress = scrolled && !open && !pathname.startsWith("/blog/");
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 24);
@@ -80,6 +84,18 @@ export function Header() {
               : "max-w-full border-transparent bg-transparent",
           )}
         >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-x-8 -bottom-px h-px overflow-hidden transition-opacity duration-500",
+              showProgress ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <motion.span
+              style={{ scaleX: progress }}
+              className="block size-full origin-left bg-gradient-to-r from-transparent via-(--strand-a) to-(--strand-b)"
+            />
+          </span>
           <div
             className={cn(
               "flex h-16 items-center justify-between gap-4 transition-[padding] duration-500 ease-(--ease-fluid) lg:grid lg:grid-cols-[1fr_auto_1fr]",
@@ -129,7 +145,7 @@ export function Header() {
                           className="absolute inset-x-0 inset-y-1 rounded-full bg-foreground/[0.08]"
                         />
                       )}
-                      <span className="relative">{item.label}</span>
+                      <TextRoll className="relative">{item.label}</TextRoll>
                     </Link>
                   );
                 })}

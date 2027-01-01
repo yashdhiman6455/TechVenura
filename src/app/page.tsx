@@ -10,6 +10,8 @@ import { ProjectsSection } from "@/components/sections/projects-section";
 import { VideoReveal } from "@/components/reveals/video-reveal";
 import { FaqSection } from "@/components/sections/faq-section";
 import { CtaSection } from "@/components/sections/cta-section";
+import { ExpandOnScroll } from "@/components/premium/expand-on-scroll";
+import { ZoomThrough } from "@/components/premium/zoom-through";
 import { siteConfig } from "@/data/site";
 
 const homeTitle = "Web, Mobile App & AI Development Company | TechVenura";
@@ -61,9 +63,18 @@ export default function Home() {
         <VideoReveal />
         <WhySection />
         <ProcessSection />
+        <ZoomThrough
+          caption="See what we build"
+          before="Bui"
+          stem="l"
+          after="t"
+          image="/images/editorial/project-atlas.jpg"
+        />
         <ProjectsSection />
         <FaqSection />
-        <CtaSection />
+        <ExpandOnScroll under="bg-background">
+          <CtaSection />
+        </ExpandOnScroll>
       </RouteViewTransition>
     </>
   );

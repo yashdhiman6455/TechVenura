@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/shared/magnetic";
+import { GlowingEffect } from "@/components/premium/glowing-effect";
 import { AnimatedArrow, KineticText, Reveal } from "@/components/shared/motion-primitives";
 import { siteConfig } from "@/data/site";
 
@@ -65,6 +66,8 @@ export function CtaSection({
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6">
+          <div className="relative rounded-3xl">
+          <GlowingEffect proximity={120} spread={46} width={2} />
           <ol className="glass rounded-3xl px-6 sm:px-8">
             {steps.map((step, index) => (
               <li key={step.title} className="flex gap-5 border-b border-border py-6 last:border-b-0">
@@ -78,6 +81,7 @@ export function CtaSection({
               </li>
             ))}
           </ol>
+          </div>
         </Reveal>
       </div>
     </section>

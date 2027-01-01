@@ -217,7 +217,7 @@ export function mountLetter(canvas: HTMLCanvasElement, input: { font: string }) 
   let refresh = () => {};
 
   const stage = createStage(canvas, 24, ({ scene, camera, renderer }) => {
-    const studio = createStudio(scene, renderer);
+    const studio = createStudio(scene, renderer, { camera });
     // Low light from a window behind the desk, so every fold throws a shadow.
     const { key } = studio;
     key.position.set(-5, 4.6, -3.2);
@@ -488,6 +488,8 @@ export function mountLetter(canvas: HTMLCanvasElement, input: { font: string }) 
     );
 
     return {
+      render: studio.render,
+      setSize: studio.setSize,
       theme: (dark) => {
         studio.theme(dark);
         // Dimmer than the product models: paper loses its texture in bright light.

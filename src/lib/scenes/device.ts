@@ -1,5 +1,6 @@
 import {
   BoxGeometry,
+  CircleGeometry,
   CylinderGeometry,
   Group,
   InstancedMesh,
@@ -8,10 +9,13 @@ import {
   Object3D,
   PlaneGeometry,
   RepeatWrapping,
+  TorusGeometry,
+  Vector2,
   type Texture,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { add, createStudio, disposeTree, drawn, face, metal, plate } from "@/lib/scenes/studio";
+import { add, createStudio, disposeTree, drawn, face, handledGlass, metal, plate } from "@/lib/scenes/studio";
+import { blasted, brushed } from "@/lib/scenes/surfaces";
 import { createStage } from "@/lib/scenes/stage";
 
 /**
@@ -30,7 +34,7 @@ type Kit = {
 
 /** A lit display behind glossy glass. */
 const display = (map: Texture) =>
-  new MeshPhysicalMaterial({
+  handledGlass(new MeshPhysicalMaterial({
     color: "#000000",
     emissive: "#FFFFFF",
     emissiveMap: map,
@@ -40,10 +44,35 @@ const display = (map: Texture) =>
     specularIntensity: 0.3,
     clearcoat: 0.12,
     clearcoatRoughness: 0.08,
-  });
+  }));
 
 const glassBlack = () =>
-  new MeshPhysicalMaterial({ color: "#050608", roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 });
+  handledGlass(new MeshPhysicalMaterial({ color: "#050608", roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }));
+
+/** Small parts repeated many times: one draw call for all of them. */
+function scatter(
+  parent: Group,
+  geometry: ConstructorParameters<typeof InstancedMesh>[0],
+  material: ConstructorParameters<typeof InstancedMesh>[1],
+  spots: [number, number, number][],
+  rotate?: [number, number, number],
+) {
+  const mesh = new InstancedMesh(geometry, material, spots.length);
+  const place = new Object3D();
+  if (rotate) place.rotation.set(...rotate);
+  spots.forEach(([x, y, z], i) => {
+    place.position.set(x, y, z);
+    place.updateMatrix();
+    mesh.setMatrixAt(i, place.matrix);
+  });
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+const rubber = () => new MeshStandardMaterial({ color: "#0B0C0F", roughness: 0.9 });
+const hole = () => new MeshStandardMaterial({ color: "#030405", roughness: 0.8 });
 
 function pill(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
   g.fillStyle = fill;
@@ -118,6 +147,24 @@ function laptop({ font, photo }: Kit): Model {
   add(lid, plate(3.3, 2.16, 0.07, 0.14, 0.015), aluminium, 0, 1.08, -0.03);
   add(lid, face(3.24, 2.1, 0.12), glassBlack(), 0, 1.08, 0.0065);
 
+  // Feet, hinge, ports, speaker grilles and the camera: the details a close photo picks up.
+  scatter(object, new CylinderGeometry(0.11, 0.12, 0.03, 32), rubber(), [
+    [-1.35, 0.018, 0.85], [1.35, 0.018, 0.85], [-1.35, 0.018, -0.85], [1.35, 0.018, -0.85],
+  ]);
+  const hinge = add(object, new CylinderGeometry(0.05, 0.05, 2.5, 40), metal("#A9AEB5", 0.26, "brushed"), 0, 0.12, -1.1);
+  hinge.rotation.z = Math.PI / 2;
+  scatter(object, new RoundedBoxGeometry(0.03, 0.036, 0.13, 2, 0.012), hole(), [
+    [-1.652, 0.075, -0.25], [-1.652, 0.075, -0.5], [1.652, 0.075, -0.35],
+  ]);
+  const grille: [number, number, number][] = [];
+  for (const side of [-1, 1]) {
+    for (let row = 0; row < 26; row++) {
+      for (let column = 0; column < 3; column++) grille.push([side * (1.5 + column * 0.04), 0.1318, -0.86 + row * 0.04]);
+    }
+  }
+  scatter(object, new CircleGeometry(0.011, 10), hole(), grille, [-Math.PI / 2, 0, 0]).castShadow = false;
+  add(lid, new CircleGeometry(0.022, 24), new MeshPhysicalMaterial({ color: "#05070B", roughness: 0.1, clearcoat: 1 }), 0, 2.1, 0.0075).castShadow = false;
+
   const page = drawn(1440, 900, (g, w, h) => {
     g.fillStyle = "#F7FAFC";
     g.fillRect(0, 0, w, h);
@@ -162,6 +209,14 @@ function phones({ font, photo }: Kit): Model {
     add(phone, new BoxGeometry(0.02, 0.36, 0.06), frame, 0.672, 0.45, 0);
     add(phone, new BoxGeometry(0.02, 0.2, 0.06), frame, -0.672, 0.72, 0);
     add(phone, new BoxGeometry(0.02, 0.2, 0.06), frame, -0.672, 0.44, 0);
+    // Speaker holes either side of the charging port, along the bottom edge.
+    scatter(
+      phone,
+      new CylinderGeometry(0.014, 0.014, 0.04, 12),
+      hole(),
+      [-0.44, -0.38, -0.32, -0.26, 0.26, 0.32, 0.38, 0.44].map((x) => [x, -1.382, 0] as [number, number, number]),
+    );
+    add(phone, new RoundedBoxGeometry(0.2, 0.04, 0.055, 2, 0.02), hole(), 0, -1.38, 0);
     return phone;
   };
 
@@ -215,6 +270,15 @@ function phones({ font, photo }: Kit): Model {
     const lens = add(back, new CylinderGeometry(0.1, 0.1, 0.074, 40), new MeshPhysicalMaterial({ color: "#04060C", roughness: 0.04, clearcoat: 1 }), x, y, 0.146);
     lens.rotation.x = Math.PI / 2;
   });
+  const flash = add(
+    back,
+    new CylinderGeometry(0.045, 0.045, 0.02, 32),
+    new MeshPhysicalMaterial({ color: "#F3E6C8", roughness: 0.25, clearcoat: 1, emissive: "#FFE7B0", emissiveIntensity: 0.15 }),
+    -0.08, 1.2, 0.135,
+  );
+  flash.rotation.x = Math.PI / 2;
+  const mic = add(back, new CylinderGeometry(0.016, 0.016, 0.02, 16), hole(), -0.08, 0.74, 0.135);
+  mic.rotation.x = Math.PI / 2;
   back.position.set(-0.72, 1.42, -0.42);
   back.rotation.set(-0.09, 0.3, 0);
   object.add(back);
@@ -407,8 +471,26 @@ function processor({ font }: Kit): Model {
     text(g, font, "TechVenura", w / 2, 368, 38, "#4A5058");
     pill(g, 38, 436, 26, 26, 13, "#4A5058");
   });
-  const lid = add(object, face(0.94, 0.94, 0.03), new MeshPhysicalMaterial({ map: engraving.texture, metalness: 0.92, roughness: 0.34 }), 0, 0.3715, 0);
+  const lid = add(
+    object,
+    face(0.94, 0.94, 0.03),
+    new MeshPhysicalMaterial({
+      map: engraving.texture,
+      metalness: 0.92,
+      roughness: 0.38,
+      roughnessMap: brushed().roughness,
+      normalMap: brushed().normal,
+      normalScale: new Vector2(0.1, 0.1),
+      anisotropy: 0.7,
+    }),
+    0, 0.3715, 0,
+  );
   lid.rotation.x = -Math.PI / 2;
+
+  // Plated mounting holes in the corners of the board.
+  const corners: [number, number, number][] = [[-1.48, 0.168, -1.48], [1.48, 0.168, -1.48], [-1.48, 0.168, 1.48], [1.48, 0.168, 1.48]];
+  scatter(object, new TorusGeometry(0.07, 0.022, 12, 40), metal("#D9AE5B", 0.22), corners, [Math.PI / 2, 0, 0]);
+  scatter(object, new CircleGeometry(0.05, 24), hole(), corners.map(([x, , z]) => [x, 0.1672, z]), [-Math.PI / 2, 0, 0]).castShadow = false;
 
   // Memory chips, coils and the tiny parts around them.
   const resin = new MeshStandardMaterial({ color: "#14171B", roughness: 0.48 });
@@ -479,8 +561,18 @@ function processor({ font }: Kit): Model {
 
 function rack(): Model {
   const object = new Group();
-  const steel = new MeshPhysicalMaterial({ color: "#59616C", metalness: 0.8, roughness: 0.44 });
-  const panel = new MeshPhysicalMaterial({ color: "#808996", metalness: 0.8, roughness: 0.4 });
+  // Powder-coated steel: the blasted grain reads as the coating's orange peel.
+  const coated = (color: string, roughness: number) =>
+    new MeshPhysicalMaterial({
+      color,
+      metalness: 0.8,
+      roughness: roughness * 1.1,
+      roughnessMap: blasted().roughness,
+      normalMap: blasted().normal,
+      normalScale: new Vector2(0.18, 0.18),
+    });
+  const steel = coated("#59616C", 0.44);
+  const panel = coated("#808996", 0.4);
   const black = new MeshStandardMaterial({ color: "#090B0E", roughness: 0.7 });
 
   const vents = drawn(256, 128, (g, w, h) => {
@@ -509,6 +601,17 @@ function rack(): Model {
     add(object, new BoxGeometry(0.12, height - 0.1, 0.04), panel, side * (width / 2 - 0.08), height / 2 + 0.05, depth / 2 - 0.01);
   });
   add(object, new BoxGeometry(width - 0.1, height - 0.1, 0.04), black, 0, height / 2 + 0.05, -depth / 2 + 0.04);
+
+  // Square mounting holes up both front rails, and the screws that hold each unit.
+  const holes: [number, number, number][] = [];
+  for (let y = 0.22; y < height - 0.1; y += 0.0733) holes.push([-0.995, y, depth / 2 + 0.0105], [0.995, y, depth / 2 + 0.0105]);
+  scatter(object, new BoxGeometry(0.026, 0.026, 0.01), hole(), holes).castShadow = false;
+  const screws: [number, number, number][] = [];
+  for (let i = 0; i < 6; i++) {
+    const y = 0.42 + i * 0.46;
+    for (const x of [-0.94, 0.94]) screws.push([x, y + 0.14, depth / 2 + 0.016], [x, y - 0.14, depth / 2 + 0.016]);
+  }
+  scatter(object, new CylinderGeometry(0.02, 0.02, 0.014, 20), metal("#C4C9D0", 0.3, "brushed"), screws, [Math.PI / 2, 0, 0]);
 
   const inner = width - 0.28;
   const unit = 0.44;
@@ -553,7 +656,9 @@ export function mountDevice(canvas: HTMLCanvasElement, input: { active: () => nu
   let refresh = () => {};
 
   const stage = createStage(canvas, 26, ({ scene, camera, renderer }) => {
-    const studio = createStudio(scene, renderer);
+    // The floor mirror and haze cost a second render and a raymarch: kept for larger screens.
+    const rich = window.matchMedia("(min-width: 768px)").matches;
+    const studio = createStudio(scene, renderer, { camera, wet: rich, haze: rich });
 
     const kit: Kit = {
       font: getComputedStyle(canvas).fontFamily || "sans-serif",
@@ -587,6 +692,8 @@ export function mountDevice(canvas: HTMLCanvasElement, input: { active: () => nu
 
     return {
       theme: studio.theme,
+      render: studio.render,
+      setSize: studio.setSize,
       resize: (aspect) => {
         const distance = 9.6 / Math.min(1, aspect * 0.95);
         camera.position.set(0, 1.35 + distance * 0.28, distance * 0.96);

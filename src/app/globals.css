@@ -742,6 +742,93 @@ html[data-passage]::view-transition-new(root) {
   transform-origin: left;
 }
 
+/* Cursor-led edge light (see components/premium/glowing-effect.tsx). */
+.glow-edge {
+  --glow-angle: 0deg;
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: var(--glow-width, 1.5px);
+  pointer-events: none;
+  opacity: var(--glow-on, 0);
+  transition: opacity 500ms var(--ease-fluid);
+  background: conic-gradient(
+    from calc(var(--glow-angle) - var(--glow-spread, 38deg)),
+    transparent 0deg,
+    var(--strand-a) calc(var(--glow-spread, 38deg) * 0.55),
+    var(--strand-b) calc(var(--glow-spread, 38deg) * 1.45),
+    transparent calc(var(--glow-spread, 38deg) * 2)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--strand-b) 55%, transparent));
+}
+
+/* Ink that fills text line by line (see components/premium/scroll-text-fill.tsx). */
+.text-fill {
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--foreground) 0 49%,
+    var(--strand-b) 49.6%,
+    color-mix(in oklab, var(--foreground) 16%, transparent) 50.4% 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* A word filled with a photograph (see components/premium/zoom-through.tsx). */
+.zoom-word {
+  position: relative;
+  margin: 0;
+  font-size: clamp(5rem, 1.5rem + 24vw, 19rem);
+  line-height: 0.9;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  background-color: var(--foreground);
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Letters that roll over on hover (see components/premium/text-roll.tsx). */
+.text-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+.text-roll-row {
+  display: inline-flex;
+}
+.text-roll-next {
+  position: absolute;
+  inset: 0;
+}
+.text-roll-row > span {
+  display: inline-block;
+  transition: transform 560ms var(--ease-fluid);
+  transition-delay: calc(var(--i) * 18ms);
+}
+.text-roll-next > span {
+  transform: translateY(105%);
+}
+:is(a, button):is(:hover, :focus-visible) .text-roll-row > span {
+  transform: translateY(-105%);
+}
+:is(a, button):is(:hover, :focus-visible) .text-roll-next > span {
+  transform: translateY(0);
+}
+
 .footer-social {
   transition: transform 200ms var(--ease-fluid), border-color 200ms var(--ease-fluid), background-color 200ms var(--ease-fluid);
 }
@@ -773,5 +860,11 @@ html[data-passage]::view-transition-new(root) {
   .footer-link:hover,
   .footer-social:hover {
     transform: none;
+  }
+  .text-roll-next {
+    display: none;
+  }
+  .text-roll-row > span {
+    transform: none !important;
   }
 }

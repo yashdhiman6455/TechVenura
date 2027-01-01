@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { GlowingEffect } from "@/components/premium/glowing-effect";
 import {
   gsap,
   MOTION,
@@ -461,6 +462,7 @@ export function SpotlightCard({
           className="pointer-events-none absolute -inset-px rounded-[inherit]"
         />
       )}
+      <GlowingEffect />
       {children}
     </motion.div>
   );

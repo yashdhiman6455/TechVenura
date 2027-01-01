@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ParallaxLayer } from "@/components/shared/editorial-motion";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { TracingBeam } from "@/components/premium/tracing-beam";
 import { cn } from "@/lib/utils";
 
 const stages = [
@@ -45,6 +47,9 @@ export function ProcessSection() {
   const listRef = React.useRef<HTMLOListElement>(null);
   const [active, setActive] = React.useState(0);
   const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start end", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+  const driftFast = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   // The stage crossing the middle of the screen drives the picture.
   React.useEffect(() => {
@@ -95,6 +100,10 @@ export function ProcessSection() {
                       transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
                       className="relative size-full"
                     >
+                      <motion.div
+                        style={reduceMotion ? undefined : { y: index % 2 ? driftFast : drift }}
+                        className={cn("absolute inset-x-0", reduceMotion ? "inset-y-0" : "-inset-y-[12%]")}
+                      >
                       <Image
                         src={stage.image}
                         alt=""
@@ -103,6 +112,7 @@ export function ProcessSection() {
                         sizes="58vw"
                         className="object-cover"
                       />
+                      </motion.div>
                     </motion.div>
                   </motion.div>
                 );
@@ -111,7 +121,8 @@ export function ProcessSection() {
           </div>
         </div>
 
-        <ol ref={listRef} className="grid gap-14 lg:col-span-5 lg:gap-0 lg:border-t lg:border-border">
+        <TracingBeam className="lg:col-span-5">
+        <ol ref={listRef} className="grid gap-14 lg:gap-0 lg:border-t lg:border-border">
           {stages.map((stage, index) => (
             <li
               key={stage.title}
@@ -120,14 +131,17 @@ export function ProcessSection() {
               )}
             >
               <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl bg-secondary lg:hidden">
-                <Image
-                  src={stage.image}
-                  alt=""
-                  fill
-                  quality={95}
-                  sizes="(max-width: 1023px) 100vw, 1px"
-                  className="object-cover"
-                />
+                {/* Neighbouring photos travel at different speeds, for depth. */}
+                <ParallaxLayer offset={index % 2 ? 34 : 18} className="absolute inset-x-0 -inset-y-[14%]">
+                  <Image
+                    src={stage.image}
+                    alt=""
+                    fill
+                    quality={95}
+                    sizes="(max-width: 1023px) 100vw, 1px"
+                    className="object-cover"
+                  />
+                </ParallaxLayer>
               </div>
               <span
                 aria-hidden="true"
@@ -150,6 +164,7 @@ export function ProcessSection() {
             </li>
           ))}
         </ol>
+        </TracingBeam>
       </div>
     </Section>
   );

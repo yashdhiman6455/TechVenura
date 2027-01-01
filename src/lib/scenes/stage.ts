@@ -23,6 +23,10 @@ type Build = (parts: SceneParts) => {
   frame: (frame: Frame) => void;
   theme: (dark: boolean) => void;
   resize?: (aspect: number) => void;
+  /** CSS pixel size of the canvas, for post-processing buffers. */
+  setSize?: (width: number, height: number) => void;
+  /** Draws the frame instead of a plain render, e.g. through a grading pass. */
+  render?: (time: number) => void;
   dispose?: () => void;
 };
 
@@ -59,7 +63,8 @@ export function createStage(canvas: HTMLCanvasElement, fov: number, build: Build
     stir += (stirTarget - stir) * ease;
     if (!still) time += delta;
     parts.frame({ delta, time, pointer: still ? { x: 0, y: 0 } : pointer, stir: still ? 0 : stir, still });
-    renderer.render(scene, camera);
+    if (parts.render) parts.render(time);
+    else renderer.render(scene, camera);
   };
 
   const loop = (stamp: number) => {
@@ -83,6 +88,7 @@ export function createStage(canvas: HTMLCanvasElement, fov: number, build: Build
     const height = Math.max(1, canvas.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 400 ? 1.5 : 1.75));
     renderer.setSize(width, height, false);
+    parts.setSize?.(width, height);
     camera.aspect = width / height;
     parts.resize?.(camera.aspect);
     camera.updateProjectionMatrix();
